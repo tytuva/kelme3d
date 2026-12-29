@@ -19,7 +19,7 @@ $('share').onclick=async()=>{
   else{await navigator.clipboard.writeText(url);showStatus('Nuoroda nukopijuota',2400)}
  }catch(e){if(e.name!=='AbortError')prompt('Nukopijuokite nuorodą',url)}
 };
-const sites=[{name:'Tytuvėnai',lon:23.20048571,lat:55.59688034,file:'tytuvenai.glb'}];
+const sites=[{name:'Tytuvėnai',lon:23.20048571,lat:55.59688034,file:'tytuvenai.glb?v=4'}];
 const views={
  ansamblis:[0,-4,5,64,-37,172],
  fasadas:[7,-14,17,87,-6,57],
