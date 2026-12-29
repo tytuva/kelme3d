@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelmė 3D · Tytuvėnų bažnyčia ir vienuolynas</title>
+<meta name="description" content="Pažinkite Kelmės rajoną trimatėje erdvėje. Apžiūrėkite Tytuvėnų bažnyčios ir bernardinų vienuolyno ansamblį.">
+<meta name="theme-color" content="#122f2a">
+<meta property="og:image" content="https://tytuva.github.io/kelme3d/vaizdas.jpg">
+<link rel="icon" href="zenklas.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="stilius.css">
+<script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/'</script>
+<script defer src="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Cesium.js"></script>
+<script defer src="zemelapis.js"></script>
+</head>
+<body>
+<main id="map" aria-label="Kelmės rajono trimatis žemėlapis"></main>
+<div id="poster"><img src="vaizdas.jpg" alt="Tytuvėnų bažnyčios ir vienuolyno 3D vaizdas"></div>
+<header><button id="home" title="Grįžti prie ansamblio"><img src="zenklas.svg" width="36" height="36" alt="">Kelmė <b>3D</b></button>
+<button id="region">Visas rajonas</button>
+<button id="share" aria-label="Bendrinti žemėlapį" title="Bendrinti"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12v8h14v-8"/></svg></button>
+</header>
+<section id="card">
+<span class="label" id="label">KELMĖS RAJONAS</span>
+<h1 id="title">Tytuvėnai</h1>
+<p id="subtitle">Bažnyčia ir bernardinų vienuolynas</p>
+<button id="story">Apie ansamblį <span>↗</span></button>
+</section>
+<nav aria-label="Vaizdo taškai">
+<button data-view="ansamblis">Ansamblis</button><button data-view="fasadas">Fasadas</button><button data-view="kiemas">Šventorius</button><button data-view="planas">Iš viršaus</button>
+</nav>
+<aside aria-label="Žemėlapio valdymas">
+<button id="layer" title="Keisti žemėlapio pagrindą" aria-label="Keisti žemėlapio pagrindą"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></button>
+<button id="plus" title="Priartinti" aria-label="Priartinti">+</button><button id="minus" title="Atitolinti" aria-label="Atitolinti">−</button>
+<button id="spin" title="Sukti aplink ansamblį" aria-label="Sukti aplink ansamblį" aria-pressed="false">⟳</button>
+<button id="help" title="Kaip valdyti" aria-label="Kaip valdyti">?</button>
+</aside>
+<div id="status" role="status">Kraunamas žemėlapis…</div>
+<button id="sources">Šaltiniai</button>
+<dialog id="info" aria-labelledby="heading"><form method="dialog"><button aria-label="Uždaryti">×</button></form>
+<div id="article"><span class="label">TYTUVĖNAI · XVII–XVIII A.</span>
+<h2 id="heading">Bažnyčia ir bernardinų vienuolynas</h2>
+<p>Pažvelkite į ansamblį iš viršaus. Priešais bažnyčią plyti arkadų juosiamas šventorius, o prie šoninės sienos trys vienuolyno korpusai sudaro mažesnį uždarą kiemą.</p>
+<h3>1614–1639 m.</h3>
+<p>Valavičių lėšomis pastatyta Švč. Mergelės Marijos Angelų Karalienės bažnyčia. Aukštas stogas ir ištįsę presbiterijos langai primena gotikos tradiciją.</p>
+<h3>XVIII a. antroji pusė</h3>
+<p>Prie pagrindinio fasado iškilo du barokiniai bokštai. 1773 m. prieangis sujungė bažnyčią su galerijomis. Šventoriuje 1775 m. pastatyta Šventųjų laiptų koplyčia.</p>
+<button data-view="kiemas">Apžiūrėti šventorių →</button></div>
+<div id="guide"><h2>Žemėlapio valdymas</h2><p>Vilkite žemėlapį pele arba vienu pirštu. Mastelį keiskite ratuku arba dviem pirštais.</p><p>Kad pasuktumėte ir pakreiptumėte vaizdą, vilkite laikydami Ctrl arba naudokite du pirštus. Mygtukas ⟳ suka vaizdą aplink ansamblį.</p><p>Paspauskite pastatą, kad perskaitytumėte jo istoriją. Mygtukas „Kelmė 3D“ grąžina pradinį vaizdą.</p></div>
+<div id="credits"><h3>Šaltiniai ir autorystė</h3>
+<p>Istorija pagal <a href="https://www.vle.lt/straipsnis/tytuvenu-baznycia-ir-bernardinu-vienuolynas/">Visuotinę lietuvių enciklopediją</a> ir <a href="https://www.tytuvenubaznycia.lt/baznycia">Tytuvėnų parapiją</a>.</p>
+<p>„Kelmė 3D“ eksterjero rekonstrukcija yra apytikslė. Pastatų proporcijos, smulkios detalės ir padėtis žemėlapyje gali skirtis nuo tikrovės.</p>
+<p>Fasado fragmentai iš <a href="https://commons.wikimedia.org/wiki/File:Church_of_the_Virgin_Mary_and_Tytuv%C4%97nai_Monastery_in_Tytuv%C4%97nai,_Lithuania_in_2022_(2).jpg">CD fotografijos, 2022 m.</a> Pakeista perspektyva ir spalvos. Modifikuoti fragmentai ir <a href="tytuvenai.glb" download>3D modelis</a> platinami pagal <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Paviršiai iš <a href="https://polyhaven.com/">Poly Haven</a> (CC0).</p>
+<p><a href="https://cesium.com/cesiumjs/">CesiumJS</a> · Esri, Vantor, Earthstar Geographics ir GIS bendruomenė · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap autoriai</a>.</p></div>
+</dialog>
+<noscript>Žemėlapiui įjunkite „JavaScript“.</noscript>
+</body></html>
