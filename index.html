@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kelmė 3D · Tytuvėnų bažnyčia ir vienuolynas</title>
-<meta name="description" content="Pažinkite Kelmės rajoną trimatėje erdvėje. Apžiūrėkite Tytuvėnų bažnyčios ir bernardinų vienuolyno ansamblį.">
+<title>Kelmė 3D · Kelmės ir Tytuvėnų bažnyčios</title>
+<meta name="description" content="Pažinkite Kelmės rajoną trimatėje erdvėje. Apžiūrėkite Kelmės bažnyčią ir Tytuvėnų bažnyčios ir bernardinų vienuolyno ansamblį.">
 <meta name="theme-color" content="#122f2a">
 <meta property="og:image" content="https://tytuva.github.io/kelme3d/vaizdas.jpg?v=4">
 <link rel="icon" href="zenklas.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Widgets/widgets.css">
-<link rel="stylesheet" href="stilius.css">
+<link rel="stylesheet" href="stilius.css?v=5">
 <script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/'</script>
 <script defer src="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Cesium.js"></script>
-<script defer src="zemelapis.js?v=4"></script>
+<script defer src="zemelapis.js?v=5"></script>
 </head>
 <body>
 <main id="map" aria-label="Kelmės rajono trimatis žemėlapis"></main>
 <div id="poster"><img src="vaizdas.jpg?v=4" alt="Tytuvėnų bažnyčios ir vienuolyno 3D vaizdas"></div>
-<header><button id="home" title="Grįžti prie ansamblio"><img src="zenklas.svg" width="36" height="36" alt="">Kelmė <b>3D</b></button>
-<button id="region">Visas rajonas</button>
+<header><button id="home" title="Grįžti į pradinį vaizdą"><img src="zenklas.svg" width="36" height="36" alt="">Kelmė <b>3D</b></button>
+<select id="place" aria-label="Pasirinkite vietovę"><option value="ansamblis">Tytuvėnai</option><option value="kelme">Kelmė</option><option value="rajonas">Visas rajonas</option></select>
 <button id="share" aria-label="Bendrinti žemėlapį" title="Bendrinti"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12v8h14v-8"/></svg></button>
 </header>
 <section id="card">
@@ -33,7 +33,7 @@
 <aside aria-label="Žemėlapio valdymas">
 <button id="layer" title="Keisti žemėlapio pagrindą" aria-label="Keisti žemėlapio pagrindą"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></button>
 <button id="plus" title="Priartinti" aria-label="Priartinti">+</button><button id="minus" title="Atitolinti" aria-label="Atitolinti">−</button>
-<button id="spin" title="Sukti aplink ansamblį" aria-label="Sukti aplink ansamblį" aria-pressed="false">⟳</button>
+<button id="spin" title="Sukti aplink pastatą" aria-label="Sukti aplink pastatą" aria-pressed="false">⟳</button>
 <button id="help" title="Kaip valdyti" aria-label="Kaip valdyti">?</button>
 </aside>
 <div id="status" role="status">Kraunamas žemėlapis…</div>
@@ -47,11 +47,16 @@
 <h3>XVIII a. antroji pusė</h3>
 <p>Prie pagrindinio fasado iškilo du barokiniai bokštai. 1773 m. prieangis sujungė bažnyčią su galerijomis. Šventoriuje 1775 m. pastatyta Šventųjų laiptų koplyčia.</p>
 <button data-view="kiemas">Apžiūrėti šventorių →</button></div>
-<div id="guide"><h2>Žemėlapio valdymas</h2><p>Vilkite žemėlapį pele arba vienu pirštu. Mastelį keiskite ratuku arba dviem pirštais.</p><p>Kad pasuktumėte ir pakreiptumėte vaizdą, vilkite laikydami Ctrl arba naudokite du pirštus. Mygtukas ⟳ suka vaizdą aplink ansamblį.</p><p>Paspauskite pastatą, kad perskaitytumėte jo istoriją. Mygtukas „Kelmė 3D“ grąžina pradinį vaizdą.</p></div>
+<div id="church" hidden><span class="label">KELMĖ · 1908 M.</span><h2 id="churchTitle">Švč. Mergelės Marijos Ėmimo į dangų bažnyčia</h2>
+<p>Raudonų plytų neogotikinė bažnyčia pastatyta 1908 m. pagal architekto Juzefo Pijaus Dziekonskio projektą.</p>
+<p>Virš pagrindinio įėjimo matyti apskrita rozetė. Iš viršaus išryškėja lotyniško kryžiaus planas, trisienė apsidė ir mažasis bokštelis stogų sankirtoje.</p>
+<button data-view="kelme-planas">Apžiūrėti iš viršaus →</button></div>
+<div id="guide"><h2>Žemėlapio valdymas</h2><p>Viršuje pasirinkite vietovę arba atverkite visą rajoną ir spustelėkite žymeklį.</p><p>Vilkite žemėlapį pele arba vienu pirštu. Mastelį keiskite ratuku arba dviem pirštais.</p><p>Kad pasuktumėte ir pakreiptumėte vaizdą, vilkite laikydami Ctrl arba naudokite du pirštus. Mygtukas ⟳ suka vaizdą aplink pastatą.</p><p>Paspauskite pastatą, kad perskaitytumėte jo istoriją. Mygtukas „Kelmė 3D“ grąžina pradinį vaizdą.</p></div>
 <div id="credits"><h3>Šaltiniai ir autorystė</h3>
-<p>Istorija pagal <a href="https://www.vle.lt/straipsnis/tytuvenu-baznycia-ir-bernardinu-vienuolynas/">Visuotinę lietuvių enciklopediją</a> ir <a href="https://www.tytuvenubaznycia.lt/baznycia">Tytuvėnų parapiją</a>.</p>
+<p>Tytuvėnų istorija pagal <a href="https://www.vle.lt/straipsnis/tytuvenu-baznycia-ir-bernardinu-vienuolynas/">Visuotinę lietuvių enciklopediją</a> ir <a href="https://www.tytuvenubaznycia.lt/baznycia">Tytuvėnų parapiją</a>.</p>
 <p>„Kelmė 3D“ eksterjero rekonstrukcija yra apytikslė. Pastatų proporcijos, smulkios detalės ir padėtis žemėlapyje gali skirtis nuo tikrovės.</p>
-<p>Fasado fragmentai iš <a href="https://commons.wikimedia.org/wiki/File:Church_of_the_Virgin_Mary_and_Tytuv%C4%97nai_Monastery_in_Tytuv%C4%97nai,_Lithuania_in_2022_(2).jpg">CD fotografijos, 2022 m.</a> Pakeista perspektyva ir spalvos. Modifikuoti fragmentai ir <a href="tytuvenai.glb?v=4" download>3D modelis</a> platinami pagal <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Paviršiai iš <a href="https://polyhaven.com/">Poly Haven</a> (CC0).</p>
+<p>Tytuvėnų fasado fragmentai iš <a href="https://commons.wikimedia.org/wiki/File:Church_of_the_Virgin_Mary_and_Tytuv%C4%97nai_Monastery_in_Tytuv%C4%97nai,_Lithuania_in_2022_(2).jpg">CD fotografijos, 2022 m.</a> Pakeista perspektyva ir spalvos. Modifikuoti fragmentai ir <a href="tytuvenai.glb?v=4" download>3D modelis</a> platinami pagal <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Paviršiai iš <a href="https://polyhaven.com/">Poly Haven</a> (CC0).</p>
+<p>Kelmės bažnyčios <a href="https://www.infokelme.lt/lankytinos-vietos/kelmes-svc-mergeles-marijos-i-dangu-emimo-baznycia/route_id-15/">istorija ir nuotraukos</a> · <a href="kelme.glb" download>Kelmės 3D modelis</a>. Tekstūros iš „Poly Haven“ (CC0).</p>
 <p><a href="https://cesium.com/cesiumjs/">CesiumJS</a> · Esri, Vantor, Earthstar Geographics ir GIS bendruomenė · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap autoriai</a>.</p></div>
 </dialog>
 <noscript>Žemėlapiui įjunkite „JavaScript“.</noscript>

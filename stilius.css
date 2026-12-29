@@ -18,3 +18,9 @@ dialog{background:var(--paper);color:var(--ink);padding:32px;width:min(475px,93v
 @media(max-width:1090px){#card{top:92px;bottom:auto;padding:14px 18px;width:230px}h1{font-size:29px}#status{top:auto;bottom:128px;width:max-content}}
 @media(max-width:650px){:root{--g:10px}header{right:10px;justify-content:space-between}#home{font-size:18px}#region{font-size:13px;padding:0 8px}#card{top:auto;bottom:103px;padding:12px 14px;left:10px;right:10px;width:auto}#card h1{font-size:25px;margin:2px 0}#card p{margin:0;font-size:13px}#story{position:absolute;right:10px;top:11px;font-size:12px;padding:0 9px}#story span{margin:0}aside{top:42%;padding:3px}aside button{height:40px;min-height:40px;width:40px}nav{bottom:44px;left:10px;right:10px;transform:none;padding:3px;gap:0}nav button{flex:1;padding:0 4px;font-size:clamp(11px,3.2vw,14px)}#status{bottom:auto;top:76px}#sources{bottom:7px}dialog{padding:21px}#poster img{object-position:center 36%}}
 @media(max-height:560px){#card{top:auto;left:10px;bottom:44px;width:178px;padding:8px}#subtitle,.label{display:none}#card h1{font-size:20px}#story{position:static;min-height:34px}nav{left:auto;right:71px;transform:none;bottom:44px;width:max-content}nav button{padding:0 6px;font-size:12px}aside{top:47%}}
+
+#place{background:var(--paper);color:var(--ink);font:600 14px system-ui;border:0;border-left:1px solid #dddcd5;padding:0 6px;height:44px;cursor:pointer}
+#church button{background:var(--ink);color:white}
+@media(max-width:650px){#place{font-size:13px;padding:0 2px}#title{max-width:calc(100% - 130px)}#status{width:max-content}}
+@media(max-width:365px){#home img{display:none}#home{font-size:16px;padding-right:2px}}
+@media(max-height:560px){#title{max-width:none}}
