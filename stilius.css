@@ -24,3 +24,12 @@ dialog{background:var(--paper);color:var(--ink);padding:32px;width:min(475px,93v
 @media(max-width:650px){#place{font-size:13px;padding:0 2px}#title{max-width:calc(100% - 130px)}#status{width:max-content}}
 @media(max-width:365px){#home img{display:none}#home{font-size:16px;padding-right:2px}}
 @media(max-height:560px){#title{max-width:none}}
+
+#list button{display:block;width:100%;text-align:left;border-bottom:1px solid #d5dfd9;padding:10px 6px;font-size:14px}
+#building button{background:var(--ink);color:white}
+#buildingAddress{font-weight:600;color:#92512b}
+#place{max-width:38vw}
+#title{overflow-wrap:anywhere}
+#spin:disabled{opacity:.35;cursor:default}
+@media(max-width:650px){#place{max-width:calc(100vw - 202px)}#title{font-size:clamp(18px,5.5vw,25px)}#card h1{font-size:clamp(18px,5.5vw,25px)}}
+@media(max-width:365px){#place{max-width:calc(100vw - 161px)}}

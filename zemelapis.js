@@ -6,14 +6,24 @@ function showStatus(text,time=0){
  if(time)timer=setTimeout(()=>showStatus(''),time);
 }
 function panel(mode){
+ $('list').hidden=mode!=='list';
+ const detail=mode==='article'&&site.full;
+ $('building').hidden=!detail;
+ if(detail){
+  $('buildingName').textContent=site.full;
+  $('buildingAddress').textContent=site.address;
+  $('description').textContent=site.description;
+  $('reference').href=site.source;
+  $('download').href=site.file;
+ }
  const church=mode==='article'&&site===sites[1];
  $('church').hidden=!church;
- for(const id of ['article','guide','credits'])$(id).hidden=(church&&id==='article')||(mode!==id&&!(mode==='article'&&id==='credits'));
+ for(const id of ['article','guide','credits'])$(id).hidden=((church||detail)&&id==='article')||(mode!==id&&!(mode==='article'&&id==='credits'));
  $('info').removeAttribute('aria-labelledby');
- $('info').setAttribute('aria-label',mode==='guide'?'Valdymas':mode==='credits'?'Šaltiniai':church?'Kelmės bažnyčia':'Ansamblio istorija');
+ $('info').setAttribute('aria-label',mode==='list'?'Miesto objektai':mode==='guide'?'Valdymas':mode==='credits'?'Šaltiniai':detail?site.full:church?'Kelmės bažnyčia':'Ansamblio istorija');
  $('info').showModal();$('info').scrollTop=0;
 }
-$('story').onclick=()=>active==='rajonas'?go('kelme'):panel('article');
+$('story').onclick=()=>active==='rajonas'?go('miestas'):active==='miestas'?panel('list'):panel('article');
 $('help').onclick=()=>panel('guide');$('sources').onclick=()=>panel('credits');
 $('share').onclick=async()=>{
  const url=location.href;
@@ -38,6 +48,108 @@ const views={
  kiemas:[-6,-10,6,74,-16,48],
  planas:[0,0,0,0,-89.8,154]
 };
+const buildings=[
+ [
+  "savivaldybe",
+  "Savivaldybė",
+  "Kelmės rajono savivaldybė",
+  "Vytauto Didžiojo g. 58",
+  22.93008685,
+  55.62874703,
+  135,
+  97,
+  5,
+  "Į Vytauto Didžiojo gatvę atsuktą pagrindinį korpusą dengia šlaitinis stogas. Žvelgiant iš viršaus matyti giliau sklype esantis pailgas priestatas.",
+  "https://www.kelme.lt/struktura-ir-kontaktai/"
+ ],
+ [
+  "kultura",
+  "Kultūros centras",
+  "Kelmės kultūros centras ir Žemaitės viešoji biblioteka",
+  "Vytauto Didžiojo g. 73",
+  22.93559074,
+  55.63199042,
+  -25,
+  99,
+  6,
+  "Dešinėje nuo įėjimo išsiskiria aukšta įstiklinta siena. Kairėje, arčiau gatvės, stovi žemesnis bibliotekos korpusas.",
+  "https://kelmeskc.lt/"
+ ],
+ [
+  "gimnazija",
+  "Gimnazija",
+  "Kelmės Jono Graičiūno gimnazija",
+  "Raseinių g. 1",
+  22.93674409,
+  55.62993115,
+  72,
+  82,
+  7,
+  "Pagrindinio fasado centre įėjimą žymi keturios kolonos. Du šoniniai korpusai juosia kiemą iš abiejų pusių.",
+  "https://www.kelme.lt/administracija/veiklos-sritys/svietimas/8/"
+ ],
+ [
+  "aukuras",
+  "„Aukuro“ mokykla",
+  "Kelmės „Aukuro“ pagrindinė mokykla",
+  "J. Janonio g. 9",
+  22.92449713,
+  55.62885605,
+  -44,
+  115,
+  5,
+  "Iš viršaus matyti uždaras vidinis kiemas, jį supantys mokyklos korpusai ir platesnis salės tūris stadiono pusėje.",
+  "https://www.kelme.lt/administracija/veiklos-sritys/svietimas/8/"
+ ],
+ [
+  "rumai",
+  "Dvaro rūmai",
+  "Kelmės krašto muziejus · Dvaro rūmai",
+  "Dvaro g. 15",
+  22.93828368,
+  55.63828564,
+  -138,
+  58,
+  6,
+  "Į apskritą parterį atsuktą fasadą puošia centrinis frontonas. Platūs laiptai veda į pagrindinį įėjimą, o abipus jo stoge įrengti mažieji langai.",
+  "https://kelmesmuziejus.lt/"
+ ],
+ [
+  "vartai",
+  "Dvaro vartai",
+  "Kelmės krašto muziejus · Vartų pastatas",
+  "Kelmės dvaro sodyba",
+  22.93756485,
+  55.63854905,
+  -58,
+  31,
+  6,
+  "Virš arkinio pravažiavimo įrengta trijų arkų galerija. Vartų pastatas yra viena iš trijų muziejaus ekspozicijų vietų.",
+  "https://kelmesmuziejus.lt/"
+ ],
+ [
+  "svirnas",
+  "Dvaro svirnas",
+  "Kelmės krašto muziejus · Svirnas",
+  "Kelmės dvaro sodyba",
+  22.93935657,
+  55.63945736,
+  53,
+  49,
+  4,
+  "Medinio svirno ilgąjį fasadą juosia stogo iškyša. Ties įėjimais ją laiko mediniai stulpai su įstrižomis atramomis.",
+  "https://kelmesmuziejus.lt/"
+ ]
+];
+for(const [key,name,full,address,lon,lat,heading,range,z,description,source] of buildings){
+ const nav=[[key,'Bendras'],[key+'-fasadas','Fasadas'],[key+'-kiemas','Kita pusė'],[key+'-planas','Iš viršaus']];
+ const dy=key==='savivaldybe'?15:key==='gimnazija'?5:0;
+ views[key]=[0,dy,z,heading-31,-24,range];
+ views[key+'-fasadas']=[0,0,z,heading,-8,range*.83];
+ views[key+'-kiemas']=[0,dy,z,heading+151,-22,range];
+ views[key+'-planas']=[0,dy,0,heading,-89.8,range*1.14];
+ sites.push({key,name,full,address,lon,lat,heading,description,source,nav,file:key+'.glb'});
+}
 let focus,photo,streets;
 function stop(){spinning=false;$('spin').setAttribute('aria-pressed','false')}
 function layer(street){
@@ -49,37 +161,41 @@ function go(key,instant=false){
  if($('info').open)$('info').close();
  if(!viewer)return;
  const C=Cesium,cam=viewer.camera,region=key==='rajonas';
- if(!region&&!Object.hasOwn(views,key))key='ansamblis';
+ const city=key==='miestas',overview=city||region;
+ if(!overview&&!Object.hasOwn(views,key))key='ansamblis';
  const k=key.startsWith('kelme');
- site=sites[k?1:0];
- $('place').value=region?'rajonas':site.key;
- buttons.forEach((b,i)=>{[b.dataset.view,b.textContent]=region?[['kelme','Kelmė'],['ansamblis','Tytuvėnai']][i]||['','']:(k?kelmeNav:original)[i];b.hidden=region&&i>1});
- $('spin').disabled=region;
+ site=sites.find(s=>s.nav?.some(([id])=>id===key))||sites[k||overview?1:0];
+ $('place').value=overview?key:site.key;
+ const items=region?[['miestas','Kelmės miestas'],['ansamblis','Tytuvėnai']]:city?[['savivaldybe','Savivaldybė'],['kultura','Kultūra'],['rumai','Muziejus'],['kelme','Bažnyčia']]:site.nav||(k?kelmeNav:original);
+ buttons.forEach((b,i)=>{[b.dataset.view,b.textContent]=items[i]||['',''];b.hidden=!items[i]});
+ $('spin').disabled=overview;
  $('poster').hidden=true;showStatus('');
- if(!region)loadSite(site);
  active=key;stop();cam.cancelFlight();
+ if(!overview)loadSite(site);
+ if(!region&&(city||site.full||k))for(const other of sites.slice(2))if(other!==site||city)loadSite(other,true);
+ if(city)loadSite(sites[1],true);
  history.replaceState(null,'','#'+key);
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(key===b.dataset.view)));
- $('title').textContent=region?'Kelmės rajonas':site.name;
- $('label').textContent=region?'LIETUVA':'KELMĖS RAJONAS';
- $('subtitle').textContent=region?'Pasirinkite vietovę žemėlapyje.':k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas';
- $('story').textContent=region?'Atverti Kelmę →':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
-
- if(region||atlas)layer(region);
+ $('title').textContent=region?'Kelmės rajonas':city?'Kelmė':site.name;
+ $('label').textContent=region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
+ $('subtitle').textContent=region?'Pasirinkite vietovę žemėlapyje.':city?'8 objektai miesto žemėlapyje':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
+ $('story').textContent=region?'Kelmės miestas →':city?'Visi objektai ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
+ if(overview||atlas)layer(overview);
  const duration=instant||matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.35;
- if(region){
+ if(overview){
   focus=null;
-  cam.flyTo({destination:C.Rectangle.fromDegrees(22.40,55.42,23.41,55.91),duration});return
+  cam.flyTo({destination:C.Rectangle.fromDegrees(...(city?[22.9188,55.6248,22.946,55.6428]:[22.40,55.42,23.41,55.91])),duration});return
  }
  const [x,y,z,hd,pitch,range]=views[key];
  focus=C.Matrix4.multiplyByPoint(site.anchor,new C.Cartesian3(x,y,z),new C.Cartesian3());
  let scale=Math.max(1,Math.min(2.15,1.08/viewer.scene.canvas.clientWidth*viewer.scene.canvas.clientHeight));
+ if(site.full)scale=Math.max(1,Math.min(1.7,viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.59));
  if(k)scale=Math.max(1,Math.min(2.4,viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.74));
  const offset=new C.HeadingPitchRange(C.Math.toRadians(hd),C.Math.toRadians(pitch),range*scale);
  cam.flyToBoundingSphere(new C.BoundingSphere(focus,1),{duration,offset});
 }
 function fallback(){
- $('poster').hidden=location.hash.startsWith('#kelme');
+ $('poster').hidden=site!==sites[0];
  showStatus('3D vaizdo atverti nepavyko. Patikrinkite „WebGL 2“ ir atnaujinkite puslapį.');
  document.querySelectorAll('aside,nav,#place,#article button,#church button').forEach(el=>el.hidden=true);
  $('home').onclick=()=>location.reload();
@@ -101,13 +217,14 @@ async function start(){
  for(const site of sites){
  const origin=C.Cartesian3.fromDegrees(site.lon,site.lat,.14);
  site.anchor=C.Transforms.eastNorthUpToFixedFrame(origin);
- if(site.key==='kelme'){
-  const rot=C.Matrix3.fromRotationZ(C.Math.toRadians(-57));
+ if(site.full||site.key==='kelme'){
+  const rot=C.Matrix3.fromRotationZ(C.Math.toRadians(-(site.heading??57)));
   C.Matrix4.multiplyByMatrix3(site.anchor,rot,site.anchor);
-  C.Matrix4.multiplyByUniformScale(site.anchor,1.14,site.anchor);
+  if(!site.full)C.Matrix4.multiplyByUniformScale(site.anchor,1.14,site.anchor);
  }
- const far=new C.DistanceDisplayCondition(600,1e7);
- site.marker=viewer.entities.add({position:origin,point:{pixelSize:15,color:C.Color.fromCssColorString('#ad4326'),outlineColor:C.Color.WHITE,outlineWidth:3,disableDepthTestDistance:Infinity,distanceDisplayCondition:far},label:{text:site.name,font:'bold 16px sans-serif',showBackground:true,backgroundColor:C.Color.fromCssColorString('#143b33'),backgroundPadding:new C.Cartesian2(9,6),pixelOffset:new C.Cartesian2(0,-29),distanceDisplayCondition:far,disableDepthTestDistance:Infinity}});
+ const far=new C.DistanceDisplayCondition(site.full?180:450,site.full?4800:1e7);
+ const shift=site.key==='vartai'?[-58,-23]:site.key==='rumai'?[52,20]:site.key==='svirnas'?[45,-36]:site.key==='kultura'?[32,-24]:[0,-27];
+ site.marker=viewer.entities.add({position:origin,point:{pixelSize:15,color:C.Color.fromCssColorString('#ad4326'),outlineColor:C.Color.WHITE,outlineWidth:3,disableDepthTestDistance:Infinity,distanceDisplayCondition:far},label:{text:site.key==='kelme'?'Kelmė':site.name,font:'bold 13px sans-serif',showBackground:true,backgroundColor:C.Color.fromCssColorString('#143b33'),backgroundPadding:new C.Cartesian2(9,6),pixelOffset:new C.Cartesian2(...shift),distanceDisplayCondition:far,disableDepthTestDistance:Infinity}});
  }
  $('home').onclick=()=>go(site.key);$('place').onchange=e=>go(e.target.value);
  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
@@ -128,22 +245,22 @@ async function start(){
  viewer.screenSpaceEventHandler.setInputAction(e=>{
   const hit=sc.pick(e.position);
   const picked=sites.find(s=>s.marker===hit?.id||(s.model&&s.model===hit?.primitive));
-  if(picked){if(picked!==site||active==='rajonas'||picked.marker===hit.id)go(picked.key);else{stop();panel('article')}}
+  if(picked){if(active==='miestas'||picked!==site||active==='rajonas'||picked.marker===hit.id)go(picked.key);else{stop();panel('article')}}
  },C.ScreenSpaceEventType.LEFT_CLICK);
- go(location.hash.slice(1),true);
+ go(location.hash.slice(1)||'miestas',true);
  sc.renderError.addEventListener(fallback);
  }
-async function loadSite(target){
+async function loadSite(target,quiet=false){
  const C=Cesium,sc=viewer.scene;
  if(target.model?.ready)return;
- showStatus('Įkeliamas 3D modelis…');
+ if(!quiet)showStatus('Įkeliamas 3D modelis…');
  if(target.loading)return;
  target.loading=true;
  function failed(e){
   console.error(e);target.loading=false;
   if(target.model)sc.primitives.remove(target.model);
   target.model=null;
-  if(site===target&&active!=='rajonas')showStatus('Modelio įkelti nepavyko. Paspauskite vaizdo mygtuką ir bandykite dar kartą.');
+  if(site===target&&!['rajonas','miestas'].includes(active))showStatus('Modelio įkelti nepavyko. Paspauskite vaizdo mygtuką ir bandykite dar kartą.');
  }
  try{
  const model=target.model=await C.Model.fromGltfAsync({url:target.file,modelMatrix:target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:true,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(1.7,1.65,1.55)});
