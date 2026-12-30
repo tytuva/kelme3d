@@ -7,7 +7,7 @@ function showStatus(text,time=0){
 }
 const stories={
  sportas:["Kelmės sporto centras","Sporto centras tęsia Kelmės sporto mokyklos veiklą. Centre treniruojasi imtynininkai, tinklininkai, krepšininkai ir lengvaatlečiai.","Priešais ilgąjį arenos fasadą plyti aikštė. Dešinėje, už vejos ir tako, stovi Kelmės profesinio rengimo centras."],
- bokstas:["","Kooperacijos gatvėje virš aplinkinių stogų iškyla vandens bokštas. Iš viršaus aiškiai matyti apskritas jo rezervuaro stogas.","Vandens bokštuose rezervuaras iškeliamas aukštai, kad vanduo į tinklą galėtų tekėti veikiamas sunkio jėgos. Kuo didesnis aukščių skirtumas, tuo didesnis slėgis."],
+ bokstas:["","Kooperacijos gatvėje virš aplinkinių stogų iškyla vandens bokštas. Viršutinį rezervuaro kraštą juosia metaliniai turėklai. Virš jų matyti antenos ir Lietuvos vėliava.","Vandens bokštuose rezervuaras iškeliamas aukštai, kad vanduo į tinklą galėtų tekėti veikiamas sunkio jėgos. Kuo didesnis aukščių skirtumas, tuo didesnis slėgis."],
  profesine:["Kelmės profesinio rengimo centras","Kelmėje šis pastatas daugeliui pažįstamas kaip profesinė mokykla. Centre bendrasis ugdymas derinamas su profesiniu mokymu.","Ilgajame keturių aukštų korpuse langai sudaro ištisines juostas. Iš kiemo pusės matyti, kaip jį su žemesniais pastatais jungia trumpesni korpusai."],
  malunas:["Kelmės vandens malūnas","Raudonų plytų vandens malūnas prie Kražantės pastatytas 1892 metais. Virš trijų aukštų mūro kyla stati dvišlaičio stogo pastogė.","Restauruotame malūne įrengta mažoji hidroelektrinė. Greta užtvankos einantis pėsčiųjų takas veda per tiltelį, nuo kurio atsiveria tvenkinys."],
  ligonine:["","Kelmės ligoninė įsikūrusi Nepriklausomybės gatvėje, netoli Kražantės. Iš gatvės pusės takas pro želdinius veda į kiemą tarp dviejų šoninių sparnų.","Kitoje pagrindinio korpuso pusėje yra priėmimo ir skubiosios medicinos pagalbos skyrius. Jo įėjimą lengva atpažinti iš ilgos stoginės virš privažiavimo."],
@@ -461,6 +461,7 @@ function panel(mode){
   $('historyTwo').textContent=second;
   $('description').textContent=site.description;
   $('wikiBlock').hidden=!title;
+  $('towerViews').hidden=site.key!=='bokstas';
   $('wiki').href='https://lt.wikipedia.org/wiki/'+title.replaceAll(' ','_');
   $('wiki').textContent=(site.key==='aukuras'?'Kelmės „Aukuro“ pagrindinė mokykla':title)+' ↗';
   $('reference').href=site.source;
@@ -505,7 +506,7 @@ const views={
 // Camera targets, including the stadium-facing west entrance of Aukuras.
 const cityCameras={
  sportas:[[0,-3,6,29,-21,98],[0,-21,6.6,0,-6,72],[0,1,6,144,-26,97],[0,-6,0,0,-89.8,107]],
- bokstas:[[0,0,21,32,-13,94],[0,0,21,0,-2,89],[0,0,36,151,-21,43],[0,0,22,0,-89.8,77]],
+ bokstas:[[0,0,27,42,-8,100],[0,0,26,306.7,15,69],[0,0,46,-36,-21,38],[0,0,35,0,-89.8,67]],
  profesine:[[-4,10,6,-34,-19,113],[0,-6,7,-1,-5,82],[0,18,6,136,-29,113],[-2,18,0,-1,-89.8,123]],
  malunas:[[3,0,5.3,42,-19,48],[3,-5,5.9,17,-6,39],[3,0,5,158,-22,46],[3,-3,0,17,-89.8,54]],
  ligonine:[[0,-5,5.8,-79,-23,98],[0,-6,5.8,-65,-9,73],[0,6,6,149,-22,85],[0,-6,0,-45,-89.8,107]],
@@ -516,7 +517,7 @@ const cityCameras={
 };
 const buildings=[
  ["sportas","Sporto centras","Kelmės sporto centras","J. Janonio g. 11F",22.91965306,55.62991601,0,96,6.6,"Virš stiklinių įėjimo durų matyti centro pavadinimas. Pažvelkite aukščiau – pro metalinio fasado tinklą išryškėja didžiosios KSC raidės ir geltonos sportininkų figūros.","https://www.kelmesc.lt/apie-mus/"],
- ["bokstas","Vandens bokštas","Kelmės vandens bokštas","Kooperacijos g. 1A",22.921173,55.626996,0,92,21,"Vieta ir rezervuaro plotis įvertinti pagal žemėlapį ir vaizdą iš oro. Bokšto aukštis, šonų forma, spalvos ir antenų išdėstymas yra apytiksliai.","https://www.kelmesvanduo.lt/"],
+ ["bokstas","Vandens bokštas","Kelmės vandens bokštas","Kooperacijos g. 1A",22.921284,55.627005,0,100,27,"Pasirinkite „Nuo gatvės“ ir apžiūrėkite, kaip betoninė atrama viršuje išplatėja į kūgį. Bokšto proporcijos įvertintos pagal gatvės panoramas. Matmenys ir antenų išdėstymas apytiksliai.","https://www.kelmesvanduo.lt/"],
  ["profesine","Profesinio rengimo centras","Kelmės profesinio rengimo centras","J. Janonio g. 11",22.92220652,55.62966162,-1,106,6.8,"Palyginkite senesnėse nuotraukose matomus plytų mūro plotus su šviesia modelio apdaila. Įėjimą dabar žymi aukšta žalia iškaba.","https://www.kprc.lt/"],
  ["malunas","Vandens malūnas","Kelmės vandens malūnas","B. Laucevičiaus g. 37A",22.94188857,55.62844115,17,51,5.9,"Nuo tvenkinio geriausiai matyti trys langų eilės ir aukštai virš žemės įrengtos medinės durys. Dešinėje prie mūro glaudžiasi žemesnis priestatas raudonu stogu.","https://www.infokelme.lt/lankytinos-vietos/kelmes-vandens-malunas/"],
  ["ligonine","Ligoninė","Kelmės ligoninė","Nepriklausomybės g. 2",22.94685602,55.63095777,-45,95,5.9,"Pasirinkę vaizdą iš viršaus pamatysite U formos pagrindinį korpusą, jungtį ir žemą priestatą. Modelyje parodytas pagrindinis ligoninės pastatas su priėmimo skyriumi.","https://www.kelmesligonine.lt/"],
@@ -620,9 +621,9 @@ for(const [key,name,full,address,lon,lat,heading,range,z,description,source] of 
  views[key+'-kiemas']=[0,dy,z,heading+151,-22,range];
  views[key+'-planas']=[0,dy,0,heading,-89.8,range*1.14];
  if(key==="aukuras")nav[2][1]="Praėjimas";
- if(key==="bokstas")nav[2][1]="Viršūnė";
+ if(key==="bokstas"){nav[1][1]="Nuo gatvės";nav[2][1]="Viršūnė"}
  if(cityCameras[key])nav.forEach(([id],i)=>{views[id]=cityCameras[key][i]});
- sites.push({key,name,full,address,lon,lat,heading,description,source,nav,file:key+'.glb'+(['aukuras','sportas','profesine','bokstas','malunas','ligonine'].includes(key)?'?v=penki1':cityCameras[key]?'?v=miestas3':'')});
+ sites.push({key,name,full,address,lon,lat,heading,description,source,nav,file:key+'.glb'+(key==='bokstas'?'?v=kugis1':['aukuras','sportas','profesine','malunas','ligonine'].includes(key)?'?v=penki1':cityCameras[key]?'?v=miestas3':'')});
 }
 const manorKeys=['parkas','rumai','vartai','svirnas'];
 const isManor=s=>manorKeys.includes(s.key);
@@ -690,6 +691,17 @@ function go(key,instant=false){
  if(site.full)scale=Math.max(1,Math.min(1.7,viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.59));
  if(site.key==='parkas')scale=Math.max(1,Math.min(2.6,Math.max(viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.8,viewer.scene.canvas.clientHeight/viewer.scene.canvas.clientWidth)));
  if(k)scale=Math.max(1,Math.min(2.4,viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.74));
+ if(key==='bokstas-fasadas'){
+  // Keep the eye near street level and fit both ground and flag on wide screens.
+  const canvas=viewer.scene.canvas,angle=C.Math.toRadians(hd);
+  const distance=Math.max(range,55*canvas.clientWidth/Math.max(1,canvas.clientHeight));
+  const eye=new C.Cartesian3(-Math.sin(angle)*distance,-Math.cos(angle)*distance,2.8);
+  const destination=C.Matrix4.multiplyByPoint(site.anchor,eye,new C.Cartesian3());
+  const tilt=(Math.atan2(56-2.8,distance)-Math.atan2(2.8,distance))/2;
+  cam.flyTo({destination,orientation:{heading:angle,pitch:tilt,roll:0},duration});
+  return;
+ }
+ if(key==='bokstas')scale=Math.max(1,viewer.scene.canvas.clientWidth/Math.max(1,viewer.scene.canvas.clientHeight)*.56);
  const offset=new C.HeadingPitchRange(C.Math.toRadians(hd),C.Math.toRadians(pitch),range*scale);
  cam.flyToBoundingSphere(new C.BoundingSphere(focus,1),{duration,offset});
 }
