@@ -6,6 +6,11 @@ function showStatus(text,time=0){
  if(time)timer=setTimeout(()=>showStatus(''),time);
 }
 const stories={
+ sportas:["Kelmės sporto centras","Sporto centras tęsia Kelmės sporto mokyklos veiklą. Centre treniruojasi imtynininkai, tinklininkai, krepšininkai ir lengvaatlečiai.","Priešais ilgąjį arenos fasadą plyti aikštė. Dešinėje, už vejos ir tako, stovi Kelmės profesinio rengimo centras."],
+ bokstas:["","Kooperacijos gatvėje virš aplinkinių stogų iškyla vandens bokštas. Iš viršaus aiškiai matyti apskritas jo rezervuaro stogas.","Vandens bokštuose rezervuaras iškeliamas aukštai, kad vanduo į tinklą galėtų tekėti veikiamas sunkio jėgos. Kuo didesnis aukščių skirtumas, tuo didesnis slėgis."],
+ profesine:["Kelmės profesinio rengimo centras","Kelmėje šis pastatas daugeliui pažįstamas kaip profesinė mokykla. Centre bendrasis ugdymas derinamas su profesiniu mokymu.","Ilgajame keturių aukštų korpuse langai sudaro ištisines juostas. Iš kiemo pusės matyti, kaip jį su žemesniais pastatais jungia trumpesni korpusai."],
+ malunas:["Kelmės vandens malūnas","Raudonų plytų vandens malūnas prie Kražantės pastatytas 1892 metais. Virš trijų aukštų mūro kyla stati dvišlaičio stogo pastogė.","Restauruotame malūne įrengta mažoji hidroelektrinė. Greta užtvankos einantis pėsčiųjų takas veda per tiltelį, nuo kurio atsiveria tvenkinys."],
+ ligonine:["","Kelmės ligoninė įsikūrusi Nepriklausomybės gatvėje, netoli Kražantės. Iš gatvės pusės takas pro želdinius veda į kiemą tarp dviejų šoninių sparnų.","Kitoje pagrindinio korpuso pusėje yra priėmimo ir skubiosios medicinos pagalbos skyrius. Jo įėjimą lengva atpažinti iš ilgos stoginės virš privažiavimo."],
  "savivaldybe": [
   "Kelmės rajono savivaldybė",
   "Kelmėje įsikūrusi rajono savivaldybės administracija aptarnauja trijų miestų – Kelmės, Tytuvėnų ir Užvenčio – bei aplinkinių miestelių ir kaimų gyventojus.",
@@ -48,6 +53,10 @@ const stories={
  ]
 };
 const albums={
+ sportas:[["Sporto centras ir aikštė","https://www.kelmesc.lt/uploads/_CGSmartImage/1716703099_0_photo_1-d8a60cae6d623e4ae9dd34b6e78e9a74.jpg","Kelmės sporto centras","https://www.kelmesc.lt/"],["Fasado detalė ir įėjimas","https://www.kelmesc.lt/uploads/_CGSmartImage/1716701874_0_photo_1-d85c1415b20684ed407657004609cccd.jpg","Kelmės sporto centras","https://www.kelmesc.lt/"]],
+ profesine:[["Mokyklos fasadas prieš apdailos pakeitimą","foto/profesine-1.jpg","Vilensija","https://commons.wikimedia.org/wiki/File:Kelm%C4%97%2C_profesinio_rengimo_centras_1.JPG","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],["Šoninis korpusas ir kiemas","foto/profesine-2.jpg","Vilensija","https://commons.wikimedia.org/wiki/File:Kelm%C4%97%2C_profesinio_rengimo_centras_2.JPG","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"]],
+ malunas:[["Malūnas nuo tvenkinio","https://www.infokelme.lt/data/tourism_objects/large/img_1208.jpg","Kelmės turizmo informacijos centras","https://www.infokelme.lt/lankytinos-vietos/kelmes-vandens-malunas/"],["Priestatas ir tiltelis","https://photos.trip.lt/2cd9864e-2aa0-4cc0-b19e-9e79ccc7b1cb/3840x2160?crop=true","Trip.lt","https://trip.lt/place/kelmes-senasis-vandens-malunas"]],
+ ligonine:[["Ligoninė ir priėmimo skyriaus stoginė","https://www.kelmesligonine.lt/wp-content/uploads/277890616_2072037099635281_6372100287217749223_n.jpg","Kelmės ligoninė","https://www.kelmesligonine.lt/ligonines-skyriai/vidaus-lygu-skyrius/"],["Iškaba ir pagrindinis korpusas","https://www.kelmesligonine.lt/wp-content/uploads/hospital-sign-lightened-20261026.jpg","Kelmės ligoninė","https://www.kelmesligonine.lt/"]],
  "savivaldybe": [
   [
    "Savivaldybė nuo Vytauto Didžiojo gatvės · 2015 m.",
@@ -292,6 +301,10 @@ const albums={
 let albumKey='',slide=0,clearMotion=()=>{};
 // Album order. Local eye and target (metres), horizontal field of view (degrees), photo width/height.
 const photoViews={
+ sportas:[[54,-66,6,2,-11,6,68,2.28],[42,-62,5.2,5,-21,6.1,51,1.306]],
+ profesine:[[-44,-29,2,-9,-3,7.3,78,1.5],[63,-26,2,22,10,7,68,1.5]],
+ malunas:[[-24,-45,2,3,0,5,45,1.5],[25,-27,2,4,0,6.1,62,1.78]],
+ ligonine:[[-36,-43,2,-2,-6,5.3,69,1.56],[-10,62,2,-13,15,6,57,1.66]],
  savivaldybe:[[34,-49,2.2,6.7,-16,5.2,55,1.33],[24,-51,2,0,-15,4.6,63,1.66]],
  aukuras:[[-101,-5,2,-28,7.8,6.7,61,1.44],[-53,29,2.15,-29,12,5.2,70,2.1]],
  gimnazija:[[-37,-46,2,-8,-5,7.75,61,1.33],[40,-19,1.9,23,-4,8.2,80,1.375],[44,39,2,7,10,7.86,65,1.42]],
@@ -364,6 +377,8 @@ function closeComparison(){
 function openPhotos(){
  if(albumKey!==site.key){albumKey=site.key;slide=0}
  closeComparison();
+ $('photos').hidden=!albums[albumKey];
+ if(!albums[albumKey])return;
  const target=site.full?'building':site.key==='kelme'?'church':'article';
  const anchor=site.full?$('buildingAddress'):$(target).querySelector('h2');
  anchor.after($('photos'));
@@ -409,7 +424,7 @@ function bindKeyboard(C,cam,scene){
  window.addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||editing(e.target))return;
   if($('info').open){
-   if($('photos').closest('#info')&&$('photos').getClientRects().length&&['ArrowLeft','ArrowRight'].includes(e.code)){
+   if(albums[albumKey]&&$('photos').closest('#info')&&$('photos').getClientRects().length&&['ArrowLeft','ArrowRight'].includes(e.code)){
     e.preventDefault();displayPhoto(e.code==='ArrowRight'?1:-1)
    }
    return;
@@ -445,9 +460,11 @@ function panel(mode){
   $('historyOne').textContent=first;
   $('historyTwo').textContent=second;
   $('description').textContent=site.description;
+  $('wikiBlock').hidden=!title;
   $('wiki').href='https://lt.wikipedia.org/wiki/'+title.replaceAll(' ','_');
   $('wiki').textContent=(site.key==='aukuras'?'Kelmės „Aukuro“ pagrindinė mokykla':title)+' ↗';
   $('reference').href=site.source;
+  $('reference').textContent=site.key==='malunas'?'Turizmo informacija ↗':site.key==='bokstas'?'Kelmės vanduo ↗':'Įstaigos informacija ↗';
   $('download').href=site.key==='parkas'?'Kelmes-dvaras.glb':site.file;
   $('download').textContent=site.key==='parkas'?'Visa sodyba (GLB)':'Atsisiųsti GLB';
   $('estateLinks').hidden=!isManor(site);
@@ -487,12 +504,22 @@ const views={
 };
 // Camera targets, including the stadium-facing west entrance of Aukuras.
 const cityCameras={
+ sportas:[[0,-3,6,29,-21,98],[0,-21,6.6,0,-6,72],[0,1,6,144,-26,97],[0,-6,0,0,-89.8,107]],
+ bokstas:[[0,0,21,32,-13,94],[0,0,21,0,-2,89],[0,0,36,151,-21,43],[0,0,22,0,-89.8,77]],
+ profesine:[[-4,10,6,-34,-19,113],[0,-6,7,-1,-5,82],[0,18,6,136,-29,113],[-2,18,0,-1,-89.8,123]],
+ malunas:[[3,0,5.3,42,-19,48],[3,-5,5.9,17,-6,39],[3,0,5,158,-22,46],[3,-3,0,17,-89.8,54]],
+ ligonine:[[0,-5,5.8,-79,-23,98],[0,-6,5.8,-65,-9,73],[0,6,6,149,-22,85],[0,-6,0,-45,-89.8,107]],
  savivaldybe:[[5,-9,4.8,107,-21,69],[6.2,-17.9,5.1,135,-6,42],[2,14,4,284,-25,93],[4,16,0,135,-89.8,99]],
  gimnazija:[[0,1,7,44,-21,85],[0,-6.8,8,72,-6,71],[0,9,7,304,-19,79],[0,4,0,72,-89.8,86]],
- aukuras:[[-7,10,5,71,-26,119],[-28,11,5.4,46,-5,96],[0,10,5,-113,-27,122],[-5,11,0,46,-89.8,145]],
+ aukuras:[[-7,10,5,71,-26,119],[-28,11,5.4,46,-5,96],[12.55,-8.53,2.46,-134,-1.5,26.5],[-5,11,0,46,-89.8,145]],
  kultura:[[-5,-10,5.1,-54,-21,90],[-5,-24,5.3,-25,-6,73],[-6,-4,5,131,-26,92],[-6,-10,0,-25,-89.8,113]]
 };
 const buildings=[
+ ["sportas","Sporto centras","Kelmės sporto centras","J. Janonio g. 11F",22.91965306,55.62991601,0,96,6.6,"Virš stiklinių įėjimo durų matyti centro pavadinimas. Pažvelkite aukščiau – pro metalinio fasado tinklą išryškėja didžiosios KSC raidės ir geltonos sportininkų figūros.","https://www.kelmesc.lt/apie-mus/"],
+ ["bokstas","Vandens bokštas","Kelmės vandens bokštas","Kooperacijos g. 1A",22.921173,55.626996,0,92,21,"Vieta ir rezervuaro plotis įvertinti pagal žemėlapį ir vaizdą iš oro. Bokšto aukštis, šonų forma, spalvos ir antenų išdėstymas yra apytiksliai.","https://www.kelmesvanduo.lt/"],
+ ["profesine","Profesinio rengimo centras","Kelmės profesinio rengimo centras","J. Janonio g. 11",22.92220652,55.62966162,-1,106,6.8,"Palyginkite senesnėse nuotraukose matomus plytų mūro plotus su šviesia modelio apdaila. Įėjimą dabar žymi aukšta žalia iškaba.","https://www.kprc.lt/"],
+ ["malunas","Vandens malūnas","Kelmės vandens malūnas","B. Laucevičiaus g. 37A",22.94188857,55.62844115,17,51,5.9,"Nuo tvenkinio geriausiai matyti trys langų eilės ir aukštai virš žemės įrengtos medinės durys. Dešinėje prie mūro glaudžiasi žemesnis priestatas raudonu stogu.","https://www.infokelme.lt/lankytinos-vietos/kelmes-vandens-malunas/"],
+ ["ligonine","Ligoninė","Kelmės ligoninė","Nepriklausomybės g. 2",22.94685602,55.63095777,-45,95,5.9,"Pasirinkę vaizdą iš viršaus pamatysite U formos pagrindinį korpusą, jungtį ir žemą priestatą. Modelyje parodytas pagrindinis ligoninės pastatas su priėmimo skyriumi.","https://www.kelmesligonine.lt/"],
  [
   "savivaldybe",
   "Savivaldybė",
@@ -542,7 +569,7 @@ const buildings=[
   -44,
   115,
   5,
-  "Nuo stadiono matyti ilgas trijų aukštų klasių korpusas ir žemesnė sporto salė su aukštai įrengta langų eile. Prie jų sandūros išsikiša įėjimo stogelis.",
+  "Nuo stadiono matyti ilgas trijų aukštų klasių korpusas ir žemesnė sporto salė su aukštai įrengta langų eile. Pasirinkite „Praėjimas“, kad iš kitos mokyklos pusės pamatytumėte atvirą kelią į vidinį kiemą.",
   "https://www.kelmesaukuras.lt/mokykla/istorija/"
  ],
  [
@@ -592,8 +619,10 @@ for(const [key,name,full,address,lon,lat,heading,range,z,description,source] of 
  views[key+'-fasadas']=[0,0,z,heading,-8,range*.83];
  views[key+'-kiemas']=[0,dy,z,heading+151,-22,range];
  views[key+'-planas']=[0,dy,0,heading,-89.8,range*1.14];
+ if(key==="aukuras")nav[2][1]="Praėjimas";
+ if(key==="bokstas")nav[2][1]="Viršūnė";
  if(cityCameras[key])nav.forEach(([id],i)=>{views[id]=cityCameras[key][i]});
- sites.push({key,name,full,address,lon,lat,heading,description,source,nav,file:key+'.glb'+(cityCameras[key]?'?v=miestas3':'')});
+ sites.push({key,name,full,address,lon,lat,heading,description,source,nav,file:key+'.glb'+(['aukuras','sportas','profesine','bokstas','malunas','ligonine'].includes(key)?'?v=penki1':cityCameras[key]?'?v=miestas3':'')});
 }
 const manorKeys=['parkas','rumai','vartai','svirnas'];
 const isManor=s=>manorKeys.includes(s.key);
@@ -647,13 +676,13 @@ function go(key,instant=false){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(key===b.dataset.view)));
  $('title').textContent=region?'Kelmės rajonas':city?'Kelmė':site.name;
  $('label').textContent=region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
- $('subtitle').textContent=region?'Pasirinkite vietovę žemėlapyje.':city?'8 objektai miesto žemėlapyje':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
+ $('subtitle').textContent=region?'Pasirinkite vietovę žemėlapyje.':city?(sites.length-1)+' objektų miesto žemėlapyje':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
  $('story').textContent=region?'Kelmės miestas →':city?'Visi objektai ↗':site.key==='parkas'?'Apie parką ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
  if(overview||atlas)layer(overview);
  const duration=instant||matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.35;
  if(overview){
   focus=null;
-  cam.flyTo({destination:C.Rectangle.fromDegrees(...(city?[22.9188,55.6248,22.946,55.6428]:[22.40,55.42,23.41,55.91])),duration});return
+  cam.flyTo({destination:C.Rectangle.fromDegrees(...(city?[22.9171,55.6248,22.9497,55.6428]:[22.40,55.42,23.41,55.91])),duration});return
  }
  const [x,y,z,hd,pitch,range]=views[key];
  focus=C.Matrix4.multiplyByPoint(site.anchor,new C.Cartesian3(x,y,z),new C.Cartesian3());
@@ -700,7 +729,7 @@ async function start(){
   }
  }
  const far=new C.DistanceDisplayCondition(site.full?180:450,site.full?4800:1e7);
- const shift=site.key==='vartai'?[-58,-23]:site.key==='rumai'?[52,20]:site.key==='svirnas'?[45,-36]:site.key==='kultura'?[32,-24]:[0,-27];
+ const shift=site.key==='sportas'?[-55,-30]:site.key==='profesine'?[53,21]:site.key==='ligonine'?[18,-30]:site.key==='vartai'?[-58,-23]:site.key==='rumai'?[52,20]:site.key==='svirnas'?[45,-36]:site.key==='kultura'?[32,-24]:[0,-27];
  if(site.key==='parkas')continue;
  site.marker=viewer.entities.add({position:origin,point:{pixelSize:15,color:C.Color.fromCssColorString('#ad4326'),outlineColor:C.Color.WHITE,outlineWidth:3,disableDepthTestDistance:Infinity,distanceDisplayCondition:far},label:{text:site.key==='kelme'?'Kelmė':site.name,font:'bold 13px sans-serif',showBackground:true,backgroundColor:C.Color.fromCssColorString('#143b33'),backgroundPadding:new C.Cartesian2(9,6),pixelOffset:new C.Cartesian2(...shift),distanceDisplayCondition:far,disableDepthTestDistance:Infinity}});
  }
