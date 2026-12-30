@@ -141,7 +141,7 @@ const district=(()=>{
  }
  let streetModel,streetLoading=false;
  function streetLayer(eye){
-  const show=$('streets').checked&&!estatePast()&&V.distance(eye,town.origin)<4400;
+  const show=$('streets').checked&&!(historicTownRequested()||estatePast())&&V.distance(eye,town.origin)<4400;
   if(streetModel){streetModel.show=show;return}
   if(!show||streetLoading)return;
   streetLoading=true;
@@ -160,7 +160,7 @@ const district=(()=>{
   streetLayer(eye);
   for(const cell of grid){
    const d=V.distance(eye,cell.center);
-   const lod=estatePast()||!enabled||d>4200?0:d<850?2:1;
+   const lod=(historicTownRequested()||estatePast())||!enabled||d>4200?0:d<850?2:1;
    if(lod===cell.lod)continue;
    if(!lod)clear(cell);else queue.push({cell,d,lod});
   }
@@ -170,10 +170,10 @@ const district=(()=>{
   }
   if(queue.length>5)viewer.scene.requestRender();
   for(const s of sites){
-   const d=V.distance(eye,s.origin),show=(!estatePast()||timeline()===periods.town&&['kelme','evangeliku'].includes(s.key))&&d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600);
+   const d=V.distance(eye,s.origin),show=(!(historicTownRequested()||estatePast())||timeline()===periods.town&&s.key==='evangeliku')&&d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600);
    if(show&&!s.model&&!s.loading&&!s.failed)loadSite(s,true);
    if(s.model)s.model.show=show;
-   if(s.marker)s.marker.show=site!==town&&active!=='parkas-tvenkiniai'&&!estatePast()&&active!=='reljefas'&&$('comparison').hidden;
+   if(s.marker)s.marker.show=site!==town&&active!=='parkas-tvenkiniai'&&!(historicTownRequested()||estatePast())&&active!=='reljefas'&&$('comparison').hidden;
   }
  }
  function start(){

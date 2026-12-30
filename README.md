@@ -68,7 +68,7 @@ Istorinis vaizdas apibendrina 1937–1939 m. ir ankstesnių nuotraukų architekt
 - [Kelmės miesto bendrasis planas](https://www.kelme.lt/wp-content/uploads/2022/03/Aiskinamasis-rastas.pdf#page=33) – istorinės aikštės ir gatvių kryptys.
 - [Poly Haven](https://polyhaven.com/) CC0 paviršiai – dark_wood, red_bricks_04, white_plaster_02, clay_roof_tiles_02, cobblestone_05, leafy_grass. Iškabų ir lapijos tekstūros sukurtos šiam modeliui.
 
-### Ką rodo devyni palyginimai
+### Ką rodo trylika palyginimų
 
 Šaltinis – [Kelmės Žemaitės viešosios bibliotekos fotografijų rinkinys](https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/). Nuotraukos skirtingų laikotarpių. Galerijoje jos visos lyginamos su viena interpretacine 1937–1939 m. scena. Nuotraukos įkeliamos iš bibliotekos svetainės.
 
@@ -83,6 +83,10 @@ Istorinis vaizdas apibendrina 1937–1939 m. ir ankstesnių nuotraukų architekt
 | [Turgaus aikštės fragmentas](https://tytuva.github.io/kelme3d/#centras-foto-7-1938) | Iš laužytos užstatymo linijos išsikišęs dviaukštis, balkonai ir skirtingo pločio gretimi namai | Tikslus sklypas ir šoninių fasadų proporcijos |
 | [Pagrindinė gatvė](https://tytuva.github.io/kelme3d/#centras-foto-8-1938) | Dviaukščiai plytų mūro fasadai, balkonai, iškilus parapetas ir vitrinos | Tolumoje esančio bokšto bei iškabų detalės |
 | [Vaizdas iš bokšto](https://tytuva.github.io/kelme3d/#centras-foto-9-1938) | Pagrindinės gatvės perspektyva, skirtingos kraigų kryptys, užstatymo tankis | Tolimesni kvartalai už rekonstrukcijos ribų |
+| [Antroji panorama iš bokšto](https://tytuva.github.io/kelme3d/#centras-foto-10-1938) | Dviaukščio namo frontonas, gatvės plotis, aptvarai ir vežimai | Apie 1915 m. vaizdas, užstatymas vėliau galėjo kisti |
+| [Evangelikų bažnyčia](https://tytuva.github.io/kelme3d/#centras-foto-11-1938) | Šventoriaus tvora, medžiai, stulpai ir bokštas | Želdiniai pavaizduoti vasarą |
+| [Kražių gatvė](https://tytuva.github.io/kelme3d/#centras-foto-12-1938) | Medinių namų eilės ir katalikų bažnyčios bokštas | Apie 1915 m. perspektyva, namų vietos apytikslės |
+| [Katalikų bažnyčia](https://tytuva.github.io/kelme3d/#centras-foto-13-1938) | Pietinis fasadas, bokštas ir stogas | Kameros vieta apytikslė |
 
 ### Dabartinis centras ir parduotuvės
 
@@ -104,6 +108,12 @@ Istorinis vaizdas apibendrina 1937–1939 m. ir ankstesnių nuotraukų architekt
 
 ## Vytauto Didžiojo gatvė
 
-[Kultūros centras](https://tytuva.github.io/kelme3d/#kultura) rodomas dabartiniame žemėlapyje. [Evangelikų reformatų bažnyčia](https://tytuva.github.io/kelme3d/#evangeliku) matoma ir [tarpukario vaizde](https://tytuva.github.io/kelme3d/#evangeliku-1938). Abiem laikotarpiais naudojamas tas pats bažnyčios ir jos aplinkos modelis.
+[Kultūros centras](https://tytuva.github.io/kelme3d/#kultura) rodomas dabartiniame žemėlapyje. [Evangelikų reformatų bažnyčia](https://tytuva.github.io/kelme3d/#evangeliku) matoma ir [tarpukario vaizde](https://tytuva.github.io/kelme3d/#evangeliku-1938). Abiem laikotarpiais naudojamas tas pats bažnyčios pastatas. Istoriniame vaizde šventorius, medžiai ir tvora yra centro modelio dalis. Bokšto fasadas pritaikytas pagal senąją nuotrauką.
 
 Abu modeliai turi bendrą koordinačių pradžią. Žemėlapis surenka GLB failus iš aplanke „objektai“ saugomų dalių. Norėdami atsisiųsti visą modelį, pasirinkite „Apie pastatą“ → „Atsisiųsti originalų GLB“.
+
+## Dvi bažnyčios ir senosios gatvės
+
+[Vytauto gatvė](https://tytuva.github.io/kelme3d/#centras-rytai-1938) jungia turgavietę su evangelikų bažnyčia. [Kražių gatvė](https://tytuva.github.io/kelme3d/#centras-kraziu-1938) veda link [katalikų bažnyčios](https://tytuva.github.io/kelme3d/#kelme-1938). Tarpukario katalikų bažnyčia su aplinka įkeliama iš šešių „objektai/kelme1938“ dalių. Visą originalų GLB galima atsisiųsti atvėrus bažnyčios aprašymą tarpukario vaizde.
+
+Pagal [Žemaitės viešosios bibliotekos fotografijas](https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/) atkurta gatvės perspektyva ir atskiri fasadai. Kiemai, želdiniai, nematomos namų pusės ir sklypų ribos interpretuoti. Kai kurios nuotraukos ankstesnės už 1937–1939 m.
