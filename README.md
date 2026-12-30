@@ -101,3 +101,9 @@ Istorinis vaizdas apibendrina 1937–1939 m. ir ankstesnių nuotraukų architekt
 [Gatvių modelį](gatves.glb) galima išjungti skiltyje „Laikas ir sluoksniai“. Jame apie 54 km Kelmės ir jos prieigų gatvių bei privažiavimų. Tai 3D vizualizacija. Juostų pločiai, šaligatviai, žibintai, šviesoforai ir dalis ženklinimo sumodeliuoti apytiksliai.
 
 [Geometrijos duomenys](data/centras-osm.json) © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), per Geofabrik. Vietinės koordinatės metrais. Atskaitos taškas ir ašių posūkis nurodyti laukuose „origin“ ir „rotation“. „build“ įrašai saugo 62 kontūrų identifikatorius, pastatų tipus, aukštų skaičius (0 reiškia nežinomą) ir kontūro taškus. „roads“ įrašai saugo OSM kelio ID, pavadinimą, klasę, sankryžos tipą ir trasos taškus. „parking“ pateikia aikštelių kontūrus, „cross“ – perėjų taškus.
+
+## Vytauto Didžiojo gatvė
+
+[Kultūros centras](https://tytuva.github.io/kelme3d/#kultura) rodomas dabartiniame žemėlapyje. [Evangelikų reformatų bažnyčia](https://tytuva.github.io/kelme3d/#evangeliku) matoma ir [tarpukario vaizde](https://tytuva.github.io/kelme3d/#evangeliku-1938). Abiem laikotarpiais naudojamas tas pats bažnyčios ir jos aplinkos modelis.
+
+Abu modeliai turi bendrą koordinačių pradžią. Žemėlapis surenka GLB failus iš aplanke „objektai“ saugomų dalių. Norėdami atsisiųsti visą modelį, pasirinkite „Apie pastatą“ → „Atsisiųsti originalų GLB“.

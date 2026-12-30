@@ -6,6 +6,7 @@ function showStatus(text,time=0){
  if(time)timer=setTimeout(()=>showStatus(''),time);
 }
 const stories={
+ evangeliku:['Kelmės evangelikų reformatų bažnyčia','1615 m. Jurgis Gruževskis finansavo Kelmės evangelikų reformatų bažnyčios statybą. Vienanavėje bažnyčioje dera gotikos ir renesanso bruožai.','Nuo kultūros centro pusės matyti bokštas su laikrodžiu, iš kitos pusės – trisienė apsidė. Pasirinkę „Tarpukaris“ pamatysite bažnyčią šalia rekonstruoto miesto centro.'],
  sportas:["Kelmės sporto centras","Sporto centras tęsia Kelmės sporto mokyklos veiklą. Centre treniruojasi imtynininkai, tinklininkai, krepšininkai ir lengvaatlečiai.","Priešais ilgąjį arenos fasadą plyti aikštė. Dešinėje, už vejos ir tako, stovi Kelmės profesinio rengimo centras."],
  bokstas:["","Kooperacijos gatvėje virš aplinkinių stogų iškyla vandens bokštas. Viršutinį rezervuaro kraštą juosia metaliniai turėklai. Virš jų matyti antenos ir Lietuvos vėliava.","Vandens bokštuose rezervuaras iškeliamas aukštai, kad vanduo į tinklą galėtų tekėti veikiamas sunkio jėgos. Kuo didesnis aukščių skirtumas, tuo didesnis slėgis."],
  profesine:["Kelmės profesinio rengimo centras","Kelmėje šis pastatas daugeliui pažįstamas kaip profesinė mokykla. Centre bendrasis ugdymas derinamas su profesiniu mokymu.","Ilgajame keturių aukštų korpuse langai sudaro ištisines juostas. Iš kiemo pusės matyti, kaip jį su žemesniais pastatais jungia trumpesni korpusai."],
@@ -327,7 +328,7 @@ const photoViews={
  savivaldybe:[[34,-49,2.2,6.7,-16,5.2,55,1.33],[24,-51,2,0,-15,4.6,63,1.66]],
  aukuras:[[-101,-5,2,-28,7.8,6.7,61,1.44],[-53,29,2.15,-29,12,5.2,70,2.1]],
  gimnazija:[[-37,-46,2,-8,-5,7.75,61,1.33],[40,-19,1.9,23,-4,8.2,80,1.375],[44,39,2,7,10,7.86,65,1.42]],
- kultura:[[-2,-44,1.8,-1,-21,4.5,65,1.33],[18,-43,1.9,9.3,-21,6,78,1.33],[-20,-55,1.9,-21.94,-29,4.42,57,1.33]],
+ kultura:[[-45,-9,1.8,-44,16,4.35,65,1.33],[-25,-8,1.9,-33,15,6,78,1.33],[-63,-19,1.9,-65,5,4.42,57,1.33]],
  rumai:[[-2,-59,2.9,-4,0,6,52,1.58],[-23,-22,2,-2,-5,6.2,76,1.5],[84,180,2.4,6,-6,.4,43,1.59]],
  vartai:[[-3,-23,1.75,0,0,6,54,0.75],[2,-24,1.9,-4,0,5.7,68,1.5],[2,-40,1.8,-4,0,5.5,53,1.5]],
  svirnas:[[2,-55,2,0,0,4.8,56,1.33],[26,-14,2,10,-1,3.6,72,1.5],[-29,-7,2,-16,0,4,55,1.5]],
@@ -512,7 +513,7 @@ function panel(mode){
   $('wiki').href='https://lt.wikipedia.org/wiki/'+title.replaceAll(' ','_');
   $('wiki').textContent=(site.key==='aukuras'?'Kelmės „Aukuro“ pagrindinė mokykla':title)+' ↗';
   $('reference').href=site.source;
-  $('reference').textContent=site.key==='malunas'?'Turizmo informacija ↗':site.key==='bokstas'?'Kelmės vanduo ↗':'Įstaigos informacija ↗';
+  $('reference').textContent=site.key==='evangeliku'?'Kelmės turizmo informacijos centras ↗':site.key==='malunas'?'Turizmo informacija ↗':site.key==='bokstas'?'Kelmės vanduo ↗':'Įstaigos informacija ↗';
   $('download').href=site.key==='parkas'?'Kelmes-dvaras.glb':site.file;
   $('download').textContent=site.key==='parkas'?'Visa sodyba (GLB)':'Atsisiųsti GLB';
   $('estateLinks').hidden=!isManor(site);
@@ -522,6 +523,12 @@ function panel(mode){
    $('download').href='centras-1938.glb?v=gatves7';$('download').textContent='Tarpukario GLB';
   }
  }
+ if(detail&&paired[site.key]){
+  $('download').href='#'+site.key;
+  $('download').download=paired[site.key].file;
+  $('download').textContent='Atsisiųsti originalų GLB';
+ }else $('download').download='';
+ $('reformedLinks').hidden=!detail||site.key!=='evangeliku';
  const church=mode==='article'&&site===sites[1];
  $('church').hidden=!church;
  for(const id of ['article','guide','credits'])$(id).hidden=((church||detail)&&id==='article')||(mode!==id&&!(mode==='article'&&id==='credits'));
@@ -538,6 +545,7 @@ $('share').onclick=async()=>{
   else{await navigator.clipboard.writeText(url);showStatus('Nuoroda nukopijuota',2400)}
  }catch(e){if(e.name!=='AbortError')prompt('Nukopijuokite nuorodą',url)}
 };
+$('reformedLinks').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.hash.slice(1))});
 $('estateLinks').querySelectorAll('a[href^="#"]').forEach(link=>link.onclick=e=>{e.preventDefault();go(link.hash.slice(1))});
 const sites=[{name:'Tytuvėnai',lon:23.20048571,lat:55.59688034,key:'ansamblis'},
  {name:'Kelmė',lon:22.9322809,lat:55.63362261,key:'kelme'}];
@@ -565,9 +573,11 @@ const cityCameras={
  savivaldybe:[[5,-9,4.8,107,-21,69],[6.2,-17.9,5.1,135,-6,42],[2,14,4,284,-25,93],[4,16,0,135,-89.8,99]],
  gimnazija:[[0,1,7,44,-21,85],[0,-6.8,8,72,-6,71],[0,9,7,304,-19,79],[0,4,0,72,-89.8,86]],
  aukuras:[[-7,10,5,71,-26,119],[-28,11,5.4,46,-5,96],[12.55,-8.53,2.46,-134,-1.5,26.5],[-5,11,0,46,-89.8,145]],
- kultura:[[-5,-10,5.1,-54,-21,90],[-5,-24,5.3,-25,-6,73],[-6,-4,5,131,-26,92],[-6,-10,0,-25,-89.8,113]]
+ evangeliku:[[12,0,16.5,10,-16,88],[3,0,16.5,63,-7,78],[19,0,10,175,-21,75],[15,0,0,-27,-89.8,92]],
+ kultura:[[-42,24,6.8,-52,-20,100],[-44,16,4.35,-27,-2,24],[-44,33,6.5,131,-24,105],[-44,25,0,-27,-89.8,122]]
 };
 const buildings=[
+ ['evangeliku','Evangelikų reformatų bažnyčia','Kelmės evangelikų reformatų bažnyčia','Vytauto Didžiojo g. 75',22.93641185,55.63185595,-27,80,13,'Abiem laikotarpiais rodomas tas pats bažnyčios modelis. Sklypo aplinka ir architektūros detalės nėra atskirai atkurtos pagal tarpukario nuotraukas.','https://www.infokelme.lt/lankytinos-vietos/kelmes-evangeliku-reformatu-baznycia/route_id-13/'],
  ["sportas","Sporto centras","Kelmės sporto centras","J. Janonio g. 11F",22.91965306,55.62991601,0,96,6.6,"Virš stiklinių įėjimo durų matyti centro pavadinimas. Pažvelkite aukščiau – pro metalinio fasado tinklą išryškėja didžiosios KSC raidės ir geltonos sportininkų figūros.","https://www.kelmesc.lt/apie-mus/"],
  ["bokstas","Vandens bokštas","Kelmės vandens bokštas","Kooperacijos g. 1A",22.921284,55.627005,0,100,27,"Pasirinkite „Nuo gatvės“ ir apžiūrėkite, kaip betoninė atrama viršuje išplatėja į kūgį. Bokšto proporcijos įvertintos pagal gatvės panoramas. Matmenys ir antenų išdėstymas apytiksliai.","https://www.kelmesvanduo.lt/"],
  ["profesine","Profesinio rengimo centras","Kelmės profesinio rengimo centras","J. Janonio g. 11",22.92220652,55.62966162,-1,106,6.8,"Palyginkite senesnėse nuotraukose matomus plytų mūro plotus su šviesia modelio apdaila. Įėjimą dabar žymi aukšta žalia iškaba.","https://www.kprc.lt/"],
@@ -672,6 +682,7 @@ for(const [key,name,full,address,lon,lat,heading,range,z,description,source] of 
  views[key+'-fasadas']=[0,0,z,heading,-8,range*.83];
  views[key+'-kiemas']=[0,dy,z,heading+151,-22,range];
  views[key+'-planas']=[0,dy,0,heading,-89.8,range*1.14];
+ if(key==='evangeliku')nav[2][1]='Apsidė';
  if(key==="aukuras")nav[2][1]="Praėjimas";
  if(key==="bokstas"){nav[1][1]="Nuo gatvės";nav[2][1]="Viršūnė"}
  if(cityCameras[key])nav.forEach(([id],i)=>{views[id]=cityCameras[key][i]});
@@ -813,7 +824,7 @@ function townTitle(key){
  if(streetViews[key])return streetViews[key][0];
  return pastRequested?({ 'centras-aikste':'Turgaus aikštė','centras-vytauto':'Vytauto gatvė','centras-krautuves':'Krautuvės','centras-sinagogos':'Sinagogos','centras-spauda':'Spaudos kioskas','centras-planas':'Centro planas'}[key]||'Miesto centras'):'Miesto centras';
 }
-function timeline(){return site===town?periods.town:isManor(site)?periods.manor:null}
+function timeline(){return site===town||site?.key==='evangeliku'?periods.town:isManor(site)?periods.manor:null}
 function estatePast(){return !!(pastRequested&&timeline()?.model?.ready)}
 function syncViewLink(){
  const comparison=albumKey==='centras'&&!$('comparison').hidden;
@@ -821,22 +832,23 @@ function syncViewLink(){
  history.replaceState(null,'','#'+key+(pastRequested&&timeline()?'-'+timeline().year:''));
 }
 function updatePeriod(){
- const era=timeline(),past=estatePast();
+ const era=timeline(),past=estatePast(),historicCentre=era===periods.town;
  for(const entry of Object.values(periods))if(entry.model?.ready)entry.model.show=past&&entry===era;
  $('era').hidden=!era;
  $('oldEstate').setAttribute('aria-pressed',String(pastRequested));
  $('newEstate').setAttribute('aria-pressed',String(!pastRequested));
  if(era){
   $('oldEstate').textContent=era.loading&&pastRequested?'Kraunama…':era.label;
-  $('label').textContent=past?(site===town?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):'KELMĖ';
+  $('label').textContent=past?(historicCentre?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):'KELMĖ';
+  $('archiveView').hidden=site.key==='evangeliku';
   const hint=site===town?'Senosios Kelmės nuotraukos':'Vaizdas nuo tvenkinio';
   $('archiveView').title=hint;$('archiveView').setAttribute('aria-label',hint);
  }
  if(site===town&&streetViews[active]){ $('era').hidden=true;$('title').textContent=townTitle(active);$('subtitle').textContent=streetViews[active][1];$('place').value=active }
  else if(site===town){$('title').textContent=townTitle(active);$('subtitle').textContent=pastRequested?'Turgaus aikštė ir aplinkinės gatvės':'Gatvės, aikštė ir parduotuvės';buttons[0].dataset.view=$('place').value=pastRequested?'centras-1938':'centras';buttons[0].setAttribute('aria-current',String(active==='centras'));(pastRequested?town.nav.slice(1,4):[['centras-sankryza','Sankryža'],['centras-vitrinos','Vitrinos'],['maxima-vytauto','Maxima']]).forEach(([id,label],i)=>{const b=buttons[i+1];b.dataset.view=id;b.textContent=label;b.setAttribute('aria-current',String(active===id))})}
  syncViewLink();
- viewer.scene.shadowMap.enabled=site===town;
- if(baseTime)viewer.clock.currentTime=site===town?Cesium.JulianDate.fromIso8601('2025-06-18T08:20:00Z'):Cesium.JulianDate.clone(baseTime);
+ viewer.scene.shadowMap.enabled=historicCentre||site.key==='kultura';
+ if(baseTime)viewer.clock.currentTime=historicCentre||site.key==='kultura'?Cesium.JulianDate.fromIso8601(site.key==='evangeliku'?'2025-06-18T13:15:00Z':'2025-06-18T08:20:00Z'):Cesium.JulianDate.clone(baseTime);
  if(viewer.scene.moon)viewer.scene.moon.show=site!==town;
  if(viewer.scene.skyBox)viewer.scene.skyBox.show=site!==town;
  viewer.scene.backgroundColor=site===town?Cesium.Color.fromCssColorString('#aec6d0'):Cesium.Color.BLACK;
@@ -903,7 +915,7 @@ function go(key,instant=false){
  period(timed||(previous===timeline()&&pastRequested&&key!=='centras'));
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(key===b.dataset.view)));
  $('title').textContent=site===town?townTitle(key):panorama?'Kelmės panorama':region?'Kelmės rajonas':city?'Kelmė':site.name;
- $('label').textContent=pastRequested?(site===town?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):panorama?'KELMĖS RAJONAS':region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
+ $('label').textContent=pastRequested?(timeline()===periods.town?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):panorama?'KELMĖS RAJONAS':region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
  $('subtitle').textContent=streetViews[key]?streetViews[key][1]:site===town&&!pastRequested?'Gatvės, aikštė ir parduotuvės':panorama?'Vaizdas iš pietų į miesto centrą':region?'Pasirinkite vietovę žemėlapyje.':city?'Pastatai, parduotuvės ir gatvės':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
  $('story').textContent=streetViews[key]?'Visi objektai ↗':region?'Kelmės miestas →':city?'Visi objektai ↗':site.key==='parkas'?'Apie parką ↗':site===town?'Nuotraukos ir 3D ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
  if(overview||atlas)layer(overview&&!panorama);
@@ -921,6 +933,10 @@ function go(key,instant=false){
  if(site.full)scale=Math.max(1,Math.min(1.7,viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.59));
  if(site.key==='parkas')scale=Math.max(1,Math.min(2.6,Math.max(viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.8,viewer.scene.canvas.clientHeight/viewer.scene.canvas.clientWidth)));
  if(k)scale=Math.max(1,Math.min(2.4,viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.74));
+ if(paired[site.key]){
+  const ratio=viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight;
+  scale=Math.max(scale,site.key==='kultura'?Math.min(1.95,.96/ratio):Math.min(1.59,.66/ratio));
+ }
  if(townEyes[key]){
   let [a,b,c,u,v,w]=townEyes[key];
   if(key==='centras-sinagogos'&&viewer.scene.canvas.clientWidth<700){a=59;b=69;c=41;u=-14;v=79;w=5;}
@@ -996,8 +1012,14 @@ async function start(){
    site.modelMatrix=C.Matrix4.multiply(site.anchor,local,new C.Matrix4());
   }
  }
+ // Both files are in one survey frame. X runs from the tower to the apse.
+ if(paired[site.key]){
+  const portal=C.Cartesian3.fromDegrees(22.93641185,55.63185595,district.height(22.93559074,55.63199042)+1.16);
+  site.anchor=C.Transforms.eastNorthUpToFixedFrame(portal);
+  C.Matrix4.multiplyByMatrix3(site.anchor,C.Matrix3.fromRotationZ(C.Math.toRadians(27)),site.anchor);
+ }
  const far=new C.DistanceDisplayCondition(site.full?180:450,site.full?4800:1e7);
- const shift=site.key==='sportas'?[-55,-30]:site.key==='profesine'?[53,21]:site.key==='ligonine'?[18,-30]:site.key==='vartai'?[-58,-23]:site.key==='rumai'?[52,20]:site.key==='svirnas'?[45,-36]:site.key==='kultura'?[32,-24]:[0,-27];
+ const shift=site.key==='evangeliku'?[83,-44]:site.key==='sportas'?[-55,-30]:site.key==='profesine'?[53,21]:site.key==='ligonine'?[18,-30]:site.key==='vartai'?[-58,-23]:site.key==='rumai'?[52,20]:site.key==='svirnas'?[45,-36]:site.key==='kultura'?[-61,-20]:[0,-27];
  if(site.key==='parkas'||site===town)continue;
  site.marker=viewer.entities.add({position:origin,point:{pixelSize:15,color:C.Color.fromCssColorString('#ad4326'),outlineColor:C.Color.WHITE,outlineWidth:3,disableDepthTestDistance:Infinity,distanceDisplayCondition:far},label:{text:site.key==='kelme'?'Kelmė':site.name,font:'bold 13px sans-serif',showBackground:true,backgroundColor:C.Color.fromCssColorString('#143b33'),backgroundPadding:new C.Cartesian2(9,6),pixelOffset:new C.Cartesian2(...shift),distanceDisplayCondition:far,disableDepthTestDistance:Infinity}});
  }
@@ -1035,6 +1057,7 @@ async function start(){
    }
   }
   const picked=sites.find(s=>(s.marker&&s.marker===hit?.id)||(s.model&&s.model===hit?.primitive));
+  if(estatePast()&&picked?.key==='evangeliku'&&site===town){go('evangeliku-1938');return}
   if(picked?.key==='parkas'&&isManor(site)&&site!==picked)return;
   if(picked){if(active==='miestas'||active==='reljefas'||picked!==site||active==='rajonas'||picked.marker===hit.id)go(picked.key);else{stop();panel('article')}}
  },C.ScreenSpaceEventType.LEFT_CLICK);
@@ -1153,6 +1176,36 @@ async function fitEnsemble(parts){
  }
  return mapGlb(source,header,end,doc);
 }
+// GitHub Pages serves the binary parts. Reuse exactly the same bytes for the map and downloads.
+const paired={
+ evangeliku:{size:31717296,file:'kelmes-evangeliku-baznycia.glb'},
+ kultura:{size:16630408,file:'kelmes-kulturos-centras.glb'}
+};
+async function pairedUrl(key){
+ const item=paired[key],chunk=6800000;
+ if(!item.url)item.url=(async()=>{
+  const parts=await Promise.all(Array.from({length:Math.ceil(item.size/chunk)},async(_,i)=>{
+   const response=await fetch('objektai/'+key+'-'+i+'.bin?v=8');
+   if(!response.ok)throw Error(key+' '+response.status);
+   const part=await response.arrayBuffer();
+   if(part.byteLength!==Math.min(chunk,item.size-i*chunk))throw Error('Incomplete GLB '+key);
+   return part;
+  }));
+  const header=new DataView(parts[0]);
+  if(header.getUint32(0,true)!==0x46546c67||header.getUint32(8,true)!==item.size)throw Error('Invalid GLB '+key);
+  return URL.createObjectURL(new Blob(parts,{type:'model/gltf-binary'}));
+ })().catch(error=>{item.url=null;throw error});
+ return item.url;
+}
+$('download').addEventListener('click',async e=>{
+ const key=site.key;
+ if(!paired[key])return;
+ e.preventDefault();
+ try{
+  const a=document.createElement('a');
+  a.href=await pairedUrl(key);a.download=paired[key].file;a.click();
+ }catch(error){console.error(error);showStatus('Atsisiųsti nepavyko. Bandykite dar kartą.',4000)}
+});
 let ensemblePromise;
 async function ensembleUrl(download=false){
  if(!ensemblePromise)ensemblePromise=(async()=>{
@@ -1210,7 +1263,7 @@ async function loadSite(target,quiet=false){
   if(site===target&&!['rajonas','reljefas','miestas'].includes(active))showStatus('Modelio įkelti nepavyko. Paspauskite vaizdo mygtuką ir bandykite dar kartą.');
  }
  try{
- const model=target.model=await C.Model.fromGltfAsync({url:target.key==='kelme'?await churchUrl():target.key==='ansamblis'?await ensembleUrl():target.file,modelMatrix:target.modelMatrix||target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:true,incrementallyLoadTextures:false,shadows:target===town?C.ShadowMode.ENABLED:C.ShadowMode.DISABLED,lightColor:new C.Cartesian3(...(target===town?[2.36,2.29,2.21]:[1.7,1.65,1.55]))});
+ const model=target.model=await C.Model.fromGltfAsync({url:paired[target.key]?await pairedUrl(target.key):target.key==='kelme'?await churchUrl():target.key==='ansamblis'?await ensembleUrl():target.file,modelMatrix:target.modelMatrix||target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:true,incrementallyLoadTextures:false,shadows:target===town||paired[target.key]?C.ShadowMode.ENABLED:C.ShadowMode.DISABLED,lightColor:new C.Cartesian3(...(target===town||paired[target.key]?[2.36,2.29,2.21]:[1.7,1.65,1.55]))});
  model.readyEvent.addEventListener(()=>{target.loading=false;if(target===site&&!['rajonas','reljefas','miestas'].includes(active))showStatus('');sc.requestRender()});
  model.errorEvent.addEventListener(failed);
  sc.primitives.add(model);sc.requestRender();

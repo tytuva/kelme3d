@@ -26,7 +26,7 @@ const district=(()=>{
   const u=e*.920505+n*.390731,v=n*.920505-e*.390731;
   if(distance<152)return town.base;
   for(const s of sites){
-   if(s===town)continue;
+   if(s===town||s.key==='evangeliku')continue;
    if(Math.abs(x-s.lon)>.008||Math.abs(y-s.lat)>.004)continue;
    const d=Math.hypot((x-s.lon)*63000,(y-s.lat)*111300);
    if(d<s.pad+55){
@@ -75,7 +75,7 @@ const district=(()=>{
    const pts=[];
    for(let i=3;i<row.length;i+=2)pts.push([22+row[i]/1e6,55+row[i+1]/1e6]);
    const x=pts.reduce((a,p)=>a+p[0],0)/pts.length,y=pts.reduce((a,p)=>a+p[1],0)/pts.length;
-   if(sites.some(s=>Math.hypot((x-s.lon)*63000,(y-s.lat)*111300)<({centras:0,ansamblis:95,kelme:74,parkas:182,rumai:45,vartai:26,svirnas:31,bokstas:15,malunas:23}[s.key]||45)))continue;
+   if(sites.some(s=>Math.hypot((x-s.lon)*63000,(y-s.lat)*111300)<({centras:0,evangeliku:25,ansamblis:95,kelme:74,parkas:182,rumai:45,vartai:26,svirnas:31,bokstas:15,malunas:23}[s.key]||45)))continue;
    const a=Math.floor(x*150),b=Math.floor(y*260),key=a+':'+b;
    if(!cells.has(key))cells.set(key,{center:V.fromDegrees((a+.5)/150,(b+.5)/260,raw(x,y)),rows:[]});
    cells.get(key).rows.push({pts,id:row[0],roof:row[1]/10,guess:row[2],base:height(x,y)});
@@ -170,7 +170,7 @@ const district=(()=>{
   }
   if(queue.length>5)viewer.scene.requestRender();
   for(const s of sites){
-   const d=V.distance(eye,s.origin),show=(!estatePast()||site===town&&s.key==='kelme')&&d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600);
+   const d=V.distance(eye,s.origin),show=(!estatePast()||timeline()===periods.town&&['kelme','evangeliku'].includes(s.key))&&d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600);
    if(show&&!s.model&&!s.loading&&!s.failed)loadSite(s,true);
    if(s.model)s.model.show=show;
    if(s.marker)s.marker.show=site!==town&&active!=='parkas-tvenkiniai'&&!estatePast()&&active!=='reljefas'&&$('comparison').hidden;
