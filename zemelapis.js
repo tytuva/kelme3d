@@ -470,6 +470,11 @@ function panel(mode){
   $('download').href=site.key==='parkas'?'Kelmes-dvaras.glb':site.file;
   $('download').textContent=site.key==='parkas'?'Visa sodyba (GLB)':'Atsisiųsti GLB';
   $('estateLinks').hidden=!isManor(site);
+  $('townSources').hidden=site!==town;
+  if(site===town){
+   $('reference').textContent='Kelmė senose fotografijose ↗';
+   $('download').href='centras-1938.glb';$('download').textContent='Tarpukario GLB';
+  }
  }
  const church=mode==='article'&&site===sites[1];
  $('church').hidden=!church;
@@ -626,6 +631,21 @@ for(const [key,name,full,address,lon,lat,heading,range,z,description,source] of 
  if(cityCameras[key])nav.forEach(([id],i)=>{views[id]=cityCameras[key][i]});
  sites.push({key,name,full,address,lon,lat,heading,description,source,nav,file:key+'.glb'+(key==='bokstas'?'?v=kugis1':['aukuras','sportas','profesine','malunas','ligonine'].includes(key)?'?v=penki1':cityCameras[key]?'?v=miestas3':'')});
 }
+const town={key:'centras',name:'Miesto centras',full:'Kelmės centras tarpukariu',address:'Turgaus aikštė ir aplinkinės gatvės',lon:22.93297,lat:55.63079,heading:-23,file:'centras-dabar.glb',
+ nav:[['centras','Panorama'],['centras-aikste','Aikštė'],['centras-vytauto','Vytauto g.'],['centras-sinagogos','Sinagogos'],['centras-krautuves','Krautuvės'],['centras-spauda','Kioskas'],['centras-planas','Planas']],
+ source:'https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/',
+ description:'Gatvių kryptys ir pastatų išvaizda paremtos šaltiniais. Sklypų ribos, sinagogų vieta, spalvos, iškabos, medžiai ir turgaus įranga interpretuoti. Už modelio ribų matomas šiuolaikinis žemėlapis. Dabarties versijoje naudoti OSM kontūrai, fasadai ir dalis aukščių apytiksliai.'};
+stories.centras=['','Pailga senoji aikštė driekėsi per dabartinę Laisvės Gynėjų aikštę ir Dariaus ir Girėno gatvę katalikų bažnyčios link. Aplink ją telkėsi prekyba. Krautuvių vitrinos atsiverdavo į gatvę, virš jų buvo gyvenamosios patalpos.','Modelis apibendrina XX a. ketvirtojo dešimtmečio pabaigą. Medinė ir mūrinė sinagogos atkurtos pagal 1938 m. J. Lingio fotografiją. Ankstesnėse nuotraukose matomus namus naudojome kaip architektūros pavyzdžius.'];
+sites.push(town);
+const townEyes={
+ 'centras-aikste':[5,-70,3.2,7,18,3.4],
+ 'centras-vytauto':[87,1,3.2,38,10,3.7],
+ 'centras-sinagogos':[32,76.8,5.25,-13,77.5,6.72],
+ 'centras-krautuves':[25.88,10,2.4,25.9,42,3.5],
+ 'centras-spauda':[55,-2,2.25,45,11,2.85]};
+views.centras=[6,-15,4,-48,-27,114];
+views['centras-planas']=[0,5,0,-23,-89.8,384];
+for(const key of Object.keys(townEyes))views[key]=townEyes[key];
 const manorKeys=['parkas','rumai','vartai','svirnas'];
 const isManor=s=>manorKeys.includes(s.key);
 const estateNav=[['parkas','Parkas'],['rumai','Rūmai'],['vartai','Vartai'],['svirnas','Svirnas']];
@@ -650,44 +670,64 @@ function layer(street){
  $('layer').title=street?'Rodyti palydovinį vaizdą':'Rodyti gatves';
  viewer.scene.requestRender()
 }
-let pastRequested=false,oldModel,oldLoading=false;
-function estatePast(){return !!(pastRequested&&oldModel?.ready)}
+let pastRequested=false,baseTime;
+const periods={manor:{year:'1920',label:'Apie 1920 m.',url:'dvaras-1920.glb'},town:{year:'1938',label:'Tarpukaris',url:'centras-1938.glb'}};
+function townTitle(key){
+ return pastRequested?({ 'centras-aikste':'Turgaus aikštė','centras-vytauto':'Vytauto gatvė','centras-krautuves':'Krautuvės','centras-sinagogos':'Sinagogos','centras-spauda':'Spaudos kioskas','centras-planas':'Centro planas'}[key]||'Miesto centras'):'Miesto centras';
+}
+function timeline(){return site===town?periods.town:isManor(site)?periods.manor:null}
+function estatePast(){return !!(pastRequested&&timeline()?.model?.ready)}
 function updatePeriod(){
- const past=estatePast();
- if(oldModel?.ready)oldModel.show=past;
+ const era=timeline(),past=estatePast();
+ for(const entry of Object.values(periods))if(entry.model?.ready)entry.model.show=past&&entry===era;
+ $('era').hidden=!era;
  $('oldEstate').setAttribute('aria-pressed',String(pastRequested));
  $('newEstate').setAttribute('aria-pressed',String(!pastRequested));
- $('oldEstate').textContent=oldLoading&&pastRequested?'Kraunama…':'Apie 1920 m.';
- if(isManor(site))$('label').textContent=past?'REKONSTRUKCIJA · APIE 1920 M.':'KELMĖ';
- history.replaceState(null,'','#'+active+(pastRequested?'-1920':''));
+ if(era){
+  $('oldEstate').textContent=era.loading&&pastRequested?'Kraunama…':era.label;
+  $('label').textContent=past?(site===town?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):'KELMĖ';
+  const hint=site===town?'Turgaus aikštė':'Vaizdas nuo tvenkinio';
+  $('archiveView').title=hint;$('archiveView').setAttribute('aria-label',hint);
+ }
+ if(site===town){$('title').textContent=townTitle(active);$('subtitle').textContent=pastRequested?'Turgaus aikštė ir aplinkinės gatvės':'Dabartinis užstatymas pagal OSM';buttons[0].dataset.view=$('place').value=pastRequested?'centras-1938':'centras';buttons[0].setAttribute('aria-current',String(active==='centras'))}
+ history.replaceState(null,'','#'+active+(pastRequested?'-'+era.year:''));
+ viewer.scene.shadowMap.enabled=past&&site===town;
+ if(baseTime)viewer.clock.currentTime=site===town?Cesium.JulianDate.fromIso8601('2025-06-18T08:20:00Z'):Cesium.JulianDate.clone(baseTime);
+ if(viewer.scene.moon)viewer.scene.moon.show=site!==town;
+ if(viewer.scene.skyBox)viewer.scene.skyBox.show=site!==town;
+ viewer.scene.backgroundColor=site===town?Cesium.Color.fromCssColorString('#aec6d0'):Cesium.Color.BLACK;
  viewer.scene.requestRender();
 }
 async function period(on){
- pastRequested=on&&isManor(site);
- if(!pastRequested||oldLoading||oldModel){updatePeriod();return}
- oldLoading=true;updatePeriod();
+ const era=timeline();
+ pastRequested=!!(era&&on);
+ if(!pastRequested||era.loading||era.model){updatePeriod();return}
+ era.loading=true;updatePeriod();
  const C=Cesium,sc=viewer.scene;
  function fail(error){
   console.error(error);
-  if(oldModel)sc.primitives.remove(oldModel);
-  oldModel=null;oldLoading=false;
-  if(pastRequested)showStatus('Istorinio modelio įkelti nepavyko. Bandykite dar kartą.',4000);
-  pastRequested=false;updatePeriod();
+  if(era.model)sc.primitives.remove(era.model);
+  era.model=null;era.loading=false;
+  if(era===timeline()){
+   if(pastRequested)showStatus('Istorinio modelio įkelti nepavyko. Bandykite dar kartą.',4000);
+   pastRequested=false;updatePeriod();
+  }
  }
  try{
-  oldModel=await C.Model.fromGltfAsync({url:'dvaras-1920.glb',modelMatrix:sites.find(s=>s.key==='parkas').anchor,
-   forwardAxis:C.Axis.X,upAxis:C.Axis.Y,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(1.7,1.65,1.55)});
-  oldModel.readyEvent.addEventListener(()=>{oldLoading=false;updatePeriod()});
-  oldModel.errorEvent.addEventListener(fail);
-  sc.primitives.add(oldModel);sc.requestRender();
+  const city=era===periods.town;
+  const model=era.model=await C.Model.fromGltfAsync({url:era.url,modelMatrix:city?town.anchor:sites.find(s=>s.key==='parkas').anchor,
+   forwardAxis:C.Axis.X,upAxis:C.Axis.Y,shadows:city?C.ShadowMode.ENABLED:C.ShadowMode.DISABLED,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(...(city?[2.48,2.43,2.31]:[1.7,1.65,1.55]))});
+  model.readyEvent.addEventListener(()=>{era.loading=false;updatePeriod()});
+  model.errorEvent.addEventListener(fail);
+  sc.primitives.add(model);sc.requestRender();
  }catch(e){fail(e)}
 }
 $('oldEstate').onclick=()=>period(true);
 $('newEstate').onclick=()=>period(false);
-$('archiveView').onclick=()=>{closeComparison();go('parkas-tvenkiniai')};
+$('archiveView').onclick=()=>{closeComparison();go(site===town?'centras-aikste':'parkas-tvenkiniai')};
 $('timeTravel').onclick=()=>{$('settings').close();go('parkas-tvenkiniai-1920')};
 function go(key,instant=false){
- const timed=key.endsWith('-1920');
+ const previous=timeline(),timed=/-19(20|38)$/.test(key);
  if(timed)key=key.slice(0,-5);
  resetPhotoView();
  clearMotion();
@@ -700,20 +740,19 @@ function go(key,instant=false){
  site=sites.find(s=>s.nav?.some(([id])=>id===key))||sites[k||overview?1:0];
  closeComparison();
  $('place').value=overview?key:site.key;
- const items=region?[['miestas','Kelmės miestas'],['ansamblis','Tytuvėnai'],['reljefas','Panorama'],['rajonas','Rajonas']]:city?[['savivaldybe','Savivaldybė'],['kultura','Kultūra'],['parkas','Dvaras'],['kelme','Bažnyčia']]:site.key==='parkas'?estateNav:site.nav||(k?kelmeNav:original);
+ const items=site===town?[[pastRequested||timed?'centras-1938':'centras','Panorama'],...town.nav.slice(1,4)]:region?[['miestas','Kelmės miestas'],['ansamblis','Tytuvėnai'],['reljefas','Panorama'],['rajonas','Rajonas']]:city?[['savivaldybe','Savivaldybė'],['kultura','Kultūra'],['parkas','Dvaras'],['kelme','Bažnyčia']]:site.key==='parkas'?estateNav:site.nav||(k?kelmeNav:original);
  buttons.forEach((b,i)=>{[b.dataset.view,b.textContent]=items[i]||['',''];b.hidden=!items[i]});
  $('spin').disabled=overview;
  $('poster').hidden=true;showStatus('');
  active=key;stop();cam.cancelFlight();
  if(!overview)loadSite(site);
 
- $('era').hidden=!isManor(site);
- period(timed||pastRequested);
+ period(timed||(previous===timeline()&&pastRequested&&key!=='centras'));
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(key===b.dataset.view)));
- $('title').textContent=panorama?'Kelmės panorama':region?'Kelmės rajonas':city?'Kelmė':site.name;
- $('label').textContent=pastRequested?'REKONSTRUKCIJA · APIE 1920 M.':panorama?'KELMĖS RAJONAS':region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
- $('subtitle').textContent=panorama?'Vaizdas iš pietų į miesto centrą':region?'Pasirinkite vietovę žemėlapyje.':city?(sites.length-1)+' objektų miesto žemėlapyje':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
- $('story').textContent=region?'Kelmės miestas →':city?'Visi objektai ↗':site.key==='parkas'?'Apie parką ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
+ $('title').textContent=site===town?townTitle(key):panorama?'Kelmės panorama':region?'Kelmės rajonas':city?'Kelmė':site.name;
+ $('label').textContent=pastRequested?(site===town?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):panorama?'KELMĖS RAJONAS':region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
+ $('subtitle').textContent=site===town&&!pastRequested?'Dabartinis užstatymas pagal OSM':panorama?'Vaizdas iš pietų į miesto centrą':region?'Pasirinkite vietovę žemėlapyje.':city?(sites.length-1)+' objektų miesto žemėlapyje':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
+ $('story').textContent=region?'Kelmės miestas →':city?'Visi objektai ↗':site.key==='parkas'?'Apie parką ↗':site===town?'Daugiau vaizdų ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
  if(overview||atlas)layer(overview&&!panorama);
  const duration=instant||matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.35;
  if(overview){
@@ -729,6 +768,14 @@ function go(key,instant=false){
  if(site.full)scale=Math.max(1,Math.min(1.7,viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.59));
  if(site.key==='parkas')scale=Math.max(1,Math.min(2.6,Math.max(viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.8,viewer.scene.canvas.clientHeight/viewer.scene.canvas.clientWidth)));
  if(k)scale=Math.max(1,Math.min(2.4,viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.74));
+ if(townEyes[key]){
+  let [a,b,c,u,v,w]=townEyes[key];
+  if(key==='centras-sinagogos'&&viewer.scene.canvas.clientWidth<700){a=59;b=69;c=41;u=-14;v=79;w=5;}
+  const world=(x,y,z)=>C.Matrix4.multiplyByPoint(town.anchor,new C.Cartesian3(x,y,z),new C.Cartesian3());
+  focus=world(u,v,w);
+  cam.flyTo({destination:world(a,b,c),orientation:{heading:Math.atan2(u-a,v-b)-C.Math.toRadians(23),pitch:Math.atan2(w-c,Math.hypot(u-a,v-b)),roll:0},duration});
+  return;
+ }
  if(key==='parkas-tvenkiniai'){
   const dest=C.Matrix4.multiplyByPoint(site.anchor,new C.Cartesian3(-192,-55,9),new C.Cartesian3());
   focus=C.Matrix4.multiplyByPoint(site.anchor,new C.Cartesian3(-14,3,7),new C.Cartesian3());
@@ -798,10 +845,12 @@ async function start(){
  }
  const far=new C.DistanceDisplayCondition(site.full?180:450,site.full?4800:1e7);
  const shift=site.key==='sportas'?[-55,-30]:site.key==='profesine'?[53,21]:site.key==='ligonine'?[18,-30]:site.key==='vartai'?[-58,-23]:site.key==='rumai'?[52,20]:site.key==='svirnas'?[45,-36]:site.key==='kultura'?[32,-24]:[0,-27];
- if(site.key==='parkas')continue;
+ if(site.key==='parkas'||site===town)continue;
  site.marker=viewer.entities.add({position:origin,point:{pixelSize:15,color:C.Color.fromCssColorString('#ad4326'),outlineColor:C.Color.WHITE,outlineWidth:3,disableDepthTestDistance:Infinity,distanceDisplayCondition:far},label:{text:site.key==='kelme'?'Kelmė':site.name,font:'bold 13px sans-serif',showBackground:true,backgroundColor:C.Color.fromCssColorString('#143b33'),backgroundPadding:new C.Cartesian2(9,6),pixelOffset:new C.Cartesian2(...shift),distanceDisplayCondition:far,disableDepthTestDistance:Infinity}});
  }
- $('home').onclick=()=>go(site.key);$('place').onchange=e=>{go(e.target.value);e.target.blur()};
+ baseTime=C.JulianDate.clone(viewer.clock.currentTime);
+ sc.shadowMap.maximumDistance=650;sc.shadowMap.darkness=.58;sc.shadowMap.softShadows=true;
+ $('home').onclick=()=>go(site===town&&pastRequested?'centras-1938':site.key);$('place').onchange=e=>{go(e.target.value);e.target.blur()};
  district.start();bindKeyboard(C,cam,sc);
  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
  $('layer').onclick=()=>layer(!atlas);
@@ -820,7 +869,7 @@ async function start(){
  sc.canvas.addEventListener('wheel',stop);
  viewer.screenSpaceEventHandler.setInputAction(e=>{
   const hit=sc.pick(e.position);
-  if(oldModel&&hit?.primitive===oldModel){stop();panel('article');return}
+  if(estatePast()&&hit?.primitive===timeline().model){stop();panel('article');return}
   const picked=sites.find(s=>(s.marker&&s.marker===hit?.id)||(s.model&&s.model===hit?.primitive));
   if(picked?.key==='parkas'&&isManor(site)&&site!==picked)return;
   if(picked){if(active==='miestas'||active==='reljefas'||picked!==site||active==='rajonas'||picked.marker===hit.id)go(picked.key);else{stop();panel('article')}}
@@ -1004,6 +1053,7 @@ async function loadSite(target,quiet=false){
  }catch(e){failed(e)}
 }
 
+$('visitTown').onclick=()=>{$('settings').close();go('centras-1938')};
 $('options').onclick=()=>{clearMotion();$('settings').showModal()};
 $('settingsClose').onclick=()=>$('settings').close();
 $('past').onchange=()=>{

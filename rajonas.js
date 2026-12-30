@@ -20,15 +20,18 @@ const district=(()=>{
  function height(x,y){
   let h=raw(x,y);
   if(!h)return 0;
+  const distance=Math.hypot((x-town.lon)*63000,(y-town.lat)*111300);
+  if(distance<152)return town.base;
   for(const s of sites){
+   if(s===town)continue;
    if(Math.abs(x-s.lon)>.008||Math.abs(y-s.lat)>.004)continue;
    const d=Math.hypot((x-s.lon)*63000,(y-s.lat)*111300);
    if(d<s.pad+55){
     const t=Math.max(0,(d-s.pad)/55);
-    return s.base+(h-s.base)*t*t*(3-2*t);
+    h=s.base+(h-s.base)*t*t*(3-2*t);break;
    }
   }
-  return h;
+  return distance<196?town.base+(h-town.base)*(distance-152)/44:h;
  }
  async function terrain(v,list){
   viewer=v;sites=list;
@@ -62,7 +65,7 @@ const district=(()=>{
    const pts=[];
    for(let i=3;i<row.length;i+=2)pts.push([22+row[i]/1e6,55+row[i+1]/1e6]);
    const x=pts.reduce((a,p)=>a+p[0],0)/pts.length,y=pts.reduce((a,p)=>a+p[1],0)/pts.length;
-   if(sites.some(s=>Math.hypot((x-s.lon)*63000,(y-s.lat)*111300)<({ansamblis:95,kelme:74,parkas:182,rumai:45,vartai:26,svirnas:31,bokstas:15,malunas:23}[s.key]||45)))continue;
+   if(sites.some(s=>Math.hypot((x-s.lon)*63000,(y-s.lat)*111300)<({centras:132,ansamblis:95,kelme:74,parkas:182,rumai:45,vartai:26,svirnas:31,bokstas:15,malunas:23}[s.key]||45)))continue;
    const a=Math.floor(x*150),b=Math.floor(y*260),key=a+':'+b;
    if(!cells.has(key))cells.set(key,{center:V.fromDegrees((a+.5)/150,(b+.5)/260,raw(x,y)),rows:[]});
    cells.get(key).rows.push({pts,id:row[0],roof:row[1]/10,guess:row[2],base:height(x,y)});
@@ -140,10 +143,10 @@ const district=(()=>{
   }
   if(queue.length>5)viewer.scene.requestRender();
   for(const s of sites){
-   const d=V.distance(eye,s.origin),show=!estatePast()&&d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600);
+   const d=V.distance(eye,s.origin),show=(!estatePast()||site===town&&s.key==='kelme')&&d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600);
    if(show&&!s.model&&!s.loading&&!s.failed)loadSite(s,true);
    if(s.model)s.model.show=show;
-   if(s.marker)s.marker.show=active!=='parkas-tvenkiniai'&&!estatePast()&&active!=='reljefas'&&$('comparison').hidden;
+   if(s.marker)s.marker.show=site!==town&&active!=='parkas-tvenkiniai'&&!estatePast()&&active!=='reljefas'&&$('comparison').hidden;
   }
  }
  function start(){

@@ -86,3 +86,14 @@ dialog{background:var(--paper);color:var(--ink);padding:32px;width:min(475px,93v
 @media(max-width:970px){#era:not([hidden]){top:84px;right:10px;padding:3px}#era button{font-size:13px;min-height:36px;padding:0 9px}}
 @media(max-width:700px){#era:not([hidden]){top:73px;right:10px}.comparing #era:not([hidden]){top:auto;bottom:102px;right:50%;transform:translateX(50%);white-space:nowrap}}
 @media(max-height:560px){#era:not([hidden]){top:auto;bottom:98px;right:68px;transform:none}}
+
+#visitTown,.townGrid button{border:1px solid #c5d4cb;background:#ecf2e9;font-size:14px}
+#visitTown{width:100%;margin-bottom:14px;background:#1a493e;color:white}
+.townGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.townGrid button:hover{background:#dce7dc}
+#townSources li{margin:5px 0}
+#era button{white-space:nowrap}
+
+@media(max-width:650px) and (min-height:690px){
+ body:has(#place option[value^=centras]:checked) aside{top:123px;right:10px;transform:none;flex-direction:row}
+}

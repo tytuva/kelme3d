@@ -55,3 +55,16 @@ Pasirinkite „Apie 1920 m.“ arba „Dabar“. Kamera išlaiko padėtį, o fot
 Šaltiniai – nežinomo fotografo šeimos archyvo vaizdai [Rūmai ir tvenkinys](https://commons.wikimedia.org/wiki/File:Dwór_i_staw_w_Kielmach_(ca_1920).jpg) ir [Rūmai, vartai ir tvenkinys](https://commons.wikimedia.org/wiki/File:Widok_na_dwór,_bramę_i_staw_w_Kielmach_(ca_1920).jpg), viešoji sritis.
 
 Tai interpretacinė rekonstrukcija. Nuotraukose matomi fasadų siluetai, medžių grupės, pakrantės pastatai ir tiltas. Priestato, tilto, kitų statinių ir želdinių matmenys bei padėtis, stogų ir fasadų spalvos, šlaitas ir takai yra apytiksliai. Rūmų ir vartų pagrindas bei svirnas perimti iš dabartinio modelio. Už dvaro ribų žemėlapio pagrindas šiuolaikinis.
+
+## Tarpukario Kelmė
+
+[Miesto centras](https://tytuva.github.io/kelme3d/#centras-1938) · [Aikštė](https://tytuva.github.io/kelme3d/#centras-aikste-1938) · [Vytauto gatvė](https://tytuva.github.io/kelme3d/#centras-vytauto-1938) · [Sinagogos](https://tytuva.github.io/kelme3d/#centras-sinagogos-1938) · [Krautuvės](https://tytuva.github.io/kelme3d/#centras-krautuves-1938) · [Spaudos kioskas](https://tytuva.github.io/kelme3d/#centras-spauda-1938) · [Planas](https://tytuva.github.io/kelme3d/#centras-planas-1938)
+
+Perjungiklis „Tarpukaris / Dabar“ išlaiko kameros padėtį. „Daugiau vaizdų“ atveria nuorodas į fotografijas ir papildomus rakursus. Failai [centras-1938.glb](centras-1938.glb) ir [centras-dabar.glb](centras-dabar.glb) naudoja Draco glaudinimą. Atskaitos taškas 55.63079° N, 22.93297° E. Vietinė šiaurės kryptis pasukta 23° vakarų link.
+
+Istorinis vaizdas apibendrina 1937–1939 m. ir ankstesnių nuotraukų architektūros motyvus. Apytiksliai atkurtos senosios turgaus aikštės prieigos ir dalis gretimų gatvių. Dabartinės gatvės padeda orientuotis. Sklypų ribos, statinių vietos bei dydžiai, nematomi fasadai, spalvos, aplinka ir turgaus dienos scena yra interpretacija. Dabartinis katalikų bažnyčios modelis naudojamas kaip panoramos orientyras. Toliau už centro rodomas dabartinis žemėlapis.
+
+- [Kelmė senose fotografijose](https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/) – Kelmės rajono savivaldybės Žemaitės viešosios bibliotekos rinkinys. Naudotos pagrindinės ir turgaus aikščių, žydų kvartalo krautuvių, spaudos kiosko, sinagogų (J. Lingys, 1938 m.) bei Vytauto gatvės (1939 m.) fotografijos.
+- [Kelmės miesto bendrasis planas](https://www.kelme.lt/wp-content/uploads/2022/03/Aiskinamasis-rastas.pdf#page=33) – istorinės aikštės ir gatvių kryptys.
+- Dabarties modelio [52 pastatų kontūrai](data/centras-osm.json) © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) per Geofabrik, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Fasadai, medžiai ir nenurodyti aukščiai scheminiai. Kiekvienoje eilutėje yra OSM kelio ID, pastato tipas, aukštų skaičius (0 reiškia nežinomą) ir ilgumos bei platumos poros.
+- [Poly Haven](https://polyhaven.com/) CC0 paviršiai – dark_wood, red_bricks_04, white_plaster_02, clay_roof_tiles_02, cobblestone_05, leafy_grass. Iškabų ir lapijos tekstūros sukurtos šiam modeliui.
