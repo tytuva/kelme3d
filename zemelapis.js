@@ -694,10 +694,15 @@ function go(key,instant=false){
  if(key==='bokstas-fasadas'){
   // Keep the eye near street level and fit both ground and flag on wide screens.
   const canvas=viewer.scene.canvas,angle=C.Math.toRadians(hd);
-  const distance=Math.max(range,55*canvas.clientWidth/Math.max(1,canvas.clientHeight));
+  const w=canvas.clientWidth,h=Math.max(1,canvas.clientHeight);
+  const focal=Math.max(w,h)/(2*Math.tan(cam.frustum.fov/2));
+  const top=Math.min(h*.22,w<=900?92:46);
+  const bottom=Math.min(h*.33,w<=650&&h>560?212:126);
+  const upper=Math.atan((h/2-top)/focal),lower=Math.atan((h/2-bottom)/focal);
+  const distance=Math.max(range,56/(upper+lower));
   const eye=new C.Cartesian3(-Math.sin(angle)*distance,-Math.cos(angle)*distance,2.8);
   const destination=C.Matrix4.multiplyByPoint(site.anchor,eye,new C.Cartesian3());
-  const tilt=(Math.atan2(56-2.8,distance)-Math.atan2(2.8,distance))/2;
+  const tilt=(Math.atan2(56-2.8,distance)-Math.atan2(2.8,distance)+lower-upper)/2;
   cam.flyTo({destination,orientation:{heading:angle,pitch:tilt,roll:0},duration});
   return;
  }
