@@ -5,6 +5,48 @@ function showStatus(text,time=0){
  clearTimeout(timer);$('status').textContent=text;$('status').hidden=!text;
  if(time)timer=setTimeout(()=>showStatus(''),time);
 }
+const stories={
+ "savivaldybe": [
+  "Kelmės rajono savivaldybė",
+  "Kelmėje įsikūrusi rajono savivaldybės administracija aptarnauja trijų miestų – Kelmės, Tytuvėnų ir Užvenčio – bei aplinkinių miestelių ir kaimų gyventojus.",
+  "Rajone yra 11 seniūnijų. Dvi iš jų pavadintos Kelmės vardu. Kelmės seniūnija aptarnauja miesto gyventojus, o Kelmės apylinkių seniūnija – aplinkinių gyvenviečių žmones."
+ ],
+ "kultura": [
+  "Kelmės rajono savivaldybės Žemaitės viešoji biblioteka",
+  "Kelmės kultūros namai veiklą pradėjo 1949 m. Dabartiniai kultūros rūmai duris atvėrė 1978 m. Tais pačiais metais į šį pastatą persikėlė ir rajono centrinė biblioteka.",
+  "Bibliotekos istorija prasidėjo dar 1937 m., kai skaitytojams ji galėjo pasiūlyti vos 180 knygų. 1995 m. bibliotekai suteiktas rašytojos Žemaitės vardas."
+ ],
+ "gimnazija": [
+  "Kelmės Jono Graičiūno gimnazija",
+  "Mokyklos istorija prasidėjo 1921 m., kai Kelmėje įkurta progimnazija. 1940 m. birželio 9 d. miestiečiai susirinko į iškilmingą valstybinės gimnazijos atidarymą.",
+  "Raseinių gatvėje matomas mokyklos pastatas iškilo vėliau, 1956–1962 m. Mokykla pavadinta poeto ir vertėjo Jono Graičiūno vardu. Tarp jos auklėtinių – rašytojas Icchokas Meras ir poetas Vladas Šimkus."
+ ],
+ "aukuras": [
+  "Kelmės Aukuro pagrindinė mokykla",
+  "1986 m. duris atvėrusi Kelmės trečioji vidurinė mokykla pirmaisiais mokslo metais priėmė 1 026 mokinius. Jie mokėsi 34 klasėse ir galėjo rinktis iš 50 būrelių.",
+  "„Aukuro“ vardą mokykla gavo 1998 m. Kieme dešimtosios laidos abiturientai pastatė tikrą aukurą. Prie jo mokyklos bendruomenė renkasi per šventes ir minėjimus."
+ ],
+ "rumai": [
+  "Kelmės dvaras",
+  "Mūrinius barokinius rūmus Gruževskiai pastatydino 1780 m. Ši giminė Kelmės dvarą valdė daugiau kaip tris šimtmečius.",
+  "1831 m. kovą dvare sukilėliai slapta liejo kulkas. Juos užklupus caro karininkui, sukilimas prasidėjo anksčiau, nei buvo numatyta. Šiandien rūmuose įsikūręs Kelmės krašto muziejus."
+ ],
+ "vartai": [
+  "Kelmės dvaras",
+  "Dviaukštis vartų pastatas iškilo 1668 m., daugiau kaip šimtmečiu anksčiau už dabartinius rūmus. Pro apatinę arką į dvaro kiemą įvažiuodavo vežimai.",
+  "Antrame aukšte Gruževskiai laikė šeimos archyvą ir maždaug penkis tūkstančius knygų. Virš pravažiavimo matoma atvira trijų arkų galerija buvo skirta muzikantams."
+ ],
+ "svirnas": [
+  "Kelmės dvaras",
+  "Svirne dvaro šeimininkai laikė grūdus. Prie ilgojo fasado įrengtas pakeltas medinis prieangis, o toli išsikišęs stogas saugojo įėjimus nuo lietaus.",
+  "Dabar svirne įrengta Kelmės krašto muziejaus etnografinė ekspozicija. Tarp jos eksponatų yra senieji vežimai, primenantys, kaip kaimo žmonės gabendavo derlių ir keliaudavo."
+ ],
+ "parkas": [
+  "Kelmės dvaras",
+  "Kelmės dvaro sodyba su parku užima 15,2 hektaro. Priešais rūmus plyti parteris – atvira, taku apjuosta veja. Jos apskritimą geriausiai matysite pasirinkę vaizdą iš viršaus.",
+  "Toliau nuo rūmų statmenai susikertančios alėjos dalija parką į taisyklingus plotus. Tarp senųjų parko medžių auga ąžuolai, liepos, klevai ir uosiai. Vienas iš tvenkinių savo forma primena ašarą."
+ ]
+};
 function panel(mode){
  $('list').hidden=mode!=='list';
  const detail=mode==='article'&&site.full;
@@ -12,7 +54,12 @@ function panel(mode){
  if(detail){
   $('buildingName').textContent=site.full;
   $('buildingAddress').textContent=site.address;
+  const [title,first,second]=stories[site.key];
+  $('historyOne').textContent=first;
+  $('historyTwo').textContent=second;
   $('description').textContent=site.description;
+  $('wiki').href='https://lt.wikipedia.org/wiki/'+title.replaceAll(' ','_');
+  $('wiki').textContent=(site.key==='aukuras'?'Kelmės „Aukuro“ pagrindinė mokykla':title)+' ↗';
   $('reference').href=site.source;
   $('download').href=site.key==='parkas'?'Kelmes-dvaras.glb':site.file;
   $('download').textContent=site.key==='parkas'?'Visa sodyba (GLB)':'Atsisiųsti GLB';
@@ -76,7 +123,7 @@ const buildings=[
   99,
   6,
   "Dešinėje nuo įėjimo išsiskiria aukšta įstiklinta siena. Kairėje, arčiau gatvės, stovi žemesnis bibliotekos korpusas.",
-  "https://kelmeskc.lt/"
+  "https://kelmeskc.lt/apie-mus/"
  ],
  [
   "gimnazija",
@@ -89,7 +136,7 @@ const buildings=[
   82,
   7,
   "Pagrindinio fasado centre įėjimą žymi keturios kolonos. Du šoniniai korpusai juosia kiemą iš abiejų pusių.",
-  "https://www.kelme.lt/administracija/veiklos-sritys/svietimas/8/"
+  "https://www.jggimnazija.lt/"
  ],
  [
   "aukuras",
@@ -102,7 +149,7 @@ const buildings=[
   115,
   5,
   "Iš viršaus matyti uždaras vidinis kiemas, jį supantys mokyklos korpusai ir platesnis salės tūris stadiono pusėje.",
-  "https://www.kelme.lt/administracija/veiklos-sritys/svietimas/8/"
+  "https://www.kelmesaukuras.lt/mokykla/istorija/"
  ],
  [
   "rumai",
@@ -115,7 +162,7 @@ const buildings=[
   64,
   6,
   "Į apskritą parterį atsuktą fasadą puošia centrinis frontonas. Platūs laiptai veda į pagrindinį įėjimą, o abipus jo stoge įrengti mažieji langai.",
-  "https://kelmesmuziejus.lt/"
+  "https://kelmesmuziejus.lt/muziejaus-istorija/"
  ],
  [
   "vartai",
@@ -127,8 +174,8 @@ const buildings=[
   -148,
   31,
   6,
-  "Virš arkinio pravažiavimo įrengta trijų arkų galerija. Vartų pastatas yra viena iš trijų muziejaus ekspozicijų vietų.",
-  "https://kelmesmuziejus.lt/"
+  "Pasukite modelį ir palyginkite abi vartų puses. Iš kiemo matyti atvira galerija, o priešingame fasade – langai.",
+  "https://kelmesmuziejus.lt/muziejaus-istorija/"
  ],
  [
   "svirnas",
@@ -140,8 +187,8 @@ const buildings=[
   53,
   57,
   4,
-  "Medinio svirno ilgąjį fasadą juosia stogo iškyša. Ties įėjimais ją laiko mediniai stulpai su įstrižomis atramomis.",
-  "https://kelmesmuziejus.lt/"
+  "Priartinkite fasadą. Prieangio stulpus su viršutine sija jungia įstrižos medinės atramos.",
+  "https://kelmesmuziejus.lt/muziejaus-istorija/"
  ]
 ];
 for(const [key,name,full,address,lon,lat,heading,range,z,description,source] of buildings){
@@ -159,8 +206,8 @@ const estateNav=[['parkas','Parkas'],['rumai','Rūmai'],['vartai','Vartai'],['sv
 const palace=sites.find(s=>s.key==='rumai');
 sites.push({key:'parkas',name:'Dvaro parkas',full:'Kelmės dvaro sodyba ir parkas',
  lon:palace.lon,lat:palace.lat,heading:0,nav:[['parkas','Parkas'],['parkas-planas','Planas'],['parkas-kiemas','Parteris'],['parkas-tvenkiniai','Tvenkiniai']],
- address:'Rūmai, vartai ir svirnas',file:'parkas.glb',source:'https://kelmesmuziejus.lt/',
- description:'Nuo vartų takas veda link rūmų ir apskrito parterio. Už parterio stovi medinis svirnas. Vakaruose tarp medžių vingiuoja takai palei tvenkinius. Pastatų detalės, takai, krantai ir želdiniai atkurti apytiksliai.'});
+ address:'Rūmai, vartai ir svirnas',file:'parkas.glb',source:'https://kelmesmuziejus.lt/muziejaus-istorija/',
+ description:'Nuo vartų sekite taku link rūmų. Kitoje parterio pusėje rasite medinį svirną. Takų, krantų ir želdinių išdėstymas modelyje apytikslis.'});
 for(const s of sites.filter(isManor))s.file+='?v=park8';
 Object.assign(views,{
  parkas:[-54,85,2,-33,-56,560],
