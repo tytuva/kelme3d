@@ -248,7 +248,7 @@ async function start(){
   if(site.key==='kelme'){
    // The GLB runs from the portal along +X. Keep camera targets in the original local frame.
    const basis=C.Matrix3.fromRotationZ(Math.PI/2);
-   const local=C.Matrix4.fromRotationTranslation(basis,new C.Cartesian3(0,-5.1,3.5));
+   const local=C.Matrix4.fromRotationTranslation(basis,new C.Cartesian3(0,-5.1,2.06));
    site.modelMatrix=C.Matrix4.multiply(site.anchor,local,new C.Matrix4());
   }
  }
@@ -282,9 +282,59 @@ async function start(){
  go(location.hash.slice(1)||'miestas',true);
  sc.renderError.addEventListener(fallback);
  }
-// Serve the original GLB in cacheable parts and share one URL for viewing and download.
+// Only the map copy is fitted to the ellipsoid. Keep the download byte-for-byte original.
+async function fitChurchToMap(parts){
+ const source=await new Blob(parts).arrayBuffer();
+ const header=new DataView(source);
+ const end=20+header.getUint32(12,true);
+ const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(source,20,end-20)));
+ // Local X and rim elevation measured on the soil boundary of 59ccef1b.
+ const rim=[[-30,2.15],[-15,2.20],[4,2.34],[18,2.48],[35,2.61],[53,2.66],[70,2.70],[81,2.72]];
+ function lift(x){
+  const i=rim.findIndex(([at])=>at>=x);
+  if(i<0)return .57;
+  if(!i)return 0;
+  const [a,h]=rim[i-1],[b,k]=rim[i];
+  return h+(k-h)*(x-a)/(b-a)-2.15;
+ }
+ const done=new Set();
+ for(const node of doc.nodes){
+  if(node.mesh===undefined)continue;
+  if(node.translation){
+   node.translation[1]+=lift(node.translation[0]);
+   continue;
+  }
+  const mesh=doc.meshes[node.mesh];
+  // Translate the entire masonry by the same amount to keep all walls vertical.
+  if(mesh.name.startsWith('baznycia_')){
+   node.translation=[0,lift(28),0];continue;
+  }
+  for(const p of mesh.primitives){
+   const index=p.attributes.POSITION;
+   if(done.has(index))continue;
+   done.add(index);
+   const a=doc.accessors[index],v=doc.bufferViews[a.bufferView];
+   const offset=end+8+(v.byteOffset||0)+(a.byteOffset||0);
+   let min=Infinity,max=-Infinity;
+   for(let j=0;j<a.count;j++){
+    const at=offset+j*(v.byteStride||12);
+    let y=header.getFloat32(at+4,true)+lift(header.getFloat32(at,true));
+    if(mesh.name==='sventorius_asphalt')y=Math.max(-2.135,y);
+    header.setFloat32(at+4,y,true);
+    min=Math.min(min,y);max=Math.max(max,y);
+   }
+   a.min[1]=Math.fround(min);a.max[1]=Math.fround(max);
+  }
+ }
+ const json=new TextEncoder().encode(JSON.stringify(doc));
+ const padding=new Uint8Array((4-json.length%4)%4).fill(32);
+ const size=json.length+padding.length;
+ header.setUint32(8,20+size+source.byteLength-end,true);
+ header.setUint32(12,size,true);
+ return URL.createObjectURL(new Blob([new Uint8Array(source,0,20),json,padding,new Uint8Array(source,end)],{type:'model/gltf-binary'}));
+}
 let churchPromise;
-function churchUrl(){
+async function churchUrl(download=false){
  if(!churchPromise)churchPromise=(async()=>{
   const parts=await Promise.all(Array.from({length:4},async(_,i)=>{
    const response=await fetch('kelme/59ccef1b-'+i+'.bin');
@@ -293,15 +343,15 @@ function churchUrl(){
    if(part.byteLength!==(i===3?5964512:7500000))throw Error('Incomplete GLB');
    return part;
   }));
-  return URL.createObjectURL(new Blob(parts,{type:'model/gltf-binary'}));
+  return {original:URL.createObjectURL(new Blob(parts,{type:'model/gltf-binary'})),map:await fitChurchToMap(parts)};
  })().catch(error=>{churchPromise=null;throw error});
- return churchPromise;
+ return (await churchPromise)[download?'original':'map'];
 }
 $('churchDownload').onclick=async e=>{
  e.preventDefault();
  try{
   const a=document.createElement('a');
-  a.href=await churchUrl();a.download='kelmes-baznycia-su-aplinka.glb';
+  a.href=await churchUrl(true);a.download='kelmes-baznycia-su-aplinka.glb';
   a.click();
  }catch(error){console.error(error);$('churchDownload').textContent='Nepavyko atsisiųsti. Bandyti dar kartą'}
 };
