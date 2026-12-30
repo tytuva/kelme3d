@@ -487,7 +487,7 @@ $('share').onclick=async()=>{
  }catch(e){if(e.name!=='AbortError')prompt('Nukopijuokite nuorodą',url)}
 };
 $('estateLinks').querySelectorAll('a').forEach(link=>link.onclick=e=>{e.preventDefault();go(link.hash.slice(1))});
-const sites=[{name:'Tytuvėnai',lon:23.20048571,lat:55.59688034,file:'tytuvenai.glb?v=4',key:'ansamblis'},
+const sites=[{name:'Tytuvėnai',lon:23.20048571,lat:55.59688034,key:'ansamblis'},
  {name:'Kelmė',lon:22.9322809,lat:55.63362261,key:'kelme'}];
 let site=sites[0];
 const buttons=[...document.querySelectorAll('nav button')];
@@ -498,10 +498,10 @@ const views={
  'kelme-fasadas':[0,0,29,57,-7,112],
  'kelme-apside':[0,42,15,212,-19,89],
  'kelme-planas':[0,22,0,0,-89.8,170],
- ansamblis:[0,-4,5,64,-37,172],
- fasadas:[7,-14,17,87,-6,57],
+ ansamblis:[-5,0,6,64,-37,202],
+ fasadas:[7,-14,21,87,-6,65],
  kiemas:[-6,-10,6,74,-16,48],
- planas:[0,0,0,0,-89.8,154]
+ planas:[-7,1,0,0,-89.8,181]
 };
 // Camera targets, including the stadium-facing west entrance of Aukuras.
 const cityCameras={
@@ -735,6 +735,11 @@ async function start(){
  for(const site of sites){
  const origin=C.Cartesian3.fromDegrees(site.lon,site.lat,.14);
  site.anchor=C.Transforms.eastNorthUpToFixedFrame(origin);
+ // Align the midpoint and bearing of the two spires with the previous survey frame.
+ if(site.key==='ansamblis'){
+  const basis=C.Matrix3.fromRotationZ(.063);
+  site.modelMatrix=C.Matrix4.multiply(site.anchor,C.Matrix4.fromRotationTranslation(basis,new C.Cartesian3(5.5,-14.5,1.56)),new C.Matrix4());
+ }
  if(site.full||site.key==='kelme'){
   const rot=C.Matrix3.fromRotationZ(C.Math.toRadians(-(site.heading??57)));
   C.Matrix4.multiplyByMatrix3(site.anchor,rot,site.anchor);
@@ -834,6 +839,9 @@ async function fitChurchToMap(parts){
    a.min[1]=Math.fround(min);a.max[1]=Math.fround(max);
   }
  }
+ return mapGlb(source,header,end,doc);
+}
+function mapGlb(source,header,end,doc){
  const json=new TextEncoder().encode(JSON.stringify(doc));
  const padding=new Uint8Array((4-json.length%4)%4).fill(32);
  const size=json.length+padding.length;
@@ -841,6 +849,71 @@ async function fitChurchToMap(parts){
  header.setUint32(12,size,true);
  return URL.createObjectURL(new Blob([new Uint8Array(source,0,20),json,padding,new Uint8Array(source,end)],{type:'model/gltf-binary'}));
 }
+// The supplied terrain has a closed plinth. Blend its perimeter into the globe
+// without changing the buildings or the original downloadable GLB.
+async function fitEnsemble(parts){
+ const source=await new Blob(parts).arrayBuffer(),header=new DataView(source);
+ const end=20+header.getUint32(12,true);
+ const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(source,20,end-20)));
+ const offset=a=>end+8+(doc.bufferViews[a.bufferView].byteOffset||0)+(a.byteOffset||0);
+ const ground=doc.nodes.filter(n=>n.name.startsWith('zeme_'));
+ const primitive=n=>doc.meshes[n.mesh].primitives[0];
+ const positions=a=>new Float32Array(source,offset(a),3*a.count);
+ const soil=primitive(ground.find(n=>n.name==='zeme_soil'));
+ const xyz=positions(doc.accessors[soil.attributes.POSITION]);
+ const idx=doc.accessors[soil.indices],faces=new Uint16Array(source,offset(idx),idx.count);
+ const rim=[];
+ for(let i=0;i<faces.length;i+=3){
+  const tri=[3*faces[i],3*faces[i+1],3*faces[i+2]];
+  const base=tri.filter(k=>xyz[k+1]<-7);
+  if(base.length!==2)continue;
+  const [a,b]=base,x=xyz[a],z=xyz[a+2],dx=xyz[b]-x,dz=xyz[b+2]-z;
+  if(dx||dz)rim.push({x,z,dx,dz,len:dx*dx+dz*dz});
+ }
+ function blend(x,z){
+  let d=36;
+  for(const r of rim){
+   const u=x-r.x,v=z-r.z,t=Math.max(0,Math.min(1,(u*r.dx+v*r.dz)/r.len));
+   d=Math.min(d,(u-t*r.dx)**2+(v-t*r.dz)**2);
+  }
+  return Math.sqrt(d)/6;
+ }
+ for(const n of ground){
+  const a=doc.accessors[primitive(n).attributes.POSITION],p=positions(a);
+  let min=Infinity,max=-Infinity;
+  for(let i=0;i<p.length;i+=3){
+   if(p[i+1]>-7)p[i+1]=-1.68+blend(p[i],p[i+2])*(Math.max(-1.64,p[i+1])+1.68);
+   min=Math.min(min,p[i+1]);max=Math.max(max,p[i+1]);
+  }
+  a.min[1]=min;a.max[1]=max;
+ }
+ for(const n of doc.nodes)if(n.translation){
+  const p=n.translation;
+  p[1]=-1.68+blend(p[0],p[2])*(p[1]+1.68);
+ }
+ return mapGlb(source,header,end,doc);
+}
+let ensemblePromise;
+async function ensembleUrl(download=false){
+ if(!ensemblePromise)ensemblePromise=(async()=>{
+  const parts=await Promise.all(Array.from({length:7},async(_,i)=>{
+   const response=await fetch('tytuvenai/8fd1151e-'+i+'.bin');
+   if(!response.ok)throw Error('GLB '+response.status);
+   const part=await response.arrayBuffer();
+   if(part.byteLength!==(i===6?7035928:7500000))throw Error('Incomplete GLB');
+   return part;
+  }));
+  return {original:URL.createObjectURL(new Blob(parts,{type:'model/gltf-binary'})),map:await fitEnsemble(parts)};
+ })().catch(error=>{ensemblePromise=null;throw error});
+ return (await ensemblePromise)[download?'original':'map'];
+}
+$('ensembleDownload').onclick=async e=>{
+ e.preventDefault();
+ try{
+  const a=document.createElement('a');
+  a.href=await ensembleUrl(true);a.download='tytuvenu-ansamblis.glb';a.click();
+ }catch(error){console.error(error);$('ensembleDownload').textContent='Nepavyko atsisiųsti. Bandyti dar kartą'}
+};
 let churchPromise;
 async function churchUrl(download=false){
  if(!churchPromise)churchPromise=(async()=>{
@@ -876,7 +949,7 @@ async function loadSite(target,quiet=false){
   if(site===target&&!['rajonas','miestas'].includes(active))showStatus('Modelio įkelti nepavyko. Paspauskite vaizdo mygtuką ir bandykite dar kartą.');
  }
  try{
- const model=target.model=await C.Model.fromGltfAsync({url:target.key==='kelme'?await churchUrl():target.file,modelMatrix:target.modelMatrix||target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:true,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(1.7,1.65,1.55)});
+ const model=target.model=await C.Model.fromGltfAsync({url:target.key==='kelme'?await churchUrl():target.key==='ansamblis'?await ensembleUrl():target.file,modelMatrix:target.modelMatrix||target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:true,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(1.7,1.65,1.55)});
  model.readyEvent.addEventListener(()=>{target.loading=false;if(target===site&&!['rajonas','miestas'].includes(active))showStatus('');sc.requestRender()});
  model.errorEvent.addEventListener(failed);
  sc.primitives.add(model);sc.requestRender();
