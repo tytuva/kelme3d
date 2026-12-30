@@ -309,10 +309,10 @@ const photoViews={
  aukuras:[[-101,-5,2,-28,7.8,6.7,61,1.44],[-53,29,2.15,-29,12,5.2,70,2.1]],
  gimnazija:[[-37,-46,2,-8,-5,7.75,61,1.33],[40,-19,1.9,23,-4,8.2,80,1.375],[44,39,2,7,10,7.86,65,1.42]],
  kultura:[[-2,-44,1.8,-1,-21,4.5,65,1.33],[18,-43,1.9,9.3,-21,6,78,1.33],[-20,-55,1.9,-21.94,-29,4.42,57,1.33]],
- rumai:[[-2,-59,2.9,-4,0,6,52,1.58],[-23,-22,2,-2,-5,6.2,76,1.5],[-126,-114,21,0,0,6,40,1.59]],
+ rumai:[[-2,-59,2.9,-4,0,6,52,1.58],[-23,-22,2,-2,-5,6.2,76,1.5],[84,180,2.4,6,-6,.4,43,1.59]],
  vartai:[[-3,-23,1.75,0,0,6,54,0.75],[2,-24,1.9,-4,0,5.7,68,1.5],[2,-40,1.8,-4,0,5.5,53,1.5]],
  svirnas:[[2,-55,2,0,0,4.8,56,1.33],[26,-14,2,10,-1,3.6,72,1.5],[-29,-7,2,-16,0,4,55,1.5]],
- parkas:[[-2,13,2.3,61,117,6,69,1.33],[-2,13,2.3,76,40,5,76,1.33],[-106,-56,19,-37,25,7,48,1.28]],
+ parkas:[[-2,13,8.9,61,117,6,69,1.33],[-2,13,8.9,76,40,11.6,76,1.33],[-207,-38,9,-13,2,6,40,1.28]],
  kelme:[[39,-70,5,4,6,30,38,0.735],[22,-85,4,0,3,31,40,0.822],[191,-117,9,21,21,18,53,1.64]],
  ansamblis:[[-45,-15,2,5,-14,17,30,0.562],[-31,31,2,-23,4,9,97,2],[-43,-16,2,-17,-22,3.8,64,1.33]]
 };
@@ -487,7 +487,7 @@ $('share').onclick=async()=>{
   else{await navigator.clipboard.writeText(url);showStatus('Nuoroda nukopijuota',2400)}
  }catch(e){if(e.name!=='AbortError')prompt('Nukopijuokite nuorodą',url)}
 };
-$('estateLinks').querySelectorAll('a').forEach(link=>link.onclick=e=>{e.preventDefault();go(link.hash.slice(1))});
+$('estateLinks').querySelectorAll('a[href^="#"]').forEach(link=>link.onclick=e=>{e.preventDefault();go(link.hash.slice(1))});
 const sites=[{name:'Tytuvėnai',lon:23.20048571,lat:55.59688034,key:'ansamblis'},
  {name:'Kelmė',lon:22.9322809,lat:55.63362261,key:'kelme'}];
 let site=sites[0];
@@ -634,11 +634,11 @@ sites.push({key:'parkas',name:'Dvaro parkas',full:'Kelmės dvaro sodyba ir parka
  lon:palace.lon,lat:palace.lat,heading:0,nav:[['parkas','Parkas'],['parkas-planas','Planas'],['parkas-kiemas','Parteris'],['parkas-tvenkiniai','Tvenkiniai']],
  address:'Rūmai, vartai ir svirnas',file:'parkas.glb',source:'https://kelmesmuziejus.lt/muziejaus-istorija/',
  description:'Nuo vartų sekite taku link rūmų. Kitoje parterio pusėje rasite medinį svirną. Takų, krantų ir želdinių išdėstymas modelyje apytikslis.'});
-for(const s of sites.filter(isManor))s.file+='?v=park8';
+for(const s of sites.filter(isManor))s.file+='?v=park1920';
 Object.assign(views,{
  parkas:[-54,85,2,-33,-56,560],
  'parkas-planas':[-58,83,0,0,-89.8,555],
- 'parkas-kiemas':[27,41,3,-143,-34,159],
+ 'parkas-kiemas':[27,41,9.6,-143,-34,159],
  'parkas-tvenkiniai':[-127,137,3,29,-39,230],
  'vartai-fasadas':[0,0,6,-148,-6,25],
  'svirnas-fasadas':[0,0,3.8,53,-7,47]
@@ -650,7 +650,45 @@ function layer(street){
  $('layer').title=street?'Rodyti palydovinį vaizdą':'Rodyti gatves';
  viewer.scene.requestRender()
 }
+let pastRequested=false,oldModel,oldLoading=false;
+function estatePast(){return !!(pastRequested&&oldModel?.ready)}
+function updatePeriod(){
+ const past=estatePast();
+ if(oldModel?.ready)oldModel.show=past;
+ $('oldEstate').setAttribute('aria-pressed',String(pastRequested));
+ $('newEstate').setAttribute('aria-pressed',String(!pastRequested));
+ $('oldEstate').textContent=oldLoading&&pastRequested?'Kraunama…':'Apie 1920 m.';
+ if(isManor(site))$('label').textContent=past?'REKONSTRUKCIJA · APIE 1920 M.':'KELMĖ';
+ history.replaceState(null,'','#'+active+(pastRequested?'-1920':''));
+ viewer.scene.requestRender();
+}
+async function period(on){
+ pastRequested=on&&isManor(site);
+ if(!pastRequested||oldLoading||oldModel){updatePeriod();return}
+ oldLoading=true;updatePeriod();
+ const C=Cesium,sc=viewer.scene;
+ function fail(error){
+  console.error(error);
+  if(oldModel)sc.primitives.remove(oldModel);
+  oldModel=null;oldLoading=false;
+  if(pastRequested)showStatus('Istorinio modelio įkelti nepavyko. Bandykite dar kartą.',4000);
+  pastRequested=false;updatePeriod();
+ }
+ try{
+  oldModel=await C.Model.fromGltfAsync({url:'dvaras-1920.glb',modelMatrix:sites.find(s=>s.key==='parkas').anchor,
+   forwardAxis:C.Axis.X,upAxis:C.Axis.Y,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(1.7,1.65,1.55)});
+  oldModel.readyEvent.addEventListener(()=>{oldLoading=false;updatePeriod()});
+  oldModel.errorEvent.addEventListener(fail);
+  sc.primitives.add(oldModel);sc.requestRender();
+ }catch(e){fail(e)}
+}
+$('oldEstate').onclick=()=>period(true);
+$('newEstate').onclick=()=>period(false);
+$('archiveView').onclick=()=>{closeComparison();go('parkas-tvenkiniai')};
+$('timeTravel').onclick=()=>{$('settings').close();go('parkas-tvenkiniai-1920')};
 function go(key,instant=false){
+ const timed=key.endsWith('-1920');
+ if(timed)key=key.slice(0,-5);
  resetPhotoView();
  clearMotion();
  if($('info').open)$('info').close();
@@ -660,7 +698,7 @@ function go(key,instant=false){
  if(!overview&&!Object.hasOwn(views,key))key='ansamblis';
  const k=key.startsWith('kelme');
  site=sites.find(s=>s.nav?.some(([id])=>id===key))||sites[k||overview?1:0];
- if(overview||site.key!==albumKey)closeComparison();
+ closeComparison();
  $('place').value=overview?key:site.key;
  const items=region?[['miestas','Kelmės miestas'],['ansamblis','Tytuvėnai'],['reljefas','Panorama'],['rajonas','Rajonas']]:city?[['savivaldybe','Savivaldybė'],['kultura','Kultūra'],['parkas','Dvaras'],['kelme','Bažnyčia']]:site.key==='parkas'?estateNav:site.nav||(k?kelmeNav:original);
  buttons.forEach((b,i)=>{[b.dataset.view,b.textContent]=items[i]||['',''];b.hidden=!items[i]});
@@ -669,10 +707,11 @@ function go(key,instant=false){
  active=key;stop();cam.cancelFlight();
  if(!overview)loadSite(site);
 
- history.replaceState(null,'','#'+key);
+ $('era').hidden=!isManor(site);
+ period(timed||pastRequested);
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(key===b.dataset.view)));
  $('title').textContent=panorama?'Kelmės panorama':region?'Kelmės rajonas':city?'Kelmė':site.name;
- $('label').textContent=panorama?'KELMĖS RAJONAS':region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
+ $('label').textContent=pastRequested?'REKONSTRUKCIJA · APIE 1920 M.':panorama?'KELMĖS RAJONAS':region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
  $('subtitle').textContent=panorama?'Vaizdas iš pietų į miesto centrą':region?'Pasirinkite vietovę žemėlapyje.':city?(sites.length-1)+' objektų miesto žemėlapyje':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
  $('story').textContent=region?'Kelmės miestas →':city?'Visi objektai ↗':site.key==='parkas'?'Apie parką ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
  if(overview||atlas)layer(overview&&!panorama);
@@ -690,6 +729,12 @@ function go(key,instant=false){
  if(site.full)scale=Math.max(1,Math.min(1.7,viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.59));
  if(site.key==='parkas')scale=Math.max(1,Math.min(2.6,Math.max(viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.8,viewer.scene.canvas.clientHeight/viewer.scene.canvas.clientWidth)));
  if(k)scale=Math.max(1,Math.min(2.4,viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight*.74));
+ if(key==='parkas-tvenkiniai'){
+  const dest=C.Matrix4.multiplyByPoint(site.anchor,new C.Cartesian3(-192,-55,9),new C.Cartesian3());
+  focus=C.Matrix4.multiplyByPoint(site.anchor,new C.Cartesian3(-14,3,7),new C.Cartesian3());
+  cam.flyTo({destination:dest,orientation:{heading:Math.atan2(178,58),pitch:-.011,roll:0},duration});
+  return;
+ }
  if(key==='bokstas-fasadas'){
   // Keep the eye near street level and fit both ground and flag on wide screens.
   const canvas=viewer.scene.canvas,angle=C.Math.toRadians(hd);
@@ -734,7 +779,7 @@ async function start(){
  let fails=0;aerial.errorEvent.addEventListener(()=>{if(++fails===6&&!atlas){layer(true);showStatus('Įjungtas gatvių žemėlapis',3000)}});
  await district.terrain(viewer,sites);
  for(const site of sites){
- const origin=site.origin=C.Cartesian3.fromDegrees(site.lon,site.lat,district.height(site.lon,site.lat)+.14);
+ const origin=site.origin=C.Cartesian3.fromDegrees(site.lon,site.lat,district.height(site.lon,site.lat)+.14+(['rumai','vartai'].includes(site.key)?6.6:0));
  site.anchor=C.Transforms.eastNorthUpToFixedFrame(origin);
  // Align the midpoint and bearing of the two spires with the previous survey frame.
  if(site.key==='ansamblis'){
@@ -775,6 +820,7 @@ async function start(){
  sc.canvas.addEventListener('wheel',stop);
  viewer.screenSpaceEventHandler.setInputAction(e=>{
   const hit=sc.pick(e.position);
+  if(oldModel&&hit?.primitive===oldModel){stop();panel('article');return}
   const picked=sites.find(s=>(s.marker&&s.marker===hit?.id)||(s.model&&s.model===hit?.primitive));
   if(picked?.key==='parkas'&&isManor(site)&&site!==picked)return;
   if(picked){if(active==='miestas'||active==='reljefas'||picked!==site||active==='rajonas'||picked.marker===hit.id)go(picked.key);else{stop();panel('article')}}
@@ -962,6 +1008,7 @@ $('options').onclick=()=>{clearMotion();$('settings').showModal()};
 $('settingsClose').onclick=()=>$('settings').close();
 $('past').onchange=()=>{
  const [key,index]=$('past').value.split(':');
+ $('timeTravel').hidden=!['parkas','rumai'].includes(key);
  const item=albums[key][+index];
  $('pastPreview').src=item[1];$('pastPreview').alt=item[0];
  $('pastCaption').textContent=item[0];
@@ -971,7 +1018,7 @@ $('past').onchange=()=>{
 $('past').onchange();
 $('timeCompare').onclick=()=>{
  const [key,index]=$('past').value.split(':');
- $('settings').close();go(key,true);albumKey=key;slide=+index;
+ $('settings').close();pastRequested=false;go(key,true);albumKey=key;slide=+index;
  $('photos').hidden=false;displayPhoto();$('comparePhoto').click();
 };
 start().catch(e=>{console.error(e);fallback()});

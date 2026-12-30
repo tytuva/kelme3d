@@ -130,7 +130,7 @@ const district=(()=>{
   const eye=viewer.camera.positionWC,queue=[];
   for(const cell of grid){
    const d=V.distance(eye,cell.center);
-   const lod=!enabled||d>4200?0:d<850?2:1;
+   const lod=estatePast()||!enabled||d>4200?0:d<850?2:1;
    if(lod===cell.lod)continue;
    if(!lod)clear(cell);else queue.push({cell,d,lod});
   }
@@ -140,10 +140,10 @@ const district=(()=>{
   }
   if(queue.length>5)viewer.scene.requestRender();
   for(const s of sites){
-   const d=V.distance(eye,s.origin),show=d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600);
+   const d=V.distance(eye,s.origin),show=!estatePast()&&d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600);
    if(show&&!s.model&&!s.loading&&!s.failed)loadSite(s,true);
    if(s.model)s.model.show=show;
-   if(s.marker)s.marker.show=active!=='reljefas'&&$('comparison').hidden;
+   if(s.marker)s.marker.show=active!=='parkas-tvenkiniai'&&!estatePast()&&active!=='reljefas'&&$('comparison').hidden;
   }
  }
  function start(){

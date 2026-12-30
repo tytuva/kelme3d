@@ -26,7 +26,7 @@ Naudojama CesiumJS, Esri World Imagery ir OpenStreetMap. Reikalingas WebGL 2. Vi
 
 [Parkas](https://tytuva.github.io/kelme3d/#parkas) · [Planas](https://tytuva.github.io/kelme3d/#parkas-planas) · [Parteris](https://tytuva.github.io/kelme3d/#parkas-kiemas) · [Tvenkiniai](https://tytuva.github.io/kelme3d/#parkas-tvenkiniai)
 
-[Visas ansamblis viename GLB faile](Kelmes-dvaras.glb). Žemėlapis atskirai įkelia rūmus, svirną, vartus ir parko aplinką. Aplinkos modelio atskaitos taškas sutampa su rūmų centru. Vartų kryptis pakeista iš −58° į −148°. Po dvaro kompleksu reljefas lokaliai išlygintas. Takai, medžiai, krantai, aplinkiniai namai ir ūkiniai pastatai pavaizduoti apytiksliai.
+[Visas ansamblis viename GLB faile](Kelmes-dvaras.glb). Žemėlapis atskirai įkelia rūmus, svirną, vartus ir parko aplinką. Aplinkos modelio atskaitos taškas sutampa su rūmų centru. Vartų kryptis pakeista iš −58° į −148°. Ant lokaliai išlyginto rajono reljefo abiem laikotarpiams sumodeliuotas apytikslis 6,6 m šlaitas tarp tvenkinio ir rūmų. Takai, medžiai, krantai, aplinkiniai namai ir ūkiniai pastatai pavaizduoti apytiksliai.
 
 ## Rajono sluoksniai
 
@@ -45,3 +45,13 @@ Projekto šakniniame aplanke su Node.js 24 įdiekite priklausomybes naudodami np
     node tools/build.mjs
 
 Skelbkite tik atnaujintus data/*.gz failus ir pakeiskite jų versiją rajonas.js. Tarpinių duomenų ir priklausomybių į saugyklą nekelkite.
+
+## Kelmės dvaras apie 1920 m.
+
+[Vaizdas nuo tvenkinio](https://tytuva.github.io/kelme3d/#parkas-tvenkiniai-1920) · [Rūmai](https://tytuva.github.io/kelme3d/#rumai-1920) · [Istorinis GLB](dvaras-1920.glb)
+
+Pasirinkite „Apie 1920 m.“ arba „Dabar“. Kamera išlaiko padėtį, o fotoaparato mygtukas grąžina prie tvenkinio. Skiltyje „Laikas ir sluoksniai“ galima atverti seną nuotrauką greta 3D vaizdo ir perjungti laikotarpį.
+
+Šaltiniai – nežinomo fotografo šeimos archyvo vaizdai [Rūmai ir tvenkinys](https://commons.wikimedia.org/wiki/File:Dwór_i_staw_w_Kielmach_(ca_1920).jpg) ir [Rūmai, vartai ir tvenkinys](https://commons.wikimedia.org/wiki/File:Widok_na_dwór,_bramę_i_staw_w_Kielmach_(ca_1920).jpg), viešoji sritis.
+
+Tai interpretacinė rekonstrukcija. Nuotraukose matomi fasadų siluetai, medžių grupės, pakrantės pastatai ir tiltas. Priestato, tilto, kitų statinių ir želdinių matmenys bei padėtis, stogų ir fasadų spalvos, šlaitas ir takai yra apytiksliai. Rūmų ir vartų pagrindas bei svirnas perimti iš dabartinio modelio. Už dvaro ribų žemėlapio pagrindas šiuolaikinis.
