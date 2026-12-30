@@ -47,7 +47,342 @@ const stories={
   "Toliau nuo rūmų statmenai susikertančios alėjos dalija parką į taisyklingus plotus. Tarp senųjų parko medžių auga ąžuolai, liepos, klevai ir uosiai. Vienas iš tvenkinių savo forma primena ašarą."
  ]
 };
+const albums={
+ "savivaldybe": [
+  [
+   "Savivaldybė nuo Vytauto Didžiojo gatvės · 2015 m.",
+   "foto/savivaldybe-1.jpg",
+   "Vilensija",
+   "https://commons.wikimedia.org/wiki/File:Kelmė,_savivaldybė.JPG",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Pagrindinis įėjimas ir vėliavų stiebai",
+   "https://www.statybunaujienos.lt/images/naujienos/726_545/70579b51e67baaa295635f8cc306e33a.jpg",
+   "Vaida Sutkienė · Statybų naujienos",
+   "https://www.statybunaujienos.lt/naujiena/Kelmes-meras-nuteistas-uz-kysio-emima/16385"
+  ]
+ ],
+ "aukuras": [
+  [
+   "Mokykla nuo stadiono · 2015 m.",
+   "foto/aukuras-1.jpg",
+   "Vilensija",
+   "https://commons.wikimedia.org/wiki/File:Kelmė,_Aukuro_mokykla.JPG",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Pagrindinis įėjimas",
+   "https://www.kelmesaukuras.lt/wp-content/uploads/2022/03/tit1.jpg",
+   "Kelmės „Aukuro“ mokykla",
+   "https://www.kelmesaukuras.lt/"
+  ]
+ ],
+ "gimnazija": [
+  [
+   "Gimnazijos fasadas · 2013 m.",
+   "foto/gimnazija-1.jpg",
+   "Vilensija",
+   "https://commons.wikimedia.org/wiki/File:Kelmės_Jono_Graičiūno_gimnazija.JPG",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Kampinis pastato vaizdas · 2015 m.",
+   "foto/gimnazija-2.jpg",
+   "Vilensija",
+   "https://commons.wikimedia.org/wiki/File:Kelmės_gimnazija_1.JPG",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Vidinis kiemas · 2015 m.",
+   "foto/gimnazija-3.jpg",
+   "Vilensija",
+   "https://commons.wikimedia.org/wiki/File:Kelmės_gimnazija_2.JPG",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ]
+ ],
+ "kultura": [
+  [
+   "Kultūros centro įėjimas · 2022 m.",
+   "foto/kultura-1.jpg",
+   "CD",
+   "https://commons.wikimedia.org/wiki/File:Kelme_2022n.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0"
+  ],
+  [
+   "Įstiklintas fasadas · 2022 m.",
+   "foto/kultura-2.jpg",
+   "CD",
+   "https://commons.wikimedia.org/wiki/File:Kelme_2022o.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0"
+  ],
+  [
+   "Žemaitės viešoji biblioteka · 2022 m.",
+   "foto/kultura-3.jpg",
+   "CD",
+   "https://commons.wikimedia.org/wiki/File:Kelme_2022m.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0"
+  ]
+ ],
+ "rumai": [
+  [
+   "Rūmai iš parterio pusės · 2011 m.",
+   "foto/rumai-1.jpg",
+   "Juliux",
+   "https://commons.wikimedia.org/wiki/File:Kelme_manor.jpg",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Šoninis fasadas ir stoglangiai · 2013 m.",
+   "foto/rumai-2.jpg",
+   "Mindaugas M",
+   "https://commons.wikimedia.org/wiki/File:Kelmes_dvaras_sonas_2013_IMG_7133.jpg",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Dvaro rūmai ir tvenkinys · apie 1920 m.",
+   "foto/rumai-3.jpg",
+   "Nežinomas fotografas, šeimos archyvas",
+   "https://commons.wikimedia.org/wiki/File:Dwór_i_staw_w_Kielmach_(ca_1920).jpg",
+   "Viešoji sritis",
+   "https://creativecommons.org/publicdomain/mark/1.0/"
+  ]
+ ],
+ "vartai": [
+  [
+   "Vartai iš kiemo pusės · 2022 m.",
+   "foto/vartai-1.jpg",
+   "CD",
+   "https://commons.wikimedia.org/wiki/File:Kelme_2022f.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0"
+  ],
+  [
+   "Arkinis pravažiavimas · 2012 m.",
+   "foto/vartai-2.jpg",
+   "Laima Gūtmane",
+   "https://commons.wikimedia.org/wiki/File:Kelme_manor_gate_-_panoramio.jpg",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Vartai tarp parko medžių · 2013 m.",
+   "foto/vartai-3.jpg",
+   "Mindaugas M",
+   "https://commons.wikimedia.org/wiki/File:Kelmes_dvaras_vartai_2013_IMG_7139.jpg",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ]
+ ],
+ "svirnas": [
+  [
+   "Svirnas nuo parterio · 2022 m.",
+   "foto/svirnas-1.jpg",
+   "CD",
+   "https://commons.wikimedia.org/wiki/File:Kelme_2022e.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0"
+  ],
+  [
+   "Medinis prieangis ir šoninė siena · 2013 m.",
+   "foto/svirnas-2.jpg",
+   "Mindaugas M",
+   "https://commons.wikimedia.org/wiki/File:Kelmes_dvaras_svirnas_2013_IMG_7136.jpg",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Svirno galas ir stogo iškyša · 2012 m.",
+   "foto/svirnas-3.jpg",
+   "Laima Gūtmane",
+   "https://commons.wikimedia.org/wiki/File:Kelme_manor_barn_-_panoramio.jpg",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ]
+ ],
+ "parkas": [
+  [
+   "Parteris ir svirnas · 2022 m.",
+   "foto/parkas-1.jpg",
+   "CD",
+   "https://commons.wikimedia.org/wiki/File:Kelme_2022d.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0"
+  ],
+  [
+   "Veja ir senieji medžiai · 2022 m.",
+   "foto/parkas-2.jpg",
+   "CD",
+   "https://commons.wikimedia.org/wiki/File:Kelme_2022c.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0"
+  ],
+  [
+   "Dvaras, vartai ir tvenkinys · apie 1920 m.",
+   "foto/parkas-3.jpg",
+   "Nežinomas fotografas, šeimos archyvas",
+   "https://commons.wikimedia.org/wiki/File:Widok_na_dwór,_bramę_i_staw_w_Kielmach_(ca_1920).jpg",
+   "Viešoji sritis",
+   "https://creativecommons.org/publicdomain/mark/1.0/"
+  ]
+ ],
+ "kelme": [
+  [
+   "Bažnyčios bokštas ir šventoriaus tvora · 2015 m.",
+   "foto/kelme-1.jpg",
+   "Vilensija",
+   "https://commons.wikimedia.org/wiki/File:Kelmė,_katalikų_bažnyčia.JPG",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Bažnyčia nuo gatvės · 2008 m.",
+   "foto/kelme-2.jpg",
+   "Rimantas Lazdynas",
+   "https://commons.wikimedia.org/wiki/File:Kelme.JPG",
+   "Viešoji sritis",
+   "https://creativecommons.org/publicdomain/mark/1.0/"
+  ],
+  [
+   "Bažnyčia miesto panoramoje · 2011 m.",
+   "foto/kelme-3.jpg",
+   "Juliux",
+   "https://commons.wikimedia.org/wiki/File:Kelme_church.jpg",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ]
+ ],
+ "ansamblis": [
+  [
+   "Tytuvėnų bažnyčios fasadas · 2013 m.",
+   "foto/ansamblis-1.jpg",
+   "Mindaugas Macaitis",
+   "https://commons.wikimedia.org/wiki/File:Tytuvenu_baznycia_2013_priekis.jpg",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Šventorius ir Šventųjų laiptų koplyčia · 2013 m.",
+   "foto/ansamblis-2.jpg",
+   "Mindaugas Macaitis",
+   "https://commons.wikimedia.org/wiki/File:Tytuvenu_baznycia_2013_panorama.jpg",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0"
+  ],
+  [
+   "Skliautuotas vienuolyno koridorius · 2008 m.",
+   "foto/ansamblis-3.jpg",
+   "Rimantas Lazdynas",
+   "https://commons.wikimedia.org/wiki/File:Tytuvėnaivienuolynas3.JPG",
+   "Viešoji sritis",
+   "https://creativecommons.org/publicdomain/mark/1.0/"
+  ]
+ ]
+};
+let albumKey='',slide=0,clearMotion=()=>{};
+function displayPhoto(step=0){
+ const items=albums[albumKey];
+ slide=(slide+step+items.length)%items.length;
+ const [caption,path,author,source,license,terms]=items[slide];
+ const img=$('realPhoto');
+ $('imageIssue').hidden=true;img.hidden=false;
+ img.alt=caption;img.src=path;
+ $('photoTitle').textContent=caption;
+ $('photoIndex').textContent=(slide+1)+' / '+items.length;
+ $('photoSource').textContent=author;$('photoSource').href=source;
+ $('photoLicense').hidden=!license;
+ $('photoLicense').textContent=license||'';
+ $('photoLicense').href=terms||source;
+}
+function closeComparison(){
+ if($('comparison').hidden)return;
+ $('comparison').hidden=true;
+ document.body.classList.remove('comparing');
+ viewer?.resize?.();viewer?.scene?.requestRender();
+}
+function openPhotos(){
+ if(albumKey!==site.key){albumKey=site.key;slide=0}
+ closeComparison();
+ const target=site.full?'building':site.key==='kelme'?'church':'article';
+ const anchor=site.full?$('buildingAddress'):$(target).querySelector('h2');
+ anchor.after($('photos'));
+ displayPhoto();
+}
+$('realPhoto').onerror=()=>{$('realPhoto').hidden=true;$('imageIssue').hidden=false};
+$('prevPhoto').onclick=()=>displayPhoto(-1);
+$('nextPhoto').onclick=()=>displayPhoto(1);
+$('comparePhoto').onclick=()=>{
+ $('info').close();stop();
+ $('comparison').prepend($('photos'));
+ $('comparison').hidden=false;
+ document.body.classList.add('comparing');
+ viewer?.resize?.();viewer?.scene?.requestRender();
+ $('dismissPhoto').focus({preventScroll:true});
+};
+$('backToStory').onclick=()=>panel('article');
+$('dismissPhoto').onclick=()=>{closeComparison();$('story').focus({preventScroll:true})};
+function bindKeyboard(C,cam,scene){
+ const down=new Set(),mapped=['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
+ let raf=0,last=0,fast=false;
+ clearMotion=()=>{down.clear();cancelAnimationFrame(raf);raf=0;fast=false};
+ const editing=el=>el?.isContentEditable||el?.closest?.('input,textarea,select,[role="textbox"]');
+ function tick(t){
+  raf=0;
+  if(!down.size||document.hidden||$('info').open||editing(document.activeElement)){clearMotion();return}
+  const dt=Math.max(.004,Math.min(.06,(t-last)/1000));last=t;
+  const held=(a,b)=>Number(down.has(a)||down.has(b));
+  const f=held('KeyW','ArrowUp')-held('KeyS','ArrowDown');
+  const r=held('KeyD','ArrowRight')-held('KeyA','ArrowLeft');
+  if(f||r){
+   const {latitude,longitude,height}=cam.positionCartographic;
+   const heading=cam.heading,cos=Math.cos(heading),sin=Math.sin(heading);
+   const step=Math.max(3,Math.min(80000,height*.72))*dt*(fast?3:1)/Math.hypot(f,r);
+   const lat=latitude+step*(f*cos-r*sin)/6378137;
+   const lon=longitude+step*(f*sin+r*cos)/(6378137*Math.max(.001,Math.cos(latitude)));
+   cam.setView({destination:C.Cartesian3.fromRadians(lon,Math.max(-1.5707,Math.min(1.5707,lat)),height),orientation:{heading,pitch:cam.pitch,roll:cam.roll}});
+   scene.requestRender();
+  }
+  raf=requestAnimationFrame(tick);
+ }
+ window.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||editing(e.target))return;
+  if($('info').open){
+   if($('photos').closest('#info')&&$('photos').getClientRects().length&&['ArrowLeft','ArrowRight'].includes(e.code)){
+    e.preventDefault();displayPhoto(e.code==='ArrowRight'?1:-1)
+   }
+   return;
+  }
+  if(e.code==='Escape'&&!$('comparison').hidden){$('dismissPhoto').click();return}
+  if(e.key==='Shift'){fast=true;return}
+  if(!mapped.includes(e.code))return;
+  e.preventDefault();
+  if(down.has(e.code))return;
+  down.add(e.code);fast=e.shiftKey;stop();cam.cancelFlight();
+  if(!raf){last=performance.now()-16;tick(last+16)}
+ });
+ window.addEventListener('keyup',e=>{
+  if(e.key==='Shift')fast=e.shiftKey;
+  if(down.delete(e.code)&&!down.size)clearMotion();
+ });
+ window.addEventListener('blur',clearMotion);
+ document.addEventListener('visibilitychange',clearMotion);
+ document.addEventListener('focusin',e=>{if(editing(e.target))clearMotion()});
+ scene.canvas.addEventListener('pointerdown',()=>{if(editing(document.activeElement))document.activeElement.blur()});
+}
+
 function panel(mode){
+ clearMotion();
+ if(mode==='article')openPhotos();
  $('list').hidden=mode!=='list';
  const detail=mode==='article'&&site.full;
  $('building').hidden=!detail;
@@ -225,6 +560,7 @@ function layer(street){
  viewer.scene.requestRender()
 }
 function go(key,instant=false){
+ clearMotion();
  if($('info').open)$('info').close();
  if(!viewer)return;
  const C=Cesium,cam=viewer.camera,region=key==='rajonas';
@@ -232,6 +568,7 @@ function go(key,instant=false){
  if(!overview&&!Object.hasOwn(views,key))key='ansamblis';
  const k=key.startsWith('kelme');
  site=sites.find(s=>s.nav?.some(([id])=>id===key))||sites[k||overview?1:0];
+ if(overview||site.key!==albumKey)closeComparison();
  $('place').value=overview?key:site.key;
  const items=region?[['miestas','Kelmės miestas'],['ansamblis','Tytuvėnai']]:city?[['savivaldybe','Savivaldybė'],['kultura','Kultūra'],['parkas','Dvaras'],['kelme','Bažnyčia']]:site.key==='parkas'?estateNav:site.nav||(k?kelmeNav:original);
  buttons.forEach((b,i)=>{[b.dataset.view,b.textContent]=items[i]||['',''];b.hidden=!items[i]});
@@ -306,7 +643,8 @@ async function start(){
  if(site.key==='parkas')continue;
  site.marker=viewer.entities.add({position:origin,point:{pixelSize:15,color:C.Color.fromCssColorString('#ad4326'),outlineColor:C.Color.WHITE,outlineWidth:3,disableDepthTestDistance:Infinity,distanceDisplayCondition:far},label:{text:site.key==='kelme'?'Kelmė':site.name,font:'bold 13px sans-serif',showBackground:true,backgroundColor:C.Color.fromCssColorString('#143b33'),backgroundPadding:new C.Cartesian2(9,6),pixelOffset:new C.Cartesian2(...shift),distanceDisplayCondition:far,disableDepthTestDistance:Infinity}});
  }
- $('home').onclick=()=>go(site.key);$('place').onchange=e=>go(e.target.value);
+ $('home').onclick=()=>go(site.key);$('place').onchange=e=>{go(e.target.value);e.target.blur()};
+ bindKeyboard(C,cam,sc);
  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
  $('layer').onclick=()=>layer(!atlas);
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
