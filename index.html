@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="stilius.css?v=6">
 <script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/'</script>
 <script defer src="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Cesium.js"></script>
-<script defer src="zemelapis.js?v=da225b4e"></script>
+<script defer src="zemelapis.js?v=park8"></script>
 </head>
 <body>
 <main id="map" aria-label="Kelmės rajono trimatis žemėlapis"></main>
@@ -21,7 +21,7 @@
 <select id="place" aria-label="Pasirinkite objektą">
 <option value="miestas">Kelmės miestas</option>
 <optgroup label="Miesto pastatai"><option value="kelme">Kelmės bažnyčia</option><option value="savivaldybe">Savivaldybė</option><option value="kultura">Kultūros centras</option><option value="gimnazija">Gimnazija</option><option value="aukuras">„Aukuro“ mokykla</option></optgroup>
-<optgroup label="Kelmės krašto muziejus"><option value="rumai">Dvaro rūmai</option><option value="vartai">Dvaro vartai</option><option value="svirnas">Dvaro svirnas</option></optgroup>
+<optgroup label="Kelmės krašto muziejus"><option value="parkas">Visas dvaro parkas</option><option value="rumai">Dvaro rūmai</option><option value="vartai">Dvaro vartai</option><option value="svirnas">Dvaro svirnas</option></optgroup>
 <option value="ansamblis">Tytuvėnai</option><option value="rajonas">Visas rajonas</option></select>
 <button id="share" aria-label="Bendrinti žemėlapį" title="Bendrinti"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12v8h14v-8"/></svg></button>
 </header>
@@ -60,13 +60,13 @@
 <button data-view="kultura">Kelmės kultūros centras ir Žemaitės viešoji biblioteka</button>
 <button data-view="gimnazija">Kelmės Jono Graičiūno gimnazija</button>
 <button data-view="aukuras">Kelmės „Aukuro“ pagrindinė mokykla</button>
-<button data-view="rumai">Kelmės krašto muziejus · Dvaro rūmai</button>
+<button data-view="parkas">Dvaro sodyba ir parkas</button><button data-view="rumai">Kelmės krašto muziejus · Dvaro rūmai</button>
 <button data-view="vartai">Kelmės krašto muziejus · Vartų pastatas</button>
 <button data-view="svirnas">Kelmės krašto muziejus · Svirnas</button>
 <button data-view="kelme">Švč. Mergelės Marijos Ėmimo į dangų bažnyčia</button></div>
-<div id="building" hidden><span class="label">KELMĖ</span><h2 id="buildingName"></h2><p id="buildingAddress"></p><p id="description"></p><p><a id="reference">Įstaigos informacija</a> · <a id="download" download>Atsisiųsti GLB</a></p><button data-view="miestas">Visas miestas →</button></div>
+<div id="building" hidden><span class="label">KELMĖ</span><h2 id="buildingName"></h2><p id="buildingAddress"></p><p id="description"></p><div id="estateLinks" hidden><p><a href="#parkas">Visas parkas</a> · <a href="#parkas-planas">Iš viršaus</a> · <a href="#parkas-kiemas">Parteris</a> · <a href="#parkas-tvenkiniai">Tvenkiniai</a></p><p><a href="#rumai">Rūmai</a> · <a href="#vartai">Vartai</a> · <a href="#svirnas">Svirnas</a></p></div><p><a id="reference">Įstaigos informacija</a> · <a id="download" download>Atsisiųsti GLB</a></p><button data-view="miestas">Visas miestas →</button></div>
 <div id="guide"><h2>Žemėlapio valdymas</h2><p>Viršuje pasirinkite vietovę arba atverkite visą rajoną ir spustelėkite žymeklį.</p><p>Vilkite žemėlapį pele arba vienu pirštu. Mastelį keiskite ratuku arba dviem pirštais.</p><p>Kad pasuktumėte ir pakreiptumėte vaizdą, vilkite laikydami Ctrl arba naudokite du pirštus. Mygtukas ⟳ suka vaizdą aplink pastatą.</p><p>Paspauskite pastatą, kad perskaitytumėte jo istoriją. Mygtukas „Kelmė 3D“ grąžina pradinį vaizdą.</p></div>
-<div id="credits"><h3>Šaltiniai ir autorystė</h3>
+<div id="credits"><h3>Šaltiniai ir autorystė</h3><p>Dvaro sodyba atkurta pagal <a href="https://kelmesmuziejus.lt/">Kelmės krašto muziejaus</a> ir <a href="https://www.infokelme.lt/lankytinos-vietos/kelmes-dvaras/">Kelmės turizmo informacijos centro</a> medžiagą bei „Esri World Imagery“ vaizdus. Pastatų fasadai, parko ribos, takai, tvenkiniai ir želdiniai apytiksliai. <a href="Kelmes-dvaras.glb" download>Atsisiųsti visą dvaro sodybą (GLB)</a>.</p>
 <p>Kelmės pastatų vietos ir kontūrai pagal <a href="https://www.openstreetmap.org/copyright">OpenStreetMap autorius (ODbL)</a> ir palydovinį vaizdą. Pastatų aukštis, fasadai, langų išdėstymas ir spalvos apytiksliai. Tekstūros iš <a href="https://polyhaven.com/">Poly Haven</a> (CC0).</p>
 <p><a href="https://www.kelme.lt/">Savivaldybė ir mokyklos</a> · <a href="https://kelmeskc.lt/">Kultūros centras</a> · <a href="https://kelmesmuziejus.lt/">Krašto muziejus</a></p>
 <p>Tytuvėnų istorija pagal <a href="https://www.vle.lt/straipsnis/tytuvenu-baznycia-ir-bernardinu-vienuolynas/">Visuotinę lietuvių enciklopediją</a> ir <a href="https://www.tytuvenubaznycia.lt/baznycia">Tytuvėnų parapiją</a>.</p>
