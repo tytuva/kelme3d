@@ -69,3 +69,12 @@ dialog{background:var(--paper);color:var(--ink);padding:32px;width:min(475px,93v
  #comparison .compareControls button{min-height:42px}
  .comparing aside{top:56%}
 }
+#options{display:flex;align-items:center;gap:7px;padding:0 10px;font-size:14px}
+#settingsClose{float:right;font-size:25px;padding:0 12px}
+#past{width:100%;font:inherit;color:inherit;padding:9px;border-radius:9px;background:white;border:1px solid #becfc8}
+#pastPreview{width:100%;height:min(24vh,190px);object-fit:contain;display:block;margin:12px 0;background:#e8e5db;border-radius:8px}
+#settings label{display:block;cursor:pointer;padding:6px 0}
+#settings input{accent-color:var(--ink);width:17px;height:17px;vertical-align:middle}
+#timeCompare{background:var(--ink);color:white;margin:10px 0;width:100%}
+#settings p{font-size:13px;color:#4e625c}
+@media(max-width:850px){#options span{display:none}#place{min-width:0;flex:1}#options{padding:0 7px}}

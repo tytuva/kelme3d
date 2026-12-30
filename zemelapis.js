@@ -423,6 +423,7 @@ function bindKeyboard(C,cam,scene){
  }
  window.addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||editing(e.target))return;
+  if($('settings').open)return;
   if($('info').open){
    if(albums[albumKey]&&$('photos').closest('#info')&&$('photos').getClientRects().length&&['ArrowLeft','ArrowRight'].includes(e.code)){
     e.preventDefault();displayPhoto(e.code==='ArrowRight'?1:-1)
@@ -477,7 +478,7 @@ function panel(mode){
  $('info').setAttribute('aria-label',mode==='list'?'Miesto objektai':mode==='guide'?'Valdymas':mode==='credits'?'Šaltiniai':detail?site.full:church?'Kelmės bažnyčia':'Ansamblio istorija');
  $('info').showModal();$('info').scrollTop=0;
 }
-$('story').onclick=()=>active==='rajonas'?go('miestas'):active==='miestas'?panel('list'):panel('article');
+$('story').onclick=()=>['rajonas','reljefas'].includes(active)?go('miestas'):active==='miestas'?panel('list'):panel('article');
 $('help').onclick=()=>panel('guide');$('sources').onclick=()=>panel('credits');
 $('share').onclick=async()=>{
  const url=location.href;
@@ -654,35 +655,33 @@ function go(key,instant=false){
  clearMotion();
  if($('info').open)$('info').close();
  if(!viewer)return;
- const C=Cesium,cam=viewer.camera,region=key==='rajonas';
+ const C=Cesium,cam=viewer.camera,panorama=key==='reljefas',region=key==='rajonas'||panorama;
  const city=key==='miestas',overview=city||region;
  if(!overview&&!Object.hasOwn(views,key))key='ansamblis';
  const k=key.startsWith('kelme');
  site=sites.find(s=>s.nav?.some(([id])=>id===key))||sites[k||overview?1:0];
  if(overview||site.key!==albumKey)closeComparison();
  $('place').value=overview?key:site.key;
- const items=region?[['miestas','Kelmės miestas'],['ansamblis','Tytuvėnai']]:city?[['savivaldybe','Savivaldybė'],['kultura','Kultūra'],['parkas','Dvaras'],['kelme','Bažnyčia']]:site.key==='parkas'?estateNav:site.nav||(k?kelmeNav:original);
+ const items=region?[['miestas','Kelmės miestas'],['ansamblis','Tytuvėnai'],['reljefas','Panorama'],['rajonas','Rajonas']]:city?[['savivaldybe','Savivaldybė'],['kultura','Kultūra'],['parkas','Dvaras'],['kelme','Bažnyčia']]:site.key==='parkas'?estateNav:site.nav||(k?kelmeNav:original);
  buttons.forEach((b,i)=>{[b.dataset.view,b.textContent]=items[i]||['',''];b.hidden=!items[i]});
  $('spin').disabled=overview;
  $('poster').hidden=true;showStatus('');
  active=key;stop();cam.cancelFlight();
  if(!overview)loadSite(site);
- if(!region&&(city||site.full||k))for(const other of sites.slice(2)){
-  if(!city&&other===site)continue;
-  if(!city&&isManor(site)&&!isManor(other))continue;
-  loadSite(other,true);
- }
- if(city)loadSite(sites[1],true);
+
  history.replaceState(null,'','#'+key);
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(key===b.dataset.view)));
- $('title').textContent=region?'Kelmės rajonas':city?'Kelmė':site.name;
- $('label').textContent=region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
- $('subtitle').textContent=region?'Pasirinkite vietovę žemėlapyje.':city?(sites.length-1)+' objektų miesto žemėlapyje':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
+ $('title').textContent=panorama?'Kelmės panorama':region?'Kelmės rajonas':city?'Kelmė':site.name;
+ $('label').textContent=panorama?'KELMĖS RAJONAS':region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
+ $('subtitle').textContent=panorama?'Vaizdas iš pietų į miesto centrą':region?'Pasirinkite vietovę žemėlapyje.':city?(sites.length-1)+' objektų miesto žemėlapyje':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
  $('story').textContent=region?'Kelmės miestas →':city?'Visi objektai ↗':site.key==='parkas'?'Apie parką ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
- if(overview||atlas)layer(overview);
+ if(overview||atlas)layer(overview&&!panorama);
  const duration=instant||matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.35;
  if(overview){
   focus=null;
+  if(panorama){
+   cam.flyTo({destination:C.Cartesian3.fromDegrees(22.933,55.618,440),orientation:{heading:0,pitch:C.Math.toRadians(-13),roll:0},duration});return;
+  }
   cam.flyTo({destination:C.Rectangle.fromDegrees(...(city?[22.9171,55.6248,22.9497,55.6428]:[22.40,55.42,23.41,55.91])),duration});return
  }
  const [x,y,z,hd,pitch,range]=views[key];
@@ -714,6 +713,7 @@ function fallback(){
  $('poster').hidden=site!==sites[0];
  showStatus('3D vaizdo atverti nepavyko. Patikrinkite „WebGL 2“ ir atnaujinkite puslapį.');
  document.querySelectorAll('aside,nav,#place,#article button,#church button').forEach(el=>el.hidden=true);
+
  $('home').onclick=()=>location.reload();
 }
 async function start(){
@@ -732,8 +732,9 @@ async function start(){
  streets=viewer.imageryLayers.addImageryProvider(new C.OpenStreetMapImageryProvider({url:'https://tile.openstreetmap.org/',maximumLevel:19,credit:new C.Credit('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',true)}));
  layer(false);
  let fails=0;aerial.errorEvent.addEventListener(()=>{if(++fails===6&&!atlas){layer(true);showStatus('Įjungtas gatvių žemėlapis',3000)}});
+ await district.terrain(viewer,sites);
  for(const site of sites){
- const origin=C.Cartesian3.fromDegrees(site.lon,site.lat,.14);
+ const origin=site.origin=C.Cartesian3.fromDegrees(site.lon,site.lat,district.height(site.lon,site.lat)+.14);
  site.anchor=C.Transforms.eastNorthUpToFixedFrame(origin);
  // Align the midpoint and bearing of the two spires with the previous survey frame.
  if(site.key==='ansamblis'){
@@ -756,7 +757,7 @@ async function start(){
  site.marker=viewer.entities.add({position:origin,point:{pixelSize:15,color:C.Color.fromCssColorString('#ad4326'),outlineColor:C.Color.WHITE,outlineWidth:3,disableDepthTestDistance:Infinity,distanceDisplayCondition:far},label:{text:site.key==='kelme'?'Kelmė':site.name,font:'bold 13px sans-serif',showBackground:true,backgroundColor:C.Color.fromCssColorString('#143b33'),backgroundPadding:new C.Cartesian2(9,6),pixelOffset:new C.Cartesian2(...shift),distanceDisplayCondition:far,disableDepthTestDistance:Infinity}});
  }
  $('home').onclick=()=>go(site.key);$('place').onchange=e=>{go(e.target.value);e.target.blur()};
- bindKeyboard(C,cam,sc);
+ district.start();bindKeyboard(C,cam,sc);
  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
  $('layer').onclick=()=>layer(!atlas);
  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
@@ -776,7 +777,7 @@ async function start(){
   const hit=sc.pick(e.position);
   const picked=sites.find(s=>(s.marker&&s.marker===hit?.id)||(s.model&&s.model===hit?.primitive));
   if(picked?.key==='parkas'&&isManor(site)&&site!==picked)return;
-  if(picked){if(active==='miestas'||picked!==site||active==='rajonas'||picked.marker===hit.id)go(picked.key);else{stop();panel('article')}}
+  if(picked){if(active==='miestas'||active==='reljefas'||picked!==site||active==='rajonas'||picked.marker===hit.id)go(picked.key);else{stop();panel('article')}}
  },C.ScreenSpaceEventType.LEFT_CLICK);
  go(location.hash.slice(1)||'miestas',true);
  sc.renderError.addEventListener(fallback);
@@ -939,20 +940,38 @@ $('churchDownload').onclick=async e=>{
 async function loadSite(target,quiet=false){
  const C=Cesium,sc=viewer.scene;
  if(target.model?.ready||quiet&&target.loading)return;
+ target.failed=false;
  if(!quiet)showStatus('Įkeliamas 3D modelis…');
  if(target.loading)return;
  target.loading=true;
  function failed(e){
-  console.error(e);target.loading=false;
+  console.error(e);target.loading=false;target.failed=true;
   if(target.model)sc.primitives.remove(target.model);
   target.model=null;
-  if(site===target&&!['rajonas','miestas'].includes(active))showStatus('Modelio įkelti nepavyko. Paspauskite vaizdo mygtuką ir bandykite dar kartą.');
+  if(site===target&&!['rajonas','reljefas','miestas'].includes(active))showStatus('Modelio įkelti nepavyko. Paspauskite vaizdo mygtuką ir bandykite dar kartą.');
  }
  try{
  const model=target.model=await C.Model.fromGltfAsync({url:target.key==='kelme'?await churchUrl():target.key==='ansamblis'?await ensembleUrl():target.file,modelMatrix:target.modelMatrix||target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:true,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(1.7,1.65,1.55)});
- model.readyEvent.addEventListener(()=>{target.loading=false;if(target===site&&!['rajonas','miestas'].includes(active))showStatus('');sc.requestRender()});
+ model.readyEvent.addEventListener(()=>{target.loading=false;if(target===site&&!['rajonas','reljefas','miestas'].includes(active))showStatus('');sc.requestRender()});
  model.errorEvent.addEventListener(failed);
  sc.primitives.add(model);sc.requestRender();
  }catch(e){failed(e)}
 }
+
+$('options').onclick=()=>{clearMotion();$('settings').showModal()};
+$('settingsClose').onclick=()=>$('settings').close();
+$('past').onchange=()=>{
+ const [key,index]=$('past').value.split(':');
+ const item=albums[key][+index];
+ $('pastPreview').src=item[1];$('pastPreview').alt=item[0];
+ $('pastCaption').textContent=item[0];
+ $('pastAuthor').textContent=item[2];$('pastAuthor').href=item[3];
+ $('pastTerms').textContent=item[4]||'';$('pastTerms').href=item[5]||item[3];
+};
+$('past').onchange();
+$('timeCompare').onclick=()=>{
+ const [key,index]=$('past').value.split(':');
+ $('settings').close();go(key,true);albumKey=key;slide=+index;
+ $('photos').hidden=false;displayPhoto();$('comparePhoto').click();
+};
 start().catch(e=>{console.error(e);fallback()});
