@@ -9,11 +9,11 @@
 <meta property="og:image" content="https://tytuva.github.io/kelme3d/vaizdas.jpg?v=4">
 <link rel="icon" href="zenklas.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Widgets/widgets.css">
-<link rel="stylesheet" href="stilius.css?v=miestas38">
+<link rel="stylesheet" href="stilius.css?v=archyvas38">
 <script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/'</script>
 <script defer src="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Cesium.js"></script>
-<script defer src="rajonas.js?v=miestas38"></script>
-<script defer src="zemelapis.js?v=miestas38"></script>
+<script defer src="rajonas.js?v=archyvas38"></script>
+<script defer src="zemelapis.js?v=archyvas38"></script>
 </head>
 <body>
 <main id="map" aria-label="Kelmės rajono trimatis žemėlapis"></main>
@@ -40,7 +40,7 @@
 <option value="savivaldybe:0">Savivaldybė · 2015 m.</option>
 <option value="aukuras:0">„Aukuro“ mokykla · 2015 m.</option>
 </select>
-<img id="pastPreview" alt=""><strong id="pastCaption"></strong>
+<img referrerpolicy="no-referrer" id="pastPreview" alt=""><strong id="pastCaption"></strong>
 <div class="byline"><a id="pastAuthor" target="_blank" rel="noopener"></a> <a id="pastTerms" target="_blank" rel="noopener"></a></div>
 <button id="timeTravel">Apžiūrėti 1920 m. dvarą 3D →</button><button id="timeCompare">Palyginti su dabartiniu 3D vaizdu →</button>
 <h3>Žemėlapio sluoksniai</h3>
@@ -73,6 +73,7 @@
 <button id="sources">Šaltiniai</button>
 <section id="comparison" aria-label="Nuotrauka ir 3D modelis" hidden>
 <figure id="photos" aria-label="Objekto nuotraukos">
+<select id="townPhoto" hidden aria-label="Pasirinkite senosios Kelmės nuotrauką"></select>
 <div class="photoFrame">
 <img id="realPhoto" alt="" referrerpolicy="no-referrer">
 <span id="imageIssue" hidden>Nuotrauka nepasiekiama. Pasirinkite kitą arba atverkite šaltinį.</span>
@@ -84,7 +85,7 @@
 <div class="byline"><a id="photoSource" target="_blank" rel="noopener noreferrer"></a> <a id="photoLicense" target="_blank" rel="noopener noreferrer"></a></div>
 </figcaption><button id="comparePhoto">Palyginti su 3D</button>
 </figure>
-<div class="compareControls"><button id="backToStory">Aprašymas</button><button id="dismissPhoto" aria-label="Uždaryti palyginimą">Uždaryti ×</button></div>
+<div class="compareControls"><button id="realign" hidden>Atkurti rakursą</button><button id="backToStory">Aprašymas</button><button id="dismissPhoto" aria-label="Uždaryti palyginimą">Uždaryti ×</button></div>
 </section>
 <dialog id="info" aria-labelledby="heading"><form method="dialog"><button aria-label="Uždaryti">×</button></form>
 <div id="article"><span class="label">TYTUVĖNAI · XVII–XVIII A.</span>

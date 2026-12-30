@@ -97,3 +97,34 @@ dialog{background:var(--paper);color:var(--ink);padding:32px;width:min(475px,93v
 @media(max-width:650px) and (min-height:690px){
  body:has(#place option[value^=centras]:checked) aside{top:123px;right:10px;transform:none;flex-direction:row}
 }
+
+#townPhoto{display:block;width:100%;margin-bottom:10px;font:600 14px system-ui;color:var(--ink);border:1px solid #c5d4cb;background:#f2f4eb;border-radius:9px;padding:10px}
+#townPhoto[hidden],.townCompare nav,.townCompare aside,.townCompare #archiveView{display:none}
+.townCompare{background:#e8ede7}
+.townCompare #comparison{width:42vw;top:50%;left:var(--g);transform:translateY(-50%);max-height:calc(100dvh - 164px)}
+.townCompare #comparison .photoFrame{height:min(34vw,50vh)}
+.townCompare #map{left:calc(42vw + 2 * var(--g))}
+.townCompare #comparison .compareControls button{font-size:12px;padding:0 3px}
+.townCompare #comparison #photoTitle{display:none}
+.townCompare #comparison #townPhoto{font-size:13px}
+.townCompare #comparison .byline{line-height:1.55}
+@media(min-width:701px) and (max-width:970px){
+ .townCompare #era:not([hidden]){top:auto;bottom:40px}
+}
+@media(max-width:700px) and (min-height:521px){
+ .townCompare #comparison{width:calc(100vw - 20px);top:70px;left:10px;display:block;transform:none;padding:7px 10px 0;max-height:48dvh}
+ .townCompare #comparison #photos{display:block}
+ .townCompare #comparison .photoFrame{height:min(24dvh,56vw)}
+ .townCompare #comparison .compareControls{display:flex;border-top:1px solid #d5dfd9;margin-top:3px}
+ .townCompare #comparison .compareControls button{min-height:32px}
+ .townCompare #townPhoto{margin:0 0 5px;padding:6px}
+ .townCompare #comparison figcaption{margin:2px 0}
+ .townCompare #map{left:0;top:calc(183px + min(24dvh,56vw))}
+ .townCompare #era:not([hidden]){bottom:54px;top:auto}
+}
+@media(max-height:520px){
+ .townCompare #comparison{top:68px;transform:none;max-height:calc(100dvh - 76px);width:38vw}
+ .townCompare #map{left:calc(38vw + 2 * var(--g))}
+ .townCompare #comparison .photoFrame{height:36vh}
+ .townCompare #era:not([hidden]){right:12px;bottom:36px;transform:none;top:auto}
+}

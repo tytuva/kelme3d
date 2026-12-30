@@ -298,9 +298,28 @@ const albums={
   ]
  ]
 };
+// Each photo keeps its own local camera (eye, target, horizontal FOV, original aspect).
+const townArchive=[
+ ['031.png','Senoji ir naujoji sinagogos · 1938 m.','sinagogos',[32,76.8,4.4,-13,77,5.3,46,768/462]],
+ ['036.png','Turgaus aikštė · XX a. pradžia','aikste',[13,-66,2.05,22,18,2.45,46,818/502]],
+ ['023.png','Pagrindinė aikštė · XX a. pirmoji pusė','aikste',[7,4,6.6,7,-75,5.85,58,720/519]],
+ ['010.png','Spaudos kioskas · apie 1937 m.','spauda',[56.7,-2.2,1.66,50.4,9.3,2.63,62,646/450]],
+ ['009.png','Vytauto gatvė · 1939 m.','vytauto',[-93,-39,8,-20,2,2,55,640/433]],
+ ['016.jpg','Krautuvės žydų kvartale','krautuves',[25.92,12,1.7,25.9,32,4.45,34,450/718]],
+ ['020.jpg','Turgaus aikštės fragmentas','aikste',[4,-38,2.25,33,-49,3.5,60,711/451]],
+ ['022.png','Pagrindinė gatvė','vytauto',[-48,-21,2.2,-6,2,4,57,640/410]],
+ ['029.png','Vaizdas iš evangelikų reformatų bažnyčios bokšto','planas',[215,18,26,10,1,3.75,30,720/436]]
+];
+const libraryPage='https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/';
+albums.centras=townArchive.map(([file,caption],i)=>[
+ caption,'https://www.kelmeszemaitesvb.lt/uploads/images/Kelmei%20530%20nuotraukos/'+file,
+ (i===0?'J. Lingys · ':'')+'Žemaitės viešoji biblioteka',libraryPage,'Originalas ↗',
+ 'https://www.kelmeszemaitesvb.lt/uploads/images/Kelmei%20530%20nuotraukos/'+file
+]);
 let albumKey='',slide=0,clearMotion=()=>{};
 // Album order. Local eye and target (metres), horizontal field of view (degrees), photo width/height.
 const photoViews={
+ centras:townArchive.map(row=>row[3]),
  sportas:[[54,-66,6,2,-11,6,68,2.28],[42,-62,5.2,5,-21,6.1,51,1.306]],
  profesine:[[-44,-29,2,-9,-3,7.3,78,1.5],[63,-26,2,22,10,7,68,1.5]],
  malunas:[[-24,-45,2,3,0,5,45,1.5],[25,-27,2,4,0,6.1,62,1.78]],
@@ -338,6 +357,7 @@ function matchPhoto(){
  if(!viewer||!pose||albumKey!==site.key)return;
  const C=Cesium,V=C.Cartesian3,cam=viewer.camera;
  clearMotion();stop();cam.cancelFlight();
+ if(albumKey==='centras')syncViewLink();
  originalFov??=cam.frustum.fov;
  fitPhoto();
  const [x,y,z,tx,ty,tz]=pose;
@@ -356,6 +376,8 @@ function displayPhoto(step=0){
  const items=albums[albumKey];
  slide=(slide+step+items.length)%items.length;
  const [caption,path,author,source,license,terms]=items[slide];
+ $('townPhoto').hidden=albumKey!=='centras';
+ if(albumKey==='centras')$('townPhoto').value=String(slide);
  const img=$('realPhoto');
  $('imageIssue').hidden=true;img.hidden=false;
  img.alt=caption;img.src=path;
@@ -371,11 +393,17 @@ function closeComparison(){
  if($('comparison').hidden)return;
  resetPhotoView();
  $('comparison').hidden=true;
- document.body.classList.remove('comparing');
+ document.body.classList.remove('comparing','townCompare');
+ $('realign').hidden=true;
+ if(albumKey==='centras')syncViewLink();
  viewer?.resize?.();viewer?.scene?.requestRender();
 }
 function openPhotos(){
  if(albumKey!==site.key){albumKey=site.key;slide=0}
+ if(site===town&&$('comparison').hidden&&lastTownView!==active){
+  slide=Math.max(0,townArchive.findIndex(row=>'centras-'+row[2]===active));
+  lastTownView=active;
+ }
  closeComparison();
  $('photos').hidden=!albums[albumKey];
  if(!albums[albumKey])return;
@@ -384,11 +412,26 @@ function openPhotos(){
  anchor.after($('photos'));
  displayPhoto();
 }
+let lastTownView='';
+const archiveGroup=document.createElement('optgroup');
+archiveGroup.label='Kelmės centras · archyvas';
+townArchive.forEach(([,caption],index)=>{
+ $('townPhoto').append(new Option((index+1)+'. '+caption,String(index)));
+ archiveGroup.append(new Option(caption,'centras:'+index));
+});
+$('past').append(archiveGroup);
+$('townPhoto').onchange=e=>{slide=Number(e.target.value);displayPhoto();e.target.blur()};
+$('realign').onclick=()=>matchPhoto();
 $('realPhoto').onerror=()=>{$('realPhoto').hidden=true;$('imageIssue').hidden=false};
 $('prevPhoto').onclick=()=>displayPhoto(-1);
 $('nextPhoto').onclick=()=>displayPhoto(1);
 $('comparePhoto').onclick=()=>{
  $('info').close();stop();
+ if(albumKey==='centras'){
+  if(!pastRequested)period(true);
+  document.body.classList.add('townCompare');
+  $('realign').hidden=false;
+ }
  $('comparison').prepend($('photos'));
  $('comparison').hidden=false;
  document.body.classList.add('comparing');
@@ -424,6 +467,9 @@ function bindKeyboard(C,cam,scene){
  window.addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||editing(e.target))return;
   if($('settings').open)return;
+  if(!$('comparison').hidden&&albumKey==='centras'&&['ArrowLeft','ArrowRight'].includes(e.code)){
+   e.preventDefault();displayPhoto(e.code==='ArrowRight'?1:-1);return
+  }
   if($('info').open){
    if(albums[albumKey]&&$('photos').closest('#info')&&$('photos').getClientRects().length&&['ArrowLeft','ArrowRight'].includes(e.code)){
     e.preventDefault();displayPhoto(e.code==='ArrowRight'?1:-1)
@@ -677,6 +723,11 @@ function townTitle(key){
 }
 function timeline(){return site===town?periods.town:isManor(site)?periods.manor:null}
 function estatePast(){return !!(pastRequested&&timeline()?.model?.ready)}
+function syncViewLink(){
+ const comparison=albumKey==='centras'&&!$('comparison').hidden;
+ const key=comparison?'centras-foto-'+(slide+1):active;
+ history.replaceState(null,'','#'+key+(pastRequested&&timeline()?'-'+timeline().year:''));
+}
 function updatePeriod(){
  const era=timeline(),past=estatePast();
  for(const entry of Object.values(periods))if(entry.model?.ready)entry.model.show=past&&entry===era;
@@ -686,11 +737,11 @@ function updatePeriod(){
  if(era){
   $('oldEstate').textContent=era.loading&&pastRequested?'Kraunama…':era.label;
   $('label').textContent=past?(site===town?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):'KELMĖ';
-  const hint=site===town?'Turgaus aikštė':'Vaizdas nuo tvenkinio';
+  const hint=site===town?'Senosios Kelmės nuotraukos':'Vaizdas nuo tvenkinio';
   $('archiveView').title=hint;$('archiveView').setAttribute('aria-label',hint);
  }
  if(site===town){$('title').textContent=townTitle(active);$('subtitle').textContent=pastRequested?'Turgaus aikštė ir aplinkinės gatvės':'Dabartinis užstatymas pagal OSM';buttons[0].dataset.view=$('place').value=pastRequested?'centras-1938':'centras';buttons[0].setAttribute('aria-current',String(active==='centras'))}
- history.replaceState(null,'','#'+active+(pastRequested?'-'+era.year:''));
+ syncViewLink();
  viewer.scene.shadowMap.enabled=past&&site===town;
  if(baseTime)viewer.clock.currentTime=site===town?Cesium.JulianDate.fromIso8601('2025-06-18T08:20:00Z'):Cesium.JulianDate.clone(baseTime);
  if(viewer.scene.moon)viewer.scene.moon.show=site!==town;
@@ -724,11 +775,19 @@ async function period(on){
 }
 $('oldEstate').onclick=()=>period(true);
 $('newEstate').onclick=()=>period(false);
-$('archiveView').onclick=()=>{closeComparison();go(site===town?'centras-aikste':'parkas-tvenkiniai')};
+$('archiveView').onclick=()=>{if(site===town)panel('article');else{closeComparison();go('parkas-tvenkiniai')}};
 $('timeTravel').onclick=()=>{$('settings').close();go('parkas-tvenkiniai-1920')};
 function go(key,instant=false){
  const previous=timeline(),timed=/-19(20|38)$/.test(key);
  if(timed)key=key.slice(0,-5);
+ const archiveIndex=Number(/^centras-foto-(\d+)$/.exec(key)?.[1])-1;
+ if(townArchive[archiveIndex]){
+  go('centras-'+townArchive[archiveIndex][2]+(timed?'-1938':''),true);
+  albumKey='centras';slide=archiveIndex;lastTownView=active;
+  $('photos').hidden=false;displayPhoto();$('comparePhoto').click();
+  if(!timed)period(false);
+  return;
+ }
  resetPhotoView();
  clearMotion();
  if($('info').open)$('info').close();
@@ -752,7 +811,7 @@ function go(key,instant=false){
  $('title').textContent=site===town?townTitle(key):panorama?'Kelmės panorama':region?'Kelmės rajonas':city?'Kelmė':site.name;
  $('label').textContent=pastRequested?(site===town?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):panorama?'KELMĖS RAJONAS':region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
  $('subtitle').textContent=site===town&&!pastRequested?'Dabartinis užstatymas pagal OSM':panorama?'Vaizdas iš pietų į miesto centrą':region?'Pasirinkite vietovę žemėlapyje.':city?(sites.length-1)+' objektų miesto žemėlapyje':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
- $('story').textContent=region?'Kelmės miestas →':city?'Visi objektai ↗':site.key==='parkas'?'Apie parką ↗':site===town?'Daugiau vaizdų ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
+ $('story').textContent=region?'Kelmės miestas →':city?'Visi objektai ↗':site.key==='parkas'?'Apie parką ↗':site===town?'Nuotraukos ir 3D ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
  if(overview||atlas)layer(overview&&!panorama);
  const duration=instant||matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.35;
  if(overview){
@@ -1059,6 +1118,7 @@ $('settingsClose').onclick=()=>$('settings').close();
 $('past').onchange=()=>{
  const [key,index]=$('past').value.split(':');
  $('timeTravel').hidden=!['parkas','rumai'].includes(key);
+ $('timeCompare').textContent=key==='centras'?'Palyginti su tarpukario 3D vaizdu →':'Palyginti su dabartiniu 3D vaizdu →';
  const item=albums[key][+index];
  $('pastPreview').src=item[1];$('pastPreview').alt=item[0];
  $('pastCaption').textContent=item[0];
@@ -1068,7 +1128,9 @@ $('past').onchange=()=>{
 $('past').onchange();
 $('timeCompare').onclick=()=>{
  const [key,index]=$('past').value.split(':');
- $('settings').close();pastRequested=false;go(key,true);albumKey=key;slide=+index;
+ $('settings').close();
+ if(key==='centras'){go('centras-foto-'+(+index+1)+'-1938',true);return}
+ pastRequested=false;go(key,true);albumKey=key;slide=+index;
  $('photos').hidden=false;displayPhoto();$('comparePhoto').click();
 };
 start().catch(e=>{console.error(e);fallback()});
