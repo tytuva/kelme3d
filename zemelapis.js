@@ -286,11 +286,11 @@ async function start(){
 let churchPromise;
 function churchUrl(){
  if(!churchPromise)churchPromise=(async()=>{
-  const parts=await Promise.all(Array.from({length:10},async(_,i)=>{
-   const response=await fetch('kelme/da225b4e-'+i+'.bin');
+  const parts=await Promise.all(Array.from({length:4},async(_,i)=>{
+   const response=await fetch('kelme/59ccef1b-'+i+'.bin');
    if(!response.ok)throw Error('GLB '+response.status);
    const part=await response.arrayBuffer();
-   if(part.byteLength!==(i===9?1880388:3000000))throw Error('Incomplete GLB');
+   if(part.byteLength!==(i===3?5964512:7500000))throw Error('Incomplete GLB');
    return part;
   }));
   return URL.createObjectURL(new Blob(parts,{type:'model/gltf-binary'}));
