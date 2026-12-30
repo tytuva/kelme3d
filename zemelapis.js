@@ -292,10 +292,10 @@ const albums={
 let albumKey='',slide=0,clearMotion=()=>{};
 // Album order. Local eye and target (metres), horizontal field of view (degrees), photo width/height.
 const photoViews={
- savivaldybe:[[24,-38,2,2,-11,6,51,1.33],[-16,-39,1.8,-6,-14,5.1,61,1.66]],
- aukuras:[[-14,-89,2,0,-28,6,50,1.44],[-16,-47,1.8,-4,-29,4.7,76,2.1]],
- gimnazija:[[-16,-44,2,0,-6,7,67,1.33],[-37,-16,2,-25,-5,7,82,1.375],[32,41,2,3,10,7,73,1.42]],
- kultura:[[0,-44,1.7,1,-17,4.7,63,1.33],[16,-35,1.65,11,-15,6.1,86,1.33],[-16,-50,1.65,-15,-29,3.8,52,1.33]],
+ savivaldybe:[[34,-49,2.2,6.7,-16,5.2,55,1.33],[24,-51,2,0,-15,4.6,63,1.66]],
+ aukuras:[[-101,-5,2,-28,7.8,6.7,61,1.44],[-53,29,2.15,-29,12,5.2,70,2.1]],
+ gimnazija:[[-37,-46,2,-8,-5,7.75,61,1.33],[40,-19,1.9,23,-4,8.2,80,1.375],[44,39,2,7,10,7.86,65,1.42]],
+ kultura:[[-2,-44,1.8,-1,-21,4.5,65,1.33],[18,-43,1.9,9.3,-21,6,78,1.33],[-20,-55,1.9,-21.94,-29,4.42,57,1.33]],
  rumai:[[-2,-59,2.9,-4,0,6,52,1.58],[-23,-22,2,-2,-5,6.2,76,1.5],[-126,-114,21,0,0,6,40,1.59]],
  vartai:[[-3,-23,1.75,0,0,6,54,0.75],[2,-24,1.9,-4,0,5.7,68,1.5],[2,-40,1.8,-4,0,5.5,53,1.5]],
  svirnas:[[2,-55,2,0,0,4.8,56,1.33],[26,-14,2,10,-1,3.6,72,1.5],[-29,-7,2,-16,0,4,55,1.5]],
@@ -485,6 +485,13 @@ const views={
  kiemas:[-6,-10,6,74,-16,48],
  planas:[0,0,0,0,-89.8,154]
 };
+// Camera targets, including the stadium-facing west entrance of Aukuras.
+const cityCameras={
+ savivaldybe:[[5,-9,4.8,107,-21,69],[6.2,-17.9,5.1,135,-6,42],[2,14,4,284,-25,93],[4,16,0,135,-89.8,99]],
+ gimnazija:[[0,1,7,44,-21,85],[0,-6.8,8,72,-6,71],[0,9,7,304,-19,79],[0,4,0,72,-89.8,86]],
+ aukuras:[[-7,10,5,71,-26,119],[-28,11,5.4,46,-5,96],[0,10,5,-113,-27,122],[-5,11,0,46,-89.8,145]],
+ kultura:[[-5,-10,5.1,-54,-21,90],[-5,-24,5.3,-25,-6,73],[-6,-4,5,131,-26,92],[-6,-10,0,-25,-89.8,113]]
+};
 const buildings=[
  [
   "savivaldybe",
@@ -496,7 +503,7 @@ const buildings=[
   135,
   97,
   5,
-  "Į Vytauto Didžiojo gatvę atsuktą pagrindinį korpusą dengia šlaitinis stogas. Žvelgiant iš viršaus matyti giliau sklype esantis pailgas priestatas.",
+  "Abipus arkinio įėjimo matyti du balkonai su metaliniais turėklais. Virš jų iškyla trikampiai frontonai, o mažesnis frontonas žymi raudonų plytų fasado vidurį.",
   "https://www.kelme.lt/struktura-ir-kontaktai/"
  ],
  [
@@ -509,7 +516,7 @@ const buildings=[
   -25,
   99,
   6,
-  "Dešinėje nuo įėjimo išsiskiria aukšta įstiklinta siena. Kairėje, arčiau gatvės, stovi žemesnis bibliotekos korpusas.",
+  "Kultūros centro salės stiklinis fasadas platėja į apačią. Kairėje, arčiau gatvės, matyti bibliotekos korpusai su įstrižomis čerpių juostomis ir poromis išdėstytais langais.",
   "https://kelmeskc.lt/apie-mus/"
  ],
  [
@@ -535,7 +542,7 @@ const buildings=[
   -44,
   115,
   5,
-  "Iš viršaus matyti uždaras vidinis kiemas, jį supantys mokyklos korpusai ir platesnis salės tūris stadiono pusėje.",
+  "Nuo stadiono matyti ilgas trijų aukštų klasių korpusas ir žemesnė sporto salė su aukštai įrengta langų eile. Prie jų sandūros išsikiša įėjimo stogelis.",
   "https://www.kelmesaukuras.lt/mokykla/istorija/"
  ],
  [
@@ -585,7 +592,8 @@ for(const [key,name,full,address,lon,lat,heading,range,z,description,source] of 
  views[key+'-fasadas']=[0,0,z,heading,-8,range*.83];
  views[key+'-kiemas']=[0,dy,z,heading+151,-22,range];
  views[key+'-planas']=[0,dy,0,heading,-89.8,range*1.14];
- sites.push({key,name,full,address,lon,lat,heading,description,source,nav,file:key+'.glb'});
+ if(cityCameras[key])nav.forEach(([id],i)=>{views[id]=cityCameras[key][i]});
+ sites.push({key,name,full,address,lon,lat,heading,description,source,nav,file:key+'.glb'+(cityCameras[key]?'?v=miestas3':'')});
 }
 const manorKeys=['parkas','rumai','vartai','svirnas'];
 const isManor=s=>manorKeys.includes(s.key);
