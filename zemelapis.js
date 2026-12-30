@@ -230,6 +230,8 @@ async function start(){
  viewer=new C.Viewer('map',{baseLayer:false,baseLayerPicker:false,geocoder:false,timeline:false,animation:false,homeButton:false,sceneModePicker:false,selectionIndicator:false,infoBox:false,navigationHelpButton:false,fullscreenButton:false,scene3DOnly:true,requestRenderMode:true,maximumRenderTimeChange:Infinity,msaaSamples:2});
  const sc=viewer.scene,cam=viewer.camera;
  sc.globe.baseColor=C.Color.fromCssColorString('#abb799');
+ // Hide foundations below the imagery surface when viewed at a low angle.
+ sc.globe.depthTestAgainstTerrain=true;
  sc.globe.showGroundAtmosphere=false;sc.fog.enabled=false;
  sc.screenSpaceCameraController.minimumZoomDistance=2;
  sc.screenSpaceCameraController.maximumZoomDistance=350000;
@@ -315,6 +317,20 @@ async function fitChurchToMap(parts){
    done.add(index);
    const a=doc.accessors[index],v=doc.bufferViews[a.bufferView];
    const offset=end+8+(v.byteOffset||0)+(a.byteOffset||0);
+   // The soil mesh includes a closed display base at Y = -4.60 m.
+   // Keep the planting beds, but omit the sides and bottom from the map.
+   if(mesh.name==='aplinka_statiniai'&&doc.materials[p.material].name==='soil'){
+    const idx=doc.accessors[p.indices],buf=doc.bufferViews[idx.bufferView];
+    const faces=new Uint16Array(source,end+8+(buf.byteOffset||0)+(idx.byteOffset||0),idx.count);
+    const isBase=i=>header.getFloat32(offset+i*(v.byteStride||12)+4,true)<-4;
+    let kept=0;
+    for(let i=0;i<faces.length;i+=3){
+     if(isBase(faces[i])||isBase(faces[i+1])||isBase(faces[i+2]))continue;
+     faces.copyWithin(kept,i,i+3);
+     kept+=3;
+    }
+    idx.count=kept;
+   }
    let min=Infinity,max=-Infinity;
    for(let j=0;j<a.count;j++){
     const at=offset+j*(v.byteStride||12);
