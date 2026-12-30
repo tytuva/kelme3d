@@ -33,16 +33,16 @@ $('share').onclick=async()=>{
  }catch(e){if(e.name!=='AbortError')prompt('Nukopijuokite nuorodą',url)}
 };
 const sites=[{name:'Tytuvėnai',lon:23.20048571,lat:55.59688034,file:'tytuvenai.glb?v=4',key:'ansamblis'},
- {name:'Kelmė',lon:22.9322809,lat:55.63362261,file:'kelme.glb',key:'kelme'}];
+ {name:'Kelmė',lon:22.9322809,lat:55.63362261,key:'kelme'}];
 let site=sites[0];
 const buttons=[...document.querySelectorAll('nav button')];
 const original=buttons.map(b=>[b.dataset.view,b.textContent]);
 const kelmeNav=[['kelme','Bažnyčia'],['kelme-fasadas','Fasadas'],['kelme-apside','Apsidė'],['kelme-planas','Iš viršaus']];
 const views={
- kelme:[0,14,26,20,-16,122],
- 'kelme-fasadas':[0,0,26,57,-6,105],
- 'kelme-apside':[0,32,12,201,-22,69],
- 'kelme-planas':[0,20,0,0,-89.8,125],
+ kelme:[0,21,24,20,-20,136],
+ 'kelme-fasadas':[0,0,29,57,-7,112],
+ 'kelme-apside':[0,42,15,212,-19,89],
+ 'kelme-planas':[0,22,0,0,-89.8,170],
  ansamblis:[0,-4,5,64,-37,172],
  fasadas:[7,-14,17,87,-6,57],
  kiemas:[-6,-10,6,74,-16,48],
@@ -220,7 +220,12 @@ async function start(){
  if(site.full||site.key==='kelme'){
   const rot=C.Matrix3.fromRotationZ(C.Math.toRadians(-(site.heading??57)));
   C.Matrix4.multiplyByMatrix3(site.anchor,rot,site.anchor);
-  if(!site.full)C.Matrix4.multiplyByUniformScale(site.anchor,1.14,site.anchor);
+  if(site.key==='kelme'){
+   // The GLB runs from the portal along +X. Keep camera targets in the original local frame.
+   const basis=C.Matrix3.fromRotationZ(Math.PI/2);
+   const local=C.Matrix4.fromRotationTranslation(basis,new C.Cartesian3(0,-5.1,3.5));
+   site.modelMatrix=C.Matrix4.multiply(site.anchor,local,new C.Matrix4());
+  }
  }
  const far=new C.DistanceDisplayCondition(site.full?180:450,site.full?4800:1e7);
  const shift=site.key==='vartai'?[-58,-23]:site.key==='rumai'?[52,20]:site.key==='svirnas'?[45,-36]:site.key==='kultura'?[32,-24]:[0,-27];
@@ -250,6 +255,29 @@ async function start(){
  go(location.hash.slice(1)||'miestas',true);
  sc.renderError.addEventListener(fallback);
  }
+// Serve the original GLB in cacheable parts and share one URL for viewing and download.
+let churchPromise;
+function churchUrl(){
+ if(!churchPromise)churchPromise=(async()=>{
+  const parts=await Promise.all(Array.from({length:10},async(_,i)=>{
+   const response=await fetch('kelme/da225b4e-'+i+'.bin');
+   if(!response.ok)throw Error('GLB '+response.status);
+   const part=await response.arrayBuffer();
+   if(part.byteLength!==(i===9?1880388:3000000))throw Error('Incomplete GLB');
+   return part;
+  }));
+  return URL.createObjectURL(new Blob(parts,{type:'model/gltf-binary'}));
+ })().catch(error=>{churchPromise=null;throw error});
+ return churchPromise;
+}
+$('churchDownload').onclick=async e=>{
+ e.preventDefault();
+ try{
+  const a=document.createElement('a');
+  a.href=await churchUrl();a.download='kelmes-baznycia-su-aplinka.glb';
+  a.click();
+ }catch(error){console.error(error);$('churchDownload').textContent='Nepavyko atsisiųsti. Bandyti dar kartą'}
+};
 async function loadSite(target,quiet=false){
  const C=Cesium,sc=viewer.scene;
  if(target.model?.ready)return;
@@ -263,7 +291,7 @@ async function loadSite(target,quiet=false){
   if(site===target&&!['rajonas','miestas'].includes(active))showStatus('Modelio įkelti nepavyko. Paspauskite vaizdo mygtuką ir bandykite dar kartą.');
  }
  try{
- const model=target.model=await C.Model.fromGltfAsync({url:target.file,modelMatrix:target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:true,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(1.7,1.65,1.55)});
+ const model=target.model=await C.Model.fromGltfAsync({url:target.key==='kelme'?await churchUrl():target.file,modelMatrix:target.modelMatrix||target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:true,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(1.7,1.65,1.55)});
  model.readyEvent.addEventListener(()=>{target.loading=false;if(target===site&&active!=='rajonas')showStatus('');sc.requestRender()});
  model.errorEvent.addEventListener(failed);
  sc.primitives.add(model);sc.requestRender();
