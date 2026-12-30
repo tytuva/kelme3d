@@ -290,6 +290,55 @@ const albums={
  ]
 };
 let albumKey='',slide=0,clearMotion=()=>{};
+// Album order. Local eye and target (metres), horizontal field of view (degrees), photo width/height.
+const photoViews={
+ savivaldybe:[[24,-38,2,2,-11,6,51,1.33],[-16,-39,1.8,-6,-14,5.1,61,1.66]],
+ aukuras:[[-14,-89,2,0,-28,6,50,1.44],[-16,-47,1.8,-4,-29,4.7,76,2.1]],
+ gimnazija:[[-16,-44,2,0,-6,7,67,1.33],[-37,-16,2,-25,-5,7,82,1.375],[32,41,2,3,10,7,73,1.42]],
+ kultura:[[0,-44,1.7,1,-17,4.7,63,1.33],[16,-35,1.65,11,-15,6.1,86,1.33],[-16,-50,1.65,-15,-29,3.8,52,1.33]],
+ rumai:[[-2,-59,2.9,-4,0,6,52,1.58],[-23,-22,2,-2,-5,6.2,76,1.5],[-126,-114,21,0,0,6,40,1.59]],
+ vartai:[[-3,-23,1.75,0,0,6,54,0.75],[2,-24,1.9,-4,0,5.7,68,1.5],[2,-40,1.8,-4,0,5.5,53,1.5]],
+ svirnas:[[2,-55,2,0,0,4.8,56,1.33],[26,-14,2,10,-1,3.6,72,1.5],[-29,-7,2,-16,0,4,55,1.5]],
+ parkas:[[-2,13,2.3,61,117,6,69,1.33],[-2,13,2.3,76,40,5,76,1.33],[-106,-56,19,-37,25,7,48,1.28]],
+ kelme:[[39,-70,5,4,6,30,38,0.735],[22,-85,4,0,3,31,40,0.822],[191,-117,9,21,21,18,53,1.64]],
+ ansamblis:[[-45,-15,2,5,-14,17,30,0.562],[-31,31,2,-23,4,9,97,2],[-43,-16,2,-17,-22,3.8,64,1.33]]
+};
+let originalFov=null;
+function fitPhoto(){
+ if(originalFov===null)return;
+ const {clientWidth:w,clientHeight:h}=viewer.scene.canvas;
+ if(!w||!h)return;
+ const [,,,,,,degrees,aspect]=photoViews[albumKey][slide];
+ // Cesium specifies the field of view along the longer canvas dimension.
+ const ratio=w/h,half=Math.tan(degrees*Math.PI/360);
+ viewer.camera.frustum.fov=Math.min(2.1,2*Math.atan(half*Math.max(1,ratio)/Math.min(aspect,ratio)));
+ viewer.scene.requestRender();
+}
+function resetPhotoView(){
+ if(originalFov===null)return;
+ viewer.camera.cancelFlight();
+ viewer.camera.frustum.fov=originalFov;
+ originalFov=null;
+}
+function matchPhoto(){
+ const pose=photoViews[albumKey]?.[slide];
+ if(!viewer||!pose||albumKey!==site.key)return;
+ const C=Cesium,V=C.Cartesian3,cam=viewer.camera;
+ clearMotion();stop();cam.cancelFlight();
+ originalFov??=cam.frustum.fov;
+ fitPhoto();
+ const [x,y,z,tx,ty,tz]=pose;
+ const world=(a,b,c)=>C.Matrix4.multiplyByPoint(site.anchor,new V(a,b,c),new V());
+ const destination=world(x,y,z);
+ focus=world(tx,ty,tz);
+ const direction=V.normalize(V.subtract(focus,destination,new V()),new V());
+ const vertical=C.Matrix4.multiplyByPointAsVector(site.anchor,V.UNIT_Z,new V());
+ const right=V.normalize(V.cross(direction,vertical,new V()),new V());
+ const up=V.cross(right,direction,new V());
+ buttons.forEach(b=>b.setAttribute('aria-current','false'));
+ cam.flyTo({destination,orientation:{direction,up},duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.05});
+}
+window.addEventListener('resize',fitPhoto);
 function displayPhoto(step=0){
  const items=albums[albumKey];
  slide=(slide+step+items.length)%items.length;
@@ -303,9 +352,11 @@ function displayPhoto(step=0){
  $('photoLicense').hidden=!license;
  $('photoLicense').textContent=license||'';
  $('photoLicense').href=terms||source;
+ if(!$('comparison').hidden)matchPhoto();
 }
 function closeComparison(){
  if($('comparison').hidden)return;
+ resetPhotoView();
  $('comparison').hidden=true;
  document.body.classList.remove('comparing');
  viewer?.resize?.();viewer?.scene?.requestRender();
@@ -327,6 +378,7 @@ $('comparePhoto').onclick=()=>{
  $('comparison').hidden=false;
  document.body.classList.add('comparing');
  viewer?.resize?.();viewer?.scene?.requestRender();
+ matchPhoto();
  $('dismissPhoto').focus({preventScroll:true});
 };
 $('backToStory').onclick=()=>panel('article');
@@ -560,6 +612,7 @@ function layer(street){
  viewer.scene.requestRender()
 }
 function go(key,instant=false){
+ resetPhotoView();
  clearMotion();
  if($('info').open)$('info').close();
  if(!viewer)return;
