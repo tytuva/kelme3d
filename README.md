@@ -60,11 +60,44 @@ Tai interpretacinė rekonstrukcija. Nuotraukose matomi fasadų siluetai, medži�
 
 [Miesto centras](https://tytuva.github.io/kelme3d/#centras-1938) · [Aikštė](https://tytuva.github.io/kelme3d/#centras-aikste-1938) · [Vytauto gatvė](https://tytuva.github.io/kelme3d/#centras-vytauto-1938) · [Sinagogos](https://tytuva.github.io/kelme3d/#centras-sinagogos-1938) · [Krautuvės](https://tytuva.github.io/kelme3d/#centras-krautuves-1938) · [Spaudos kioskas](https://tytuva.github.io/kelme3d/#centras-spauda-1938) · [Planas](https://tytuva.github.io/kelme3d/#centras-planas-1938)
 
-Perjungiklis „Tarpukaris / Dabar“ išlaiko kameros padėtį. „Daugiau vaizdų“ atveria nuorodas į fotografijas ir papildomus rakursus. Failai [centras-1938.glb](centras-1938.glb) ir [centras-dabar.glb](centras-dabar.glb) naudoja Draco glaudinimą. Atskaitos taškas 55.63079° N, 22.93297° E. Vietinė šiaurės kryptis pasukta 23° vakarų link.
+Perjungiklis „Tarpukaris / Dabar“ išlaiko kameros padėtį. „Nuotraukos ir 3D“ atveria nuorodas į fotografijas ir papildomus rakursus. Failai [centras-1938.glb](centras-1938.glb) ir [centras-dabar.glb](centras-dabar.glb) naudoja Draco glaudinimą. Atskaitos taškas 55.63079° N, 22.93297° E. Vietinė šiaurės kryptis pasukta 23° vakarų link.
 
 Istorinis vaizdas apibendrina 1937–1939 m. ir ankstesnių nuotraukų architektūros motyvus. Apytiksliai atkurtos senosios turgaus aikštės prieigos ir dalis gretimų gatvių. Dabartinės gatvės padeda orientuotis. Sklypų ribos, statinių vietos bei dydžiai, nematomi fasadai, spalvos, aplinka ir turgaus dienos scena yra interpretacija. Dabartinis katalikų bažnyčios modelis naudojamas kaip panoramos orientyras. Toliau už centro rodomas dabartinis žemėlapis.
 
 - [Kelmė senose fotografijose](https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/) – Kelmės rajono savivaldybės Žemaitės viešosios bibliotekos rinkinys. Naudotos pagrindinės ir turgaus aikščių, žydų kvartalo krautuvių, spaudos kiosko, sinagogų (J. Lingys, 1938 m.) bei Vytauto gatvės (1939 m.) fotografijos.
 - [Kelmės miesto bendrasis planas](https://www.kelme.lt/wp-content/uploads/2022/03/Aiskinamasis-rastas.pdf#page=33) – istorinės aikštės ir gatvių kryptys.
-- Dabarties modelio [52 pastatų kontūrai](data/centras-osm.json) © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) per Geofabrik, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Fasadai, medžiai ir nenurodyti aukščiai scheminiai. Kiekvienoje eilutėje yra OSM kelio ID, pastato tipas, aukštų skaičius (0 reiškia nežinomą) ir ilgumos bei platumos poros.
 - [Poly Haven](https://polyhaven.com/) CC0 paviršiai – dark_wood, red_bricks_04, white_plaster_02, clay_roof_tiles_02, cobblestone_05, leafy_grass. Iškabų ir lapijos tekstūros sukurtos šiam modeliui.
+
+### Ką rodo devyni palyginimai
+
+Šaltinis – [Kelmės Žemaitės viešosios bibliotekos fotografijų rinkinys](https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/). Nuotraukos skirtingų laikotarpių. Galerijoje jos visos lyginamos su viena interpretacine 1937–1939 m. scena. Nuotraukos įkeliamos iš bibliotekos svetainės.
+
+| Vaizdas | Modelyje tikslinta | Ko negalima patvirtinti iš šio kadro |
+|---|---|---|
+| [Sinagogos, 1938 m.](https://tytuva.github.io/kelme3d/#centras-foto-1-1938) | Du dideli medinio fasado langai, pakopinis stogas, mūrinės sinagogos arkų ir karnizų dekoras, tvoros tarpas, vandens kolonėlė | Tikslūs atstumai, kiemo pusė ir stogų spalvos |
+| [Turgaus aikštė](https://tytuva.github.io/kelme3d/#centras-foto-2-1938) | Dviejų medinių namų frontonai, tarpas tarp namų, bažnyčios bokšto kryptis ir žmonių grupės | Ankstesnis užstatymas galėjo keistis iki 1938 m. |
+| [Pagrindinė aikštė](https://tytuva.github.io/kelme3d/#centras-foto-3-1938) | Dešinėje atkurtas aptvertas stiebas su trispalve. Tolumoje kairėje – šviesus namas su paaukštintu viduriu, balkonu ir žemesniais sparnais, dešinėje – vienaukštis su šlaitiniu stogu | Stiebo aukštis, audinio spalvos ir šventės dalyvių skaičius. Modelyje rodoma turgaus diena |
+| [Kioskas, apie 1937 m.](https://tytuva.github.io/kelme3d/#centras-foto-4-1938) | Plokščias viršus, kampiniai strypai, „ŽURNALAI“, atskiras „SPAUDA“ skydas, gretimo namo platus stoglangis | Smulki iškabos eilutė įskaitoma tik iš dalies |
+| [Vytauto gatvė, 1939 m.](https://tytuva.github.io/kelme3d/#centras-foto-5-1938) | Žemesnis užstatymas, mažesni medžiai ir pėsčiųjų eilė | Sniegas ir konkreti eisena neatkurti |
+| [Krautuvės](https://tytuva.github.io/kelme3d/#centras-foto-6-1938) | Į gatvelę atsukti įėjimai, išsikišę antrieji aukštai, medinės atramos ir nevienodi fasadai | Gatvelės plotis ir už posūkio esantys kiemai |
+| [Turgaus aikštės fragmentas](https://tytuva.github.io/kelme3d/#centras-foto-7-1938) | Iš laužytos užstatymo linijos išsikišęs dviaukštis, balkonai ir skirtingo pločio gretimi namai | Tikslus sklypas ir šoninių fasadų proporcijos |
+| [Pagrindinė gatvė](https://tytuva.github.io/kelme3d/#centras-foto-8-1938) | Dviaukščiai plytų mūro fasadai, balkonai, iškilus parapetas ir vitrinos | Tolumoje esančio bokšto bei iškabų detalės |
+| [Vaizdas iš bokšto](https://tytuva.github.io/kelme3d/#centras-foto-9-1938) | Pagrindinės gatvės perspektyva, skirtingos kraigų kryptys, užstatymo tankis | Tolimesni kvartalai už rekonstrukcijos ribų |
+
+### Dabartinis centras ir parduotuvės
+
+„Parduotuvės ir gatvės“ atveria atskirus vaizdus iš gatvės. Pastatų gatvės pusėms palyginti naudotos [Google Street View panoramos](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=55.63079,22.93297). Panoramų vaizdai į modelius neįkelti. Naudotos ir [Vytauto Didžiojo g. 49 parduotuvės](https://www.senukai.lt/stores/399) bei [J. Janonio g. prekybos centro](https://www.lrytas.lt/verslas/rinkos-pulsas/2021/03/24/news/kelmeje-atidaroma-nauja-norfa-parduotuve-18756662) nuotraukos. Užstatymas, želdiniai ir ženklinimas yra apytiksliai. Visų pastatų galinių fasadų, kiemų ir priestatų nuotraukų nėra.
+
+| Vieta | Pagrindiniai požymiai |
+|---|---|
+| [Vytauto Didžiojo g. 49](https://tytuva.github.io/kelme3d/#maxima-vytauto) | Oranžinė iškyša, „Maximos“ ir „Senukų“ iškabos, laiptai ir pandusas |
+| [Kooperacijos g. 41](https://tytuva.github.io/kelme3d/#maxima-kooperacijos) | Ilgas mūrinis „Maximos“ korpusas, trikampis frontonas, mėlynas stogelis |
+| [Birutės g. 7](https://tytuva.github.io/kelme3d/#iki-birutes) | „Iki“ pirmame aukšte, rožinė apdaila, žalios vitrinos, balkonai |
+| [S. Šilingo g. 5](https://tytuva.github.io/kelme3d/#norfa-silingo) | Mūrinis „Norfos“ kampas su vitrinomis ir iškaba virš stogo |
+| [J. Janonio g. 23](https://tytuva.github.io/kelme3d/#norfa-janonio) | Tamsios apdailos plokštės, oranžinis stogelis |
+| [Sankryža](https://tytuva.github.io/kelme3d/#centras-sankryza) | Kampinių pastatų stogai, balkonai, vaistinės įėjimas, šviesoforai ir gėlynas |
+| [Vytauto Didžiojo g. 80](https://tytuva.github.io/kelme3d/#centras-vitrinos) | Dviejų aukštų vitrinos, piliastrai, kampinis frontonas ir „MBC“ bei „Telia“ iškabos |
+
+[Gatvių modelį](gatves.glb) galima išjungti skiltyje „Laikas ir sluoksniai“. Jame apie 54 km Kelmės ir jos prieigų gatvių bei privažiavimų. Tai 3D vizualizacija. Juostų pločiai, šaligatviai, žibintai, šviesoforai ir dalis ženklinimo sumodeliuoti apytiksliai.
+
+[Geometrijos duomenys](data/centras-osm.json) © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), per Geofabrik. Vietinės koordinatės metrais. Atskaitos taškas ir ašių posūkis nurodyti laukuose „origin“ ir „rotation“. „build“ įrašai saugo 62 kontūrų identifikatorius, pastatų tipus, aukštų skaičius (0 reiškia nežinomą) ir kontūro taškus. „roads“ įrašai saugo OSM kelio ID, pavadinimą, klasę, sankryžos tipą ir trasos taškus. „parking“ pateikia aikštelių kontūrus, „cross“ – perėjų taškus.

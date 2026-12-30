@@ -21,6 +21,9 @@ const district=(()=>{
   let h=raw(x,y);
   if(!h)return 0;
   const distance=Math.hypot((x-town.lon)*63000,(y-town.lat)*111300);
+  // Small level sites for the paired retail blocks, blending into the same DEM as the road mesh.
+  const e=(x-town.lon)*63000,n=(y-town.lat)*111300;
+  const u=e*.920505+n*.390731,v=n*.920505-e*.390731;
   if(distance<152)return town.base;
   for(const s of sites){
    if(s===town)continue;
@@ -31,7 +34,12 @@ const district=(()=>{
     h=s.base+(h-s.base)*t*t*(3-2*t);break;
    }
   }
-  return distance<196?town.base+(h-town.base)*(distance-152)/44:h;
+  if(distance<196)h=town.base+(h-town.base)*(distance-152)/44;
+  if(distance<850)for(const [a,b,w,d,z,r] of [[-167,-10,33,36,0,29],[65,153,43,27,0,27],[-207,234,43,42,-5.7,30],[-586,388,49,49,-6.5,30],[177,-115,40,13,-5,18]]){
+   const t=Math.max(0,1-Math.hypot(Math.max(0,Math.abs(a-u)-w),Math.max(0,Math.abs(b-v)-d))/r);
+   h+=(town.base+z-h)*t*t*(3-2*t);
+  }
+  return h;
  }
  async function terrain(v,list){
   viewer=v;sites=list;
@@ -59,13 +67,15 @@ const district=(()=>{
   }catch(e){dem=null;console.error(e);$('demStatus').textContent='Reljefo įkelti nepavyko. Rodomas lygus paviršius.'}
  }
  // OSM coordinates are stored as millionths of a degree relative to 22°E, 55°N.
+ const detailed=new Set([182533382,182559859,182559940,182560240,182560344,182560389,182560844,182561041,182563411,182563412,182566199,182566201,182566202,183472331,183474540,183474543,183474720,183476830,183476831,183477641,220443856,224498852,224498922,224499042,224842577,224842641,224842677,224842696,224842704,224842720,224842723,224842734,224842740,224842816,224842856,224842918,224842927,224940149,224940237,224985723,224985727,224985735,224985745,224985790,224985804,224985816,224985821,224985830,224985835,224985838,224985841,224985847,224985859,224985862,260286087,260723415,260723416,260723417,418125476,783588618,783588619,1288420395]);
  function group(rows){
   const cells=new Map();
   for(const row of rows){
+   if(detailed.has(row[0]))continue;
    const pts=[];
    for(let i=3;i<row.length;i+=2)pts.push([22+row[i]/1e6,55+row[i+1]/1e6]);
    const x=pts.reduce((a,p)=>a+p[0],0)/pts.length,y=pts.reduce((a,p)=>a+p[1],0)/pts.length;
-   if(sites.some(s=>Math.hypot((x-s.lon)*63000,(y-s.lat)*111300)<({centras:132,ansamblis:95,kelme:74,parkas:182,rumai:45,vartai:26,svirnas:31,bokstas:15,malunas:23}[s.key]||45)))continue;
+   if(sites.some(s=>Math.hypot((x-s.lon)*63000,(y-s.lat)*111300)<({centras:0,ansamblis:95,kelme:74,parkas:182,rumai:45,vartai:26,svirnas:31,bokstas:15,malunas:23}[s.key]||45)))continue;
    const a=Math.floor(x*150),b=Math.floor(y*260),key=a+':'+b;
    if(!cells.has(key))cells.set(key,{center:V.fromDegrees((a+.5)/150,(b+.5)/260,raw(x,y)),rows:[]});
    cells.get(key).rows.push({pts,id:row[0],roof:row[1]/10,guess:row[2],base:height(x,y)});
@@ -129,8 +139,25 @@ const district=(()=>{
   if(cell.primitive)viewer.scene.primitives.remove(cell.primitive);
   cell.primitive=null;cell.lod=0;
  }
+ let streetModel,streetLoading=false;
+ function streetLayer(eye){
+  const show=$('streets').checked&&!estatePast()&&V.distance(eye,town.origin)<4400;
+  if(streetModel){streetModel.show=show;return}
+  if(!show||streetLoading)return;
+  streetLoading=true;
+  const fail=error=>{
+   console.error(error);
+   if(streetModel)viewer.scene.primitives.remove(streetModel);
+   streetModel=null;streetLoading=false;$('streets').checked=false;
+   showStatus('Gatvių įkelti nepavyko. Sluoksnį galite įjungti iš naujo.',4500);
+  };
+  C.Model.fromGltfAsync({url:'gatves.glb?v=gatves7',modelMatrix:town.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:false,shadows:C.ShadowMode.RECEIVE_ONLY,lightColor:new V(2.07,2.04,2.01)}).then(m=>{
+   m.errorEvent.addEventListener(fail);streetModel=viewer.scene.primitives.add(m);viewer.scene.requestRender();
+  }).catch(fail);
+ }
  function refresh(){
   const eye=viewer.camera.positionWC,queue=[];
+  streetLayer(eye);
   for(const cell of grid){
    const d=V.distance(eye,cell.center);
    const lod=estatePast()||!enabled||d>4200?0:d<850?2:1;
@@ -152,6 +179,7 @@ const district=(()=>{
  function start(){
   const scene=viewer.scene;
   scene.preUpdate.addEventListener(refresh);
+  $('streets').onchange=()=>scene.requestRender();
   $('houses').onchange=e=>{enabled=e.target.checked;scene.requestRender()};
   $('likely').onchange=e=>{inferred=e.target.checked;grid.forEach(clear);scene.requestRender()};
   data('namai').then(bytes=>{
