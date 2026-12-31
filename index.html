@@ -20,16 +20,17 @@
   const past=id!==key;
   const name=/^(kelme|kultura|evangeliku|ansamblis)$/.test(key)?key+(past&&key==='kelme'?'1938':''):
    past?(/^(rumai|parkas|svirnas|vartai)/.test(key)?'dvaras-1920':/krazante|tiltas|kanalas|patvanka|malunas|uztvanka|dvaro-kelias/.test(key)?'vilbenas-1938':'centras-1938'):null;
-  if(name){
+  const files=name?['scena/'+name+'.glb.gz?v=12']:/^ligonine(?:-(?:fasadas|kiemas|planas))?$/.test(id)?['scena/ligonine-0.bin?v=13','scena/ligonine-1.bin?v=13']:[];
+  for(const file of files){
    const l=document.createElement('link');
-   l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='scena/'+name+'.glb.gz?v=12';
+   l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=file;
    document.head.append(l);
   }
  })();
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Cesium.js"></script>
-<script defer src="rajonas.js?v=kelme12"></script>
-<script defer src="zemelapis.js?v=kelme12"></script>
+<script defer src="rajonas.js?v=ligonine13"></script>
+<script defer src="zemelapis.js?v=ligonine13"></script>
 <style>@media(min-width:1091px){#status{top:84px}}#status{pointer-events:none}</style>
 </head>
 <body>

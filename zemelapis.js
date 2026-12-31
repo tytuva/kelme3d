@@ -331,7 +331,7 @@ const photoViews={
  sportas:[[54,-66,6,2,-11,6,68,2.28],[42,-62,5.2,5,-21,6.1,51,1.306]],
  profesine:[[-44,-29,2,-9,-3,7.3,78,1.5],[63,-26,2,22,10,7,68,1.5]],
  malunas:[[-24,-45,2,3,0,5,45,1.5],[25,-27,2,4,0,6.1,62,1.78]],
- ligonine:[[-36,-43,2,-2,-6,5.3,69,1.56],[-10,62,2,-13,15,6,57,1.66]],
+ ligonine:[[-36,-50,2,-2,-18,5.3,69,1.56],[-10,55,2,-13,8,6,57,1.66]],
  savivaldybe:[[34,-49,2.2,6.7,-16,5.2,55,1.33],[24,-51,2,0,-15,4.6,63,1.66]],
  aukuras:[[-101,-5,2,-28,7.8,6.7,61,1.44],[-53,29,2.15,-29,12,5.2,70,2.1]],
  gimnazija:[[-37,-46,2,-8,-5,7.75,61,1.33],[40,-19,1.9,23,-4,8.2,80,1.375],[44,39,2,7,10,7.86,65,1.42]],
@@ -583,7 +583,7 @@ const cityCameras={
  bokstas:[[0,0,27,42,-8,100],[0,0,26,306.7,15,69],[0,0,46,-36,-21,38],[0,0,35,0,-89.8,67]],
  profesine:[[-4,10,6,-34,-19,113],[0,-6,7,-1,-5,82],[0,18,6,136,-29,113],[-2,18,0,-1,-89.8,123]],
  malunas:[[3,0,5.3,42,-19,48],[3,-5,5.9,17,-6,39],[3,0,5,158,-22,46],[3,-3,0,17,-89.8,54]],
- ligonine:[[0,-5,5.8,-79,-23,98],[0,-6,5.8,-65,-9,73],[0,6,6,149,-22,85],[0,-6,0,-45,-89.8,107]],
+ ligonine:[[10,-49,3,85,-38,244],[-1,1,6,134,-12,72],[-5,-28,3.8,40,-12,54],[15,-45,0,-45,-89.8,322]],
  savivaldybe:[[5,-9,4.8,107,-21,69],[6.2,-17.9,5.1,135,-6,42],[2,14,4,284,-25,93],[4,16,0,135,-89.8,99]],
  gimnazija:[[0,1,7,44,-21,85],[0,-6.8,8,72,-6,71],[0,9,7,304,-19,79],[0,4,0,72,-89.8,86]],
  aukuras:[[-7,10,5,71,-26,119],[-28,11,5.4,46,-5,96],[12.55,-8.53,2.46,-134,-1.5,26.5],[-5,11,0,46,-89.8,145]],
@@ -596,7 +596,7 @@ const buildings=[
  ["bokstas","Vandens bokštas","Kelmės vandens bokštas","Kooperacijos g. 1A",22.921284,55.627005,0,100,27,"Pasirinkite „Nuo gatvės“ ir apžiūrėkite, kaip betoninė atrama viršuje išplatėja į kūgį. Bokšto proporcijos įvertintos pagal gatvės panoramas. Matmenys ir antenų išdėstymas apytiksliai.","https://www.kelmesvanduo.lt/"],
  ["profesine","Profesinio rengimo centras","Kelmės profesinio rengimo centras","J. Janonio g. 11",22.92220652,55.62966162,-1,106,6.8,"Palyginkite senesnėse nuotraukose matomus plytų mūro plotus su šviesia modelio apdaila. Įėjimą dabar žymi aukšta žalia iškaba.","https://www.kprc.lt/"],
  ["malunas","Vandens malūnas","Kelmės vandens malūnas","B. Laucevičiaus g. 37A",22.94188857,55.62844115,17,51,5.9,"Nuo tvenkinio geriausiai matyti trys langų eilės ir aukštai virš žemės įrengtos medinės durys. Dešinėje prie mūro glaudžiasi žemesnis priestatas raudonu stogu.","https://www.infokelme.lt/lankytinos-vietos/kelmes-vandens-malunas/"],
- ["ligonine","Ligoninė","Kelmės ligoninė","Nepriklausomybės g. 2",22.94685602,55.63095777,-45,95,5.9,"Pasirinkę vaizdą iš viršaus pamatysite U formos pagrindinį korpusą, jungtį ir žemą priestatą. Modelyje parodytas pagrindinis ligoninės pastatas su priėmimo skyriumi.","https://www.kelmesligonine.lt/"],
+ ["ligonine","Ligoninė","Kelmės ligoninė","Nepriklausomybės g. 2",22.94685602,55.63095777,-45.4,217,5.9,"Iš viršaus geriausiai matyti visas ligoninės kompleksas. Už pagrindinio U formos pastato išsidėstę žemesni korpusai, kuriuos jungia ilgas koridorius. Tarp jų driekiasi takai ir privažiavimai.","https://www.kelmesligonine.lt/struktura-ir-kontaktai/"],
  [
   "savivaldybe",
   "Savivaldybė",
@@ -696,6 +696,7 @@ for(const [key,name,full,address,lon,lat,heading,range,z,description,source] of 
  views[key+'-fasadas']=[0,0,z,heading,-8,range*.83];
  views[key+'-kiemas']=[0,dy,z,heading+151,-22,range];
  views[key+'-planas']=[0,dy,0,heading,-89.8,range*1.14];
+ if(key==='ligonine')nav[2][1]='Priėmimas';
  if(key==='evangeliku')nav[2][1]='Apsidė';
  if(key==="aukuras")nav[2][1]="Praėjimas";
  if(key==="bokstas"){nav[1][1]="Nuo gatvės";nav[2][1]="Viršūnė"}
@@ -961,21 +962,28 @@ function updatePeriod(){
  else if(site===town){$('title').textContent=townTitle(active);$('subtitle').textContent=pastRequested?'Turgaus aikštė ir aplinkinės gatvės':'Gatvės, aikštė ir parduotuvės';buttons[0].textContent='Panorama';buttons[0].dataset.view=$('place').value=pastRequested?'centras-1938':'centras';buttons[0].setAttribute('aria-current',String(active==='centras'));(pastRequested?town.nav.slice(1,4):[['centras-sankryza','Sankryža'],['centras-vitrinos','Vitrinos'],['maxima-vytauto','Maxima']]).forEach(([id,label],i)=>{const b=buttons[i+1];b.dataset.view=id;b.textContent=label;b.setAttribute('aria-current',String(active===id))})}
  if(site===town&&pastRequested&&(approaches.has(active)||['centras-bokstas','centras-rytai','centras-kraziu'].includes(active)))$('place').value=active+'-1938';
  syncViewLink();
- viewer.scene.shadowMap.enabled=historicCentre||site.key==='kultura';
- if(baseTime)viewer.clock.currentTime=pastRequested||historicCentre||site.key==='kultura'?Cesium.JulianDate.fromIso8601(site.key==='evangeliku'||pastRequested?'2025-06-18T12:15:00Z':'2025-06-18T08:20:00Z'):Cesium.JulianDate.clone(baseTime);
+ viewer.scene.shadowMap.enabled=historicCentre||site.key==='kultura'||!!paired[site.key]?.offset;
+ if(baseTime)viewer.clock.currentTime=pastRequested||historicCentre||site.key==='kultura'||!!paired[site.key]?.offset?Cesium.JulianDate.fromIso8601(site.key==='evangeliku'||pastRequested?'2025-06-18T12:15:00Z':'2025-06-18T08:20:00Z'):Cesium.JulianDate.clone(baseTime);
  if(viewer.scene.moon)viewer.scene.moon.show=site!==town;
  if(viewer.scene.skyBox)viewer.scene.skyBox.show=site!==town;
  viewer.scene.backgroundColor=site===town?Cesium.Color.fromCssColorString('#aec6d0'):Cesium.Color.BLACK;
  viewer.scene.requestRender();
 }
 // Self-contained web replicas. Original downloadable models remain available.
-const webCopies=new Set(['sventorius','ansamblis','kelme','kelme1938','evangeliku','kultura','dvaras-1920','centras-1938','vilbenas-1938','sodybos-1938']);
+const webCopies=new Set(['ligonine','sventorius','ansamblis','kelme','kelme1938','evangeliku','kultura','dvaras-1920','centras-1938','vilbenas-1938','sodybos-1938']);
 async function modelSource(name,original){
  if(!webCopies.has(name)||!window.DecompressionStream)return {url:await original()};
  try{
-  const res=await fetch('scena/'+name+'.glb.gz?v=12');
-  if(!res.ok)throw Error('HTTP '+res.status);
-  const bytes=new Uint8Array(await res.arrayBuffer());
+  const read=async file=>{
+   const res=await fetch('scena/'+file);
+   if(!res.ok)throw Error('HTTP '+res.status);
+   return res.arrayBuffer();
+  };
+  // The two parts form a single gzip stream. Its decompressed GLB matches the original.
+  const buffer=name==='ligonine'
+   ?await new Blob(await Promise.all([0,1].map(i=>read('ligonine-'+i+'.bin?v=13')))).arrayBuffer()
+   :await read(name+'.glb.gz?v=12');
+  const bytes=new Uint8Array(buffer);
   const gltf=bytes[0]===31?new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):bytes;
   const view=new DataView(gltf.buffer);
   if(view.getUint32(0,true)!==0x46546c67||view.getUint32(8,true)!==gltf.length)throw Error('GLB '+name);
@@ -1194,8 +1202,10 @@ async function start(){
    site.modelMatrix=C.Matrix4.multiply(site.anchor,local,new C.Matrix4());
   }
  }
+ const offset=paired[site.key]?.offset;
+ if(offset)C.Matrix4.multiplyByTranslation(site.anchor,new C.Cartesian3(...offset),site.anchor);
  // Both files are in one survey frame. X runs from the tower to the apse.
- if(paired[site.key]){
+ if(site.key==='kultura'||site.key==='evangeliku'){
   const portal=C.Cartesian3.fromDegrees(22.93641185,55.63185595,district.height(22.93559074,55.63199042)+1.16);
   site.anchor=C.Transforms.eastNorthUpToFixedFrame(portal);
   C.Matrix4.multiplyByMatrix3(site.anchor,C.Matrix3.fromRotationZ(C.Math.toRadians(27)),site.anchor);
@@ -1369,6 +1379,7 @@ async function fitEnsemble(parts){
 }
 // Original downloadable files and fallback when a web replica cannot be fetched.
 const paired={
+ ligonine:{size:28581796,file:'kelmes-ligonine.glb',offset:[1.1,6.8,.225]},
  kelme1938:{size:34798316,file:'kelmes-baznycia-tarpukaris.glb'},
  evangeliku:{size:31717296,file:'kelmes-evangeliku-baznycia.glb'},
  kultura:{size:16630408,file:'kelmes-kulturos-centras.glb'}

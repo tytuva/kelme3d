@@ -41,6 +41,19 @@ const district=(()=>{
   }
   return h;
  }
+ // Nepriklausomybės g. 2. Level only the new hospital grounds (local GLB metres).
+ let hospital;
+ function todayHeight(x,y){
+  const h=height(x,y);
+  if(!hospital||!dem)return h;
+  const e=(x-hospital.lon)*63000,n=(y-hospital.lat)*111300;
+  if(Math.abs(e)>205||Math.abs(n)>205)return h;
+  const u=.70215*e+.71203*n-1.1,v=.70215*n-.71203*e-6.8;
+  const edge=Math.max(-62-u,u-95,-142-v,v-52);
+  if(edge>=26)return h;
+  const t=Math.max(0,(edge-2)/24);
+  return hospital.base+(h-hospital.base)*t*t*(3-2*t);
+ }
  let modernSurface,oldSurface;
  function epoch(old){
   const next=old?oldSurface:modernSurface;
@@ -61,7 +74,7 @@ const district=(()=>{
   return h-7.9*Math.max(0,Math.min(1,d/12));
  }
  async function terrain(v,list){
-  viewer=v;sites=list;
+  viewer=v;sites=list;hospital=list.find(s=>s.key==='ligonine');
   try{
    dem=new Int16Array(await data('reljefas'));
    if(dem.length!==2401*1801)throw Error('DEM');
@@ -80,7 +93,7 @@ const district=(()=>{
      const span=180/2**level,w=x*span-180,north=90-y*span;
      if(w>23.4||w+span<22.4||north<55.44||north-span>55.94)return result;
      for(let j=0;j<n;j++)for(let i=0;i<n;i++)
-      result[j*n+i]=(old?pastHeight:height)(w+i*span/(n-1),north-j*span/(n-1));
+      result[j*n+i]=(old?pastHeight:todayHeight)(w+i*span/(n-1),north-j*span/(n-1));
      return result;
     }});
    modernSurface=viewer.terrainProvider=makeTerrain(false);
@@ -88,7 +101,7 @@ const district=(()=>{
   }catch(e){dem=null;console.error(e);$('demStatus').textContent='Reljefo įkelti nepavyko. Rodomas lygus paviršius.'}
  }
  // OSM coordinates are stored as millionths of a degree relative to 22°E, 55°N.
- const detailed=new Set([182533382,182559859,182559940,182560240,182560344,182560389,182560844,182561041,182563411,182563412,182566199,182566201,182566202,183472331,183474540,183474543,183474720,183476830,183476831,183477641,220443856,224498852,224498922,224499042,224842577,224842641,224842677,224842696,224842704,224842720,224842723,224842734,224842740,224842816,224842856,224842918,224842927,224940149,224940237,224985723,224985727,224985735,224985745,224985790,224985804,224985816,224985821,224985830,224985835,224985838,224985841,224985847,224985859,224985862,260286087,260723415,260723416,260723417,418125476,783588618,783588619,1288420395]);
+ const detailed=new Set([180707793,181298326,181298328,181298331,224942361,224942380,386447028,182533382,182559859,182559940,182560240,182560344,182560389,182560844,182561041,182563411,182563412,182566199,182566201,182566202,183472331,183474540,183474543,183474720,183476830,183476831,183477641,220443856,224498852,224498922,224499042,224842577,224842641,224842677,224842696,224842704,224842720,224842723,224842734,224842740,224842816,224842856,224842918,224842927,224940149,224940237,224985723,224985727,224985735,224985745,224985790,224985804,224985816,224985821,224985830,224985835,224985838,224985841,224985847,224985859,224985862,260286087,260723415,260723416,260723417,418125476,783588618,783588619,1288420395]);
  function group(rows){
   const cells=new Map();
   for(const row of rows){
@@ -99,7 +112,7 @@ const district=(()=>{
    if(sites.some(s=>Math.hypot((x-s.lon)*63000,(y-s.lat)*111300)<({centras:0,evangeliku:25,ansamblis:95,kelme:74,parkas:182,rumai:45,vartai:26,svirnas:31,bokstas:15,malunas:23}[s.key]||45)))continue;
    const a=Math.floor(x*150),b=Math.floor(y*260),key=a+':'+b;
    if(!cells.has(key))cells.set(key,{center:V.fromDegrees((a+.5)/150,(b+.5)/260,raw(x,y)),rows:[]});
-   cells.get(key).rows.push({pts,id:row[0],roof:row[1]/10,guess:row[2],base:height(x,y)});
+   cells.get(key).rows.push({pts,id:row[0],roof:row[1]/10,guess:row[2],base:todayHeight(x,y)});
   }
   grid=[...cells.values()];
  }
@@ -115,8 +128,8 @@ const district=(()=>{
    if(guess&&!inferred)continue;
    const xy=pts.map(([x,y])=>new C.Cartesian2((x-pts[0][0])*63000,(y-pts[0][1])*111300));
    const indices=C.PolygonPipeline.triangulate(xy);
-   const h=Math.max(base,...pts.map(p=>height(...p)))+roof;
-   const top=pts.map(p=>V.fromDegrees(...p,h)),bottom=pts.map(p=>V.fromDegrees(...p,Math.min(base,height(...p))-1.3));
+   const h=Math.max(base,...pts.map(p=>todayHeight(...p)))+roof;
+   const top=pts.map(p=>V.fromDegrees(...p,h)),bottom=pts.map(p=>V.fromDegrees(...p,Math.min(base,todayHeight(...p))-1.3));
    const wall=[[223,211,183],[207,201,187],[221,201,161],[213,180,147]][id%4];
    const tile=[[125,73,55],[92,93,91],[143,94,69],[90,99,106],[124,113,102]][id%5];
    const n=pts.length;
@@ -215,7 +228,7 @@ const district=(()=>{
   }
  }
  function start(){
-  for(const s of sites)s.bounds=new C.BoundingSphere(s.origin,s===town?740:isManor(s)?400:155);
+  for(const s of sites)s.bounds=new C.BoundingSphere(s.origin,s===town?740:isManor(s)?400:s.key==='ligonine'?182:155);
   const scene=viewer.scene;
   scene.preUpdate.addEventListener(refresh);
   $('streets').onchange=()=>scene.requestRender();
