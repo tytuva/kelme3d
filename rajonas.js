@@ -41,6 +41,20 @@ const district=(()=>{
   }
   return h;
  }
+ let modernSurface,oldSurface;
+ function epoch(old){
+  const next=old?oldSurface:modernSurface;
+  if(next&&viewer.terrainProvider!==next)viewer.terrainProvider=next;
+ }
+ // Only beneath the historical pond and stream mesh, leave room for the spillway.
+ function pastHeight(x,y){
+  const h=height(x,y);
+  if(x<22.934||x>22.947||y<55.634||y>55.640)return h;
+  const e=(x-town.lon)*63000,n=(y-town.lat)*111300;
+  const u=e*.920505+n*.390731,v=n*.920505-e*.390731;
+  const d=Math.min(u-376,714-u,v-366,590-v,Math.max(529-u,579-v),Math.max(578-u,553-v),Math.max(675-u,464-v));
+  return h-7.9*Math.max(0,Math.min(1,d/12));
+ }
  async function terrain(v,list){
   viewer=v;sites=list;
   try{
@@ -54,16 +68,18 @@ const district=(()=>{
     s.base=raw(origin.lon,origin.lat);
    }
    const n=33,tilingScheme=new C.GeographicTilingScheme();
-   viewer.terrainProvider=new C.CustomHeightmapTerrainProvider({width:n,height:n,tilingScheme,
+   const makeTerrain=old=>new C.CustomHeightmapTerrainProvider({width:n,height:n,tilingScheme,
     credit:new C.Credit('Copernicus DEM GLO-30'),
     callback(x,y,level){
      const result=new Float32Array(n*n);
      const span=180/2**level,w=x*span-180,north=90-y*span;
      if(w>23.4||w+span<22.4||north<55.44||north-span>55.94)return result;
      for(let j=0;j<n;j++)for(let i=0;i<n;i++)
-      result[j*n+i]=height(w+i*span/(n-1),north-j*span/(n-1));
+      result[j*n+i]=(old?pastHeight:height)(w+i*span/(n-1),north-j*span/(n-1));
      return result;
     }});
+   modernSurface=viewer.terrainProvider=makeTerrain(false);
+   oldSurface=makeTerrain(true);
   }catch(e){dem=null;console.error(e);$('demStatus').textContent='Reljefo įkelti nepavyko. Rodomas lygus paviršius.'}
  }
  // OSM coordinates are stored as millionths of a degree relative to 22°E, 55°N.
@@ -170,7 +186,7 @@ const district=(()=>{
   }
   if(queue.length>5)viewer.scene.requestRender();
   for(const s of sites){
-   const d=V.distance(eye,s.origin),show=(!(historicTownRequested()||estatePast())||timeline()===periods.town&&s.key==='evangeliku')&&d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600);
+   const d=V.distance(eye,s.origin),show=(!(historicTownRequested()||estatePast())||s.key==='evangeliku')&&((pastRequested&&s.key==='evangeliku')||d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600));
    if(show&&!s.model&&!s.loading&&!s.failed)loadSite(s,true);
    if(s.model)s.model.show=show;
    if(s.marker)s.marker.show=site!==town&&active!=='parkas-tvenkiniai'&&!(historicTownRequested()||estatePast())&&active!=='reljefas'&&$('comparison').hidden;
@@ -188,5 +204,5 @@ const district=(()=>{
    scene.requestRender();
   }).catch(e=>{console.error(e);$('houseStatus').textContent='Namų duomenų įkelti nepavyko.'});
  }
- return {terrain,start,height};
+ return {terrain,start,height,epoch};
 })();

@@ -117,3 +117,15 @@ Abu modeliai turi bendrą koordinačių pradžią. Žemėlapis surenka GLB failu
 [Vytauto gatvė](https://tytuva.github.io/kelme3d/#centras-rytai-1938) jungia turgavietę su evangelikų bažnyčia. [Kražių gatvė](https://tytuva.github.io/kelme3d/#centras-kraziu-1938) veda link [katalikų bažnyčios](https://tytuva.github.io/kelme3d/#kelme-1938). Tarpukario katalikų bažnyčia su aplinka įkeliama iš šešių „objektai/kelme1938“ dalių. Visą originalų GLB galima atsisiųsti atvėrus bažnyčios aprašymą tarpukario vaizde.
 
 Pagal [Žemaitės viešosios bibliotekos fotografijas](https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/) atkurta gatvės perspektyva ir atskiri fasadai. Kiemai, želdiniai, nematomos namų pusės ir sklypų ribos interpretuoti. Kai kurios nuotraukos ankstesnės už 1937–1939 m.
+
+## Kelmės užstatymas ir kelias į dvarą
+
+[Miesto planas](https://tytuva.github.io/kelme3d/#centras-miesto-planas-1938) · [Pakelė](https://tytuva.github.io/kelme3d/#centras-dvaro-kelias-1938) · [1938 m. užtvanka](https://tytuva.github.io/kelme3d/#centras-foto-14-1938)
+
+Miesto ir slėnio vaizdas apie 1938 m. sujungtas su ankstesniu dvaro modeliu apie 1920 m. Atkurtos tik dalies miesto sodybos. Tai interpretacija, skirta erdvei pažinti. Istorinių sklypų ribų ar pastatų išlikimo iš jos nustatyti negalima.
+
+- [Vietos ir keliai](data/tarpukaris.json) pateikti vietinėje centro koordinačių sistemoje. X ašis nukreipta 23° į šiaurę nuo rytų, Y ašis – 23° į vakarus nuo šiaurės. Kampai matuojami laipsniais nuo X ašies prieš laikrodžio rodyklę. Kelių pavadinimai aprašomieji. Orientuojantis naudotas ir dabartinis © OpenStreetMap žemėlapis.
+- [1944-12-22 skrydis GX-1292-SD](https://tiles.arcgis.com/tiles/JsmgSi5uHprzmR5k/arcgis/rest/services/RasterGX_1292_SD_package/MapServer) padėjo įvertinti stogų ir kiemų vietas (GX, 220). Karo laikų aerofotografija neatspindi viso ankstesnio užstatymo.
+- [Archyviniai planai](https://dingonerandu.blogspot.com/p/kelme-town-layout-1939.html) apima nedatuotą planą su pastatų kontūrais (P, 84) bei 1939 m. sklypų planą. Likusios 67 vietos (S) numanomos pagal sklypus, gatves ir kaimyninį užstatymą. Visų grupių koordinatės apytikslės. Šaltinio kodas žymi vietos parinkimo pagrindą, o ne patvirtintą pastato datą ar paskirtį.
+- [1939 m. Kražiai–Kelmė](https://elibrary.mab.lt/handle/1/21476) ir [ankstesni žemėlapiai](https://dingonerandu.blogspot.com/p/kelme-maps.html) padėjo nustatyti kelių kryptis. [Žemaitės viešosios bibliotekos fotografijos](https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/) padėjo atkurti užtvanką, krantus, vartų prieigas ir augmeniją. Palyginimo rakursai apytiksliai.
+- sodybos-1938.glb apima 249 gyvenamųjų namų ir 122 ūkinių pastatų interpretacijas. vilbenas-1938.glb apima kelius, slėnio reljefą, vandenį, želdinius ir aplinkos detales. Už modeliuotų plotų ir tarp sklypų lieka dabartinė ortofotografija.
