@@ -173,12 +173,13 @@ const district=(()=>{
    showStatus('Gatvių įkelti nepavyko. Sluoksnį galite įjungti iš naujo.',4500);
   };
   C.Model.fromGltfAsync({url:'gatves.glb?v=gatves7',modelMatrix:town.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:false,shadows:C.ShadowMode.RECEIVE_ONLY,lightColor:new V(2.07,2.04,2.01)}).then(m=>{
-   m.errorEvent.addEventListener(fail);streetModel=viewer.scene.primitives.add(m);viewer.scene.requestRender();
+   m.errorEvent.addEventListener(fail);m.show=!historicTownRequested()&&$('streets').checked;streetModel=viewer.scene.primitives.add(m);viewer.scene.requestRender();
   }).catch(fail);
  }
  function refresh(){
   const eye=viewer.camera.positionWC,queue=[];
   streetLayer(eye);
+  if(!historicTownRequested()&&enabled)requestHouses();
   for(const cell of grid){
    const d=V.distance(eye,cell.center);
    const lod=(historicTownRequested()||estatePast())||!enabled||d>4200?0:d<850?2:1;
@@ -190,23 +191,45 @@ const district=(()=>{
    clear(cell);cell.lod=lod;cell.primitive=build(cell,lod===2);
   }
   if(queue.length>5)viewer.scene.requestRender();
+  // Prioritize the selected object and nearby buildings inside the camera frustum.
+  const camera=viewer.camera,frustum=camera.frustum.computeCullingVolume(eye,camera.directionWC,camera.upWC);
+  const upcoming=[];
+  let pending=sites.filter(s=>s.loading).length;
   for(const s of sites){
    const d=V.distance(eye,s.origin),show=(!(historicTownRequested()||estatePast())||s.key==='evangeliku')&&((pastRequested&&s.key==='evangeliku')||d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600));
-   if(show&&!s.model&&!s.loading&&!s.failed)loadSite(s,true);
+   if(show&&!s.model&&!s.loading&&!s.failed){
+    const visible=frustum.computeVisibility(s.bounds)!==C.Intersect.OUTSIDE;
+    if(s===site||pastRequested||d<350||visible)upcoming.push({s,d:s===site?-1:d});
+   }
    if(s.model)s.model.show=show;
+   if(s.separateYard){
+    if(show&&!pastRequested&&!s.yard)loadModernYard(s);
+    if(s.yard)s.yard.show=show&&!pastRequested;
+   }
    if(s.marker)s.marker.show=site!==town&&active!=='parkas-tvenkiniai'&&!(historicTownRequested()||estatePast())&&active!=='reljefas'&&$('comparison').hidden;
+  }
+  upcoming.sort((a,b)=>a.d-b.d);
+  for(const {s} of upcoming){
+   if(s!==site&&pending>=3)break;
+   loadSite(s,true);pending++;
   }
  }
  function start(){
+  for(const s of sites)s.bounds=new C.BoundingSphere(s.origin,s===town?740:isManor(s)?400:155);
   const scene=viewer.scene;
   scene.preUpdate.addEventListener(refresh);
   $('streets').onchange=()=>scene.requestRender();
   $('houses').onchange=e=>{enabled=e.target.checked;scene.requestRender()};
   $('likely').onchange=e=>{inferred=e.target.checked;grid.forEach(clear);scene.requestRender()};
+ }
+ let houseRequested=false;
+ function requestHouses(){
+  if(houseRequested)return;
+  houseRequested=true;
   data('namai').then(bytes=>{
    group(JSON.parse(new TextDecoder().decode(bytes)));
    viewer.creditDisplay.addStaticCredit(new C.Credit('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',true));
-   scene.requestRender();
+   viewer.scene.requestRender();
   }).catch(e=>{console.error(e);$('houseStatus').textContent='Namų duomenų įkelti nepavyko.'});
  }
  return {terrain,start,height,epoch};

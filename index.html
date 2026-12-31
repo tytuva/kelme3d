@@ -7,13 +7,29 @@
 <meta name="description" content="Pažinkite Kelmės rajoną trimatėje erdvėje. Apžiūrėkite Kelmės dvarą, mokyklas, kultūros centrą, savivaldybę ir bažnyčias.">
 <meta name="theme-color" content="#122f2a">
 <meta property="og:image" content="https://tytuva.github.io/kelme3d/vaizdas.jpg?v=4">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="data/reljefas.gz?v=1" as="fetch" crossorigin>
 <link rel="icon" href="zenklas.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Widgets/widgets.css">
-<link rel="stylesheet" href="stilius.css?v=kelme11">
+<link rel="stylesheet" href="stilius.css?v=kelme12">
 <script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/'</script>
+<script>
+ // Begin fetching the selected object while Cesium loads.
+ (()=>{
+  const id=location.hash.slice(1),key=id.replace(/-19(20|38)$/,'');
+  const past=id!==key;
+  const name=/^(kelme|kultura|evangeliku|ansamblis)$/.test(key)?key+(past&&key==='kelme'?'1938':''):
+   past?(/^(rumai|parkas|svirnas|vartai)/.test(key)?'dvaras-1920':/krazante|tiltas|kanalas|patvanka|malunas|uztvanka|dvaro-kelias/.test(key)?'vilbenas-1938':'centras-1938'):null;
+  if(name){
+   const l=document.createElement('link');
+   l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='scena/'+name+'.glb.gz?v=12';
+   document.head.append(l);
+  }
+ })();
+</script>
 <script defer src="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Cesium.js"></script>
-<script defer src="rajonas.js?v=kelme11"></script>
-<script defer src="zemelapis.js?v=kelme11"></script>
+<script defer src="rajonas.js?v=kelme12"></script>
+<script defer src="zemelapis.js?v=kelme12"></script>
 <style>@media(min-width:1091px){#status{top:84px}}#status{pointer-events:none}</style>
 </head>
 <body>
@@ -127,6 +143,7 @@
 <h3>Kražantė ir malūnas</h3>
 <div class="townGrid"><button data-view="centras-krazante-1938">Kražantės vingiai</button><button data-view="centras-raseiniu-tiltas-1938">Tiltas per Kražantę</button><button data-view="centras-vandens-malunas-1938">Senasis malūnas</button><button data-view="centras-kanalas-1938">Malūno kanalas</button><button data-view="centras-patvanka-1938">Malūno užtvanka</button><button data-view="centras-senkelis-1938">Mediniai namai</button></div>
 <p>Pietiniu keliu į Kelmę atvykę keliautojai kirsdavo Kražantę. Žemiau tilto nuo upės atsišakoja kanalas į senąjį dvaro malūną. Malūnas minimas 1890 m. dvaro apraše, o jo pamate išlikę 1892 metai.</p>
+<p>Laukų ribos, pasėlių spalvos ir medžių išsidėstymas yra apytiksliai. Už atkurtų gatvių pavaizduotas to meto kaimiškas kraštovaizdis.</p>
 <p>Upės vingius ir perėją atkūrėme pagal archyvinius planus bei 1944 m. gruodžio aerofotografiją. Tilto konstrukcija, patvankos aukštis, krantų augmenija ir malūno tarpukario išvaizda numanomi. Esamo malūno nuotraukos padėjo atkurti mūrinę pastato dalį.</p>
 <p><a href="https://vikis.lt/energetikai/images/2/2c/HE.pdf#page=54" target="_blank" rel="noopener">Malūno istorija ir nuotraukos ↗</a> · <a href="https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/" target="_blank" rel="noopener">Kelmė senose fotografijose ↗</a></p>
 <h3>Kelias į dvarą ir miesto pakraščiai</h3>
@@ -147,7 +164,7 @@
 <div id="guide"><h2>Žemėlapio valdymas</h2>
 <p><b>W A S D arba rodyklės</b> perkelia vaizdą pirmyn, į kairę, atgal ir į dešinę. Laikykite <b>Shift</b>, kad judėtumėte greičiau.</p>
 <p>Aprašyme nuotraukas vartykite mygtukais arba klavišais ← ir →. Pasirinkus „Palyginti su 3D“, kamera pasisuks ir priartės pagal nuotrauką. Perjungus nuotrauką, pasikeis ir 3D rakursas. Rodyklėmis vėl valdysite žemėlapį. Palyginimą uždarykite klavišu <b>Esc</b>.</p><p>Viršuje pasirinkite vietovę arba atverkite visą rajoną ir spustelėkite žymeklį.</p><p>Vilkite žemėlapį pele arba vienu pirštu. Mastelį keiskite ratuku arba dviem pirštais.</p><p>Kad pasuktumėte ir pakreiptumėte vaizdą, vilkite laikydami Ctrl arba naudokite du pirštus. Mygtukas ⟳ suka vaizdą aplink pastatą.</p><p>Paspauskite pastatą, kad perskaitytumėte jo istoriją. Mygtukas „Kelmė 3D“ grąžina pradinį vaizdą.</p></div>
-<div id="credits"><h3>Šaltiniai ir autorystė</h3><p>Dabartinio centro fasadų palyginimui naudotos <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.63079,22.93297">„Street View“ panoramos</a> ir <a href="https://www.senukai.lt/stores/399">parduotuvės nuotrauka</a>. Gatvių pločiai, šaligatviai, ženklinimas ir želdiniai apytiksliai.</p><p>Tarpukario centras · <a href="https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/">Kelmė senose fotografijose</a>. <a href="data/centras-osm.json?v=kelme11">Dabarties pastatų kontūrai ir gatvės</a> © OpenStreetMap contributors, ODbL 1.0. Paviršiai · <a href="https://polyhaven.com/">Poly Haven</a>, CC0.</p>
+<div id="credits"><h3>Šaltiniai ir autorystė</h3><p>Dabartinio centro fasadų palyginimui naudotos <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.63079,22.93297">„Street View“ panoramos</a> ir <a href="https://www.senukai.lt/stores/399">parduotuvės nuotrauka</a>. Gatvių pločiai, šaligatviai, ženklinimas ir želdiniai apytiksliai.</p><p>Tarpukario centras · <a href="https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/">Kelmė senose fotografijose</a>. <a href="data/centras-osm.json?v=kelme12">Dabarties pastatų kontūrai ir gatvės</a> © OpenStreetMap contributors, ODbL 1.0. Paviršiai · <a href="https://polyhaven.com/">Poly Haven</a>, CC0.</p>
 <p>Namų kontūrai ir rajono riba © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://download.geofabrik.de/europe/lithuania.html">Geofabrik</a>. <a href="data/namai.gz">Išvestinė duomenų bazė</a> pagal <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
 <p>Reljefas · <a href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM GLO-30</a>. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p><p>Nuotraukų šaltiniai nurodyti po kiekvienu vaizdu. „Wikimedia Commons“ nuotraukos sumažintos arba suspaustos, jų licencijos pateiktos greta autorių. Dalis vaizdų įkeliama iš šaltinių svetainių. Modelių matmenys ir aplinka apytiksliai. Pastatų vietoms ir kontūrams naudoti „OpenStreetMap“ ir „Esri World Imagery“ žemėlapiai.</p><p><a href="https://www.kelmeszemaitesvb.lt/apie-mus/">Bibliotekos istorija</a> · <a href="https://www.infokelme.lt/lankytinos-vietos/verpenos-sv-onos-baznycia/">Verpenos bažnyčia</a></p><p>Dvaro sodyba atkurta pagal <a href="https://kelmesmuziejus.lt/">Kelmės krašto muziejaus</a> ir <a href="https://www.infokelme.lt/lankytinos-vietos/kelmes-dvaras/">Kelmės turizmo informacijos centro</a> medžiagą bei „Esri World Imagery“ vaizdus. Pastatų fasadai, parko ribos, takai, tvenkiniai ir želdiniai apytiksliai. <a href="Kelmes-dvaras.glb" download>Atsisiųsti visą dvaro sodybą (GLB)</a>.</p>
 <p>Kelmės pastatų vietos ir kontūrai pagal <a href="https://www.openstreetmap.org/copyright">OpenStreetMap autorius (ODbL)</a> ir palydovinį vaizdą. Pastatų aukštis, fasadai, langų išdėstymas ir spalvos apytiksliai. Tekstūros iš <a href="https://polyhaven.com/">Poly Haven</a> (CC0).</p>

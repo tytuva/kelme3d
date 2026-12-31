@@ -854,10 +854,27 @@ Object.assign(views,{
  'vartai-fasadas':[0,0,6,-148,-6,25],
  'svirnas-fasadas':[0,0,3.8,53,-7,47]
 });
-let focus,photo,streets;
+let focus,photo,streets,countryside;
+function syncGround(historical){
+ const C=Cesium,sc=viewer.scene;
+ streets.show=!historical&&atlas;
+ photo.show=!historical&&!atlas;
+ $('layer').hidden=historical;
+ if(historical&&!countryside){
+  // A single, period-neutral apron continues the reconstructed fields across gaps in the meshes.
+  const dx=2662.4/62994,dy=2662.4/111338;
+  const rectangle=C.Rectangle.fromDegrees(town.lon-dx,town.lat-dy,town.lon+dx,town.lat+dy);
+  countryside=C.ImageryLayer.fromProviderAsync(C.SingleTileImageryProvider.fromUrl('scena/aplinka.jpg?v=12',{rectangle}));
+  viewer.imageryLayers.add(countryside);
+ }
+ if(countryside)countryside.show=historical;
+ sc.globe.baseColor=C.Color.fromCssColorString(historical?'#7c8d54':'#abb799');
+ sc.fog.enabled=historical;
+ if(historical){sc.fog.density=.00014;sc.fog.minimumBrightness=.72}
+}
 function stop(){spinning=false;$('spin').setAttribute('aria-pressed','false')}
 function layer(street){
- atlas=street;streets.show=street;photo.show=!street;
+ atlas=street;syncGround(pastRequested);
  $('layer').title=street?'Rodyti palydovinį vaizdą':'Rodyti gatves';
  viewer.scene.requestRender()
 }
@@ -909,7 +926,9 @@ function reformedPeriod(model,past){
 function updatePeriod(){
  const era=timeline(),past=estatePast(),historicCentre=era===periods.town;
  for(const entry of Object.values(periods))if(entry.model?.ready)entry.model.show=pastRequested;
- district.epoch(pastRequested&&periods.land.model?.ready);
+ syncGround(pastRequested);
+ district.epoch(!!(pastRequested&&periods.land.model?.ready));
+ for(const id of ['houses','likely','streets'])$(id).disabled=pastRequested;
  $('era').hidden=!era;
  const oldTown=pastRequested;
  reformedPeriod(sites.find(s=>s.key==='evangeliku').model,oldTown);
@@ -943,11 +962,25 @@ function updatePeriod(){
  if(site===town&&pastRequested&&(approaches.has(active)||['centras-bokstas','centras-rytai','centras-kraziu'].includes(active)))$('place').value=active+'-1938';
  syncViewLink();
  viewer.scene.shadowMap.enabled=historicCentre||site.key==='kultura';
- if(baseTime)viewer.clock.currentTime=historicCentre||site.key==='kultura'?Cesium.JulianDate.fromIso8601(site.key==='evangeliku'||past&&site===town?'2025-06-18T12:15:00Z':'2025-06-18T08:20:00Z'):Cesium.JulianDate.clone(baseTime);
+ if(baseTime)viewer.clock.currentTime=pastRequested||historicCentre||site.key==='kultura'?Cesium.JulianDate.fromIso8601(site.key==='evangeliku'||pastRequested?'2025-06-18T12:15:00Z':'2025-06-18T08:20:00Z'):Cesium.JulianDate.clone(baseTime);
  if(viewer.scene.moon)viewer.scene.moon.show=site!==town;
  if(viewer.scene.skyBox)viewer.scene.skyBox.show=site!==town;
  viewer.scene.backgroundColor=site===town?Cesium.Color.fromCssColorString('#aec6d0'):Cesium.Color.BLACK;
  viewer.scene.requestRender();
+}
+// Self-contained web replicas. Original downloadable models remain available.
+const webCopies=new Set(['sventorius','ansamblis','kelme','kelme1938','evangeliku','kultura','dvaras-1920','centras-1938','vilbenas-1938','sodybos-1938']);
+async function modelSource(name,original){
+ if(!webCopies.has(name)||!window.DecompressionStream)return {url:await original()};
+ try{
+  const res=await fetch('scena/'+name+'.glb.gz?v=12');
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const bytes=new Uint8Array(await res.arrayBuffer());
+  const gltf=bytes[0]===31?new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):bytes;
+  const view=new DataView(gltf.buffer);
+  if(view.getUint32(0,true)!==0x46546c67||view.getUint32(8,true)!==gltf.length)throw Error('GLB '+name);
+  return {gltf,basePath:new URL('scena/'+name+'.glb',location.href).href};
+ }catch(error){console.warn('Naudojamas originalus modelis',name,error);return {url:await original()}}
 }
 async function historicChurch(){
  const era=periods.town;
@@ -963,7 +996,7 @@ async function historicChurch(){
  try{
   // Cobblestones in the uploaded scene are 2.57 m below the building datum.
   const matrix=C.Matrix4.multiplyByTranslation(s.modelMatrix,new C.Cartesian3(0,0,.475),new C.Matrix4());
-  const m=era.church=await C.Model.fromGltfAsync({url:await pairedUrl('kelme1938'),modelMatrix:matrix,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,shadows:C.ShadowMode.ENABLED,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(2.36,2.29,2.21)});
+  const m=era.church=await C.Model.fromGltfAsync({...await modelSource('kelme1938',()=>pairedUrl('kelme1938')),modelMatrix:matrix,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,shadows:C.ShadowMode.ENABLED,incrementallyLoadTextures:true,lightColor:new C.Cartesian3(2.36,2.29,2.21)});
   m.readyEvent.addEventListener(()=>{era.churchLoading=false;if(site.key==='kelme'&&pastRequested)showStatus('');updatePeriod()});
   m.errorEvent.addEventListener(fail);
   viewer.scene.primitives.add(m);viewer.scene.requestRender();
@@ -973,8 +1006,12 @@ async function period(on){
  const era=timeline();
  pastRequested=!!(era&&on);
  if((site===town||site.key==='malunas'||isManor(site))&&!pastRequested&&era)loadSite(site);
- if(pastRequested){historicChurch();if(site.key==='kelme'&&!era.church?.ready)showStatus('Įkeliama tarpukario bažnyčia…')}else if(site.key==='kelme'&&era===periods.town)loadSite(site);
- if(pastRequested)for(const item of Object.values(periods))loadHistorical(item);
+ if(pastRequested){if(site.key==='kelme')historicChurch();if(site.key==='kelme'&&!era.church?.ready)showStatus('Įkeliama tarpukario bažnyčia…')}else if(site.key==='kelme'&&era===periods.town)loadSite(site);
+ if(pastRequested){
+  const south=site.key==='malunas'||banks.has(active)||/uztvanka|dvaro-kelias/.test(active);
+  for(const item of [south?periods.land:era,periods.land,periods.town,periods.homes,periods.manor])loadHistorical(item);
+  if(site.key!=='kelme')historicChurch();
+ }
  updatePeriod();
 }
 async function loadHistorical(era){
@@ -994,8 +1031,8 @@ async function loadHistorical(era){
  }
  try{
   const city=era!==periods.manor;
-  const model=era.model=await C.Model.fromGltfAsync({url:era.url,modelMatrix:city?town.anchor:sites.find(s=>s.key==='parkas').anchor,
-   forwardAxis:C.Axis.X,upAxis:C.Axis.Y,shadows:city?C.ShadowMode.ENABLED:C.ShadowMode.DISABLED,incrementallyLoadTextures:false,lightColor:new C.Cartesian3(...(city?[2.48,2.43,2.31]:[1.7,1.65,1.55]))});
+  const model=era.model=await C.Model.fromGltfAsync({ ...await modelSource(era.url.split('.')[0],()=>era.url),modelMatrix:city?town.anchor:sites.find(s=>s.key==='parkas').anchor,
+   forwardAxis:C.Axis.X,upAxis:C.Axis.Y,shadows:era===periods.land?C.ShadowMode.RECEIVE_ONLY:city?C.ShadowMode.ENABLED:C.ShadowMode.DISABLED,incrementallyLoadTextures:true,lightColor:new C.Cartesian3(...(city?[2.48,2.43,2.31]:[1.7,1.65,1.55]))});
   model.readyEvent.addEventListener(()=>{
    // Clear the gate path and the historical sight lines from the weir and pond.
    if(!city)for(const id of [2,9,10,22,25,32,50,69,124,130,149,150,172,196]){
@@ -1003,7 +1040,10 @@ async function loadHistorical(era){
     if(tree)tree.show=false;
    }
    era.loading=false;
-   if(era===periods.town&&site===town&&pastRequested)showStatus('');
+   if(site===town&&pastRequested){
+    const primary=banks.has(active)||/uztvanka|dvaro-kelias/.test(active)?periods.land:periods.town;
+    if(primary.model?.ready)showStatus('');
+   }
    updatePeriod();
   });
   model.errorEvent.addEventListener(fail);
@@ -1050,7 +1090,7 @@ function go(key,instant=false){
  $('label').textContent=pastRequested?(timeline()===periods.town?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):panorama?'KELMĖS RAJONAS':region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
  $('subtitle').textContent=approaches.has(key)&&pastRequested?approachCaption(key):streetViews[key]?streetViews[key][1]:site===town&&!pastRequested?'Gatvės, aikštė ir parduotuvės':panorama?'Vaizdas iš pietų į miesto centrą':region?'Pasirinkite vietovę žemėlapyje.':city?'Pastatai, parduotuvės ir gatvės':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
  $('story').textContent=streetViews[key]?'Visi objektai ↗':region?'Kelmės miestas →':city?'Visi objektai ↗':site.key==='parkas'?'Apie parką ↗':site===town?'Nuotraukos ir 3D ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
- if(overview||atlas)layer(overview&&!panorama);
+ if(overview||atlas&&!pastRequested)layer(overview&&!panorama);
  const duration=instant||matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.35;
  if(overview){
   focus=null;
@@ -1132,8 +1172,9 @@ async function start(){
  const aerial=new C.UrlTemplateImageryProvider({url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',maximumLevel:18,credit:new C.Credit('Esri · Vantor · Earthstar Geographics · GIS User Community',true)});
  photo=viewer.imageryLayers.addImageryProvider(aerial);
  streets=viewer.imageryLayers.addImageryProvider(new C.OpenStreetMapImageryProvider({url:'https://tile.openstreetmap.org/',maximumLevel:19,credit:new C.Credit('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',true)}));
+ pastRequested=/-19(20|38)$/.test(location.hash);
  layer(false);
- let fails=0;aerial.errorEvent.addEventListener(()=>{if(++fails===6&&!atlas){layer(true);showStatus('Įjungtas gatvių žemėlapis',3000)}});
+ let fails=0;aerial.errorEvent.addEventListener(()=>{if(!pastRequested&&++fails===6&&!atlas){layer(true);showStatus('Įjungtas gatvių žemėlapis',3000)}});
  await district.terrain(viewer,sites);
  for(const site of sites){
  const origin=site.origin=C.Cartesian3.fromDegrees(site.lon,site.lat,district.height(site.lon,site.lat)+.14+(['rumai','vartai'].includes(site.key)?6.6:0));
@@ -1165,7 +1206,7 @@ async function start(){
  site.marker=viewer.entities.add({position:origin,point:{pixelSize:15,color:C.Color.fromCssColorString('#ad4326'),outlineColor:C.Color.WHITE,outlineWidth:3,disableDepthTestDistance:Infinity,distanceDisplayCondition:far},label:{text:site.key==='kelme'?'Kelmė':site.name,font:'bold 13px sans-serif',showBackground:true,backgroundColor:C.Color.fromCssColorString('#143b33'),backgroundPadding:new C.Cartesian2(9,6),pixelOffset:new C.Cartesian2(...shift),distanceDisplayCondition:far,disableDepthTestDistance:Infinity}});
  }
  baseTime=C.JulianDate.clone(viewer.clock.currentTime);
- sc.shadowMap.maximumDistance=650;sc.shadowMap.darkness=.69;sc.shadowMap.softShadows=true;
+ sc.shadowMap.maximumDistance=310;sc.shadowMap.darkness=.62;sc.shadowMap.softShadows=true;
  $('home').onclick=()=>go(site===town&&pastRequested?'centras-1938':site.key);$('place').onchange=e=>{const id=e.target.value;if(!/-19(20|38)$/.test(id))pastRequested=false;go(id);e.target.blur()};
  district.start();bindKeyboard(C,cam,sc);
  window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
@@ -1185,7 +1226,7 @@ async function start(){
  sc.canvas.addEventListener('wheel',stop);
  viewer.screenSpaceEventHandler.setInputAction(e=>{
   const hit=sc.pick(e.position);
-  if(estatePast()&&periods.town.church&&hit?.primitive===periods.town.church){if(site.key==='kelme')panel('article');else go('kelme-1938');return}
+  if(pastRequested&&periods.town.church&&hit?.primitive===periods.town.church){if(site.key==='kelme')panel('article');else go('kelme-1938');return}
   if(pastRequested&&hit?.primitive){
    if(hit.primitive===periods.land.model&&hit.detail?.node?.name?.startsWith('Dvaro malūnas')){
     if(site.key==='malunas')panel('article');else go('malunas-1938');return
@@ -1206,8 +1247,8 @@ async function start(){
     if(streetViews[active])return;
    }
   }
-  const picked=sites.find(s=>(s.marker&&s.marker===hit?.id)||(s.model&&s.model===hit?.primitive));
-  if(estatePast()&&picked?.key==='evangeliku'&&site.key!=='evangeliku'){go('evangeliku-1938');return}
+  const picked=sites.find(s=>(s.marker&&s.marker===hit?.id)||(s.model&&s.model===hit?.primitive)||(s.yard&&s.yard===hit?.primitive));
+  if(pastRequested&&picked?.key==='evangeliku'&&site.key!=='evangeliku'){go('evangeliku-1938');return}
   if(picked?.key==='parkas'&&isManor(site)&&site!==picked)return;
   if(picked){if(active==='miestas'||active==='reljefas'||picked!==site||active==='rajonas'||picked.marker===hit.id)go(picked.key);else{stop();panel('article')}}
  },C.ScreenSpaceEventType.LEFT_CLICK);
@@ -1326,7 +1367,7 @@ async function fitEnsemble(parts){
  }
  return mapGlb(source,header,end,doc);
 }
-// GitHub Pages serves the binary parts. Reuse exactly the same bytes for the map and downloads.
+// Original downloadable files and fallback when a web replica cannot be fetched.
 const paired={
  kelme1938:{size:34798316,file:'kelmes-baznycia-tarpukaris.glb'},
  evangeliku:{size:31717296,file:'kelmes-evangeliku-baznycia.glb'},
@@ -1401,7 +1442,28 @@ $('churchDownload').onclick=async e=>{
   a.click();
  }catch(error){console.error(error);$('churchDownload').textContent='Nepavyko atsisiųsti. Bandyti dar kartą'}
 };
+// The reformed church is common to both eras. Its modern grounds, clock and signs
+// have their own request so an interwar visit never pays to load hidden geometry.
+async function loadModernYard(target){
+ if(target.yard||target.yardLoading||target.yardFailed||!target.separateYard)return;
+ target.yardLoading=true;
+ const sc=viewer.scene,C=Cesium;
+ const fail=e=>{
+  console.error(e);
+  if(target.yard)sc.primitives.remove(target.yard);
+  target.yard=null;target.yardFailed=true;target.yardLoading=false;
+  if(site===target&&!pastRequested)showStatus('Šventoriaus nepavyko įkelti. Atverkite objektą dar kartą.',4000);
+ };
+ try{
+  const source=await modelSource('sventorius',()=>{throw Error('sventorius')});
+  const m=target.yard=await C.Model.fromGltfAsync({...source,modelMatrix:target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,shadows:C.ShadowMode.ENABLED,lightColor:new C.Cartesian3(2.36,2.29,2.21)});
+  m.readyEvent.addEventListener(()=>{target.yardLoading=false;m.show=!!target.model?.show&&!pastRequested;sc.requestRender()});
+  m.errorEvent.addEventListener(fail);
+  sc.primitives.add(m);sc.requestRender();
+ }catch(e){fail(e)}
+}
 async function loadSite(target,quiet=false){
+ if(!quiet)target.yardFailed=false;
  const C=Cesium,sc=viewer.scene;
  if(target.model?.ready||quiet&&target.loading)return;
  target.failed=false;
@@ -1411,11 +1473,13 @@ async function loadSite(target,quiet=false){
  function failed(e){
   console.error(e);target.loading=false;target.failed=true;
   if(target.model)sc.primitives.remove(target.model);
-  target.model=null;
+  target.model=null;sc.requestRender();
   if(site===target&&!['rajonas','reljefas','miestas'].includes(active))showStatus('Modelio įkelti nepavyko. Paspauskite vaizdo mygtuką ir bandykite dar kartą.');
  }
  try{
- const model=target.model=await C.Model.fromGltfAsync({url:paired[target.key]?await pairedUrl(target.key):target.key==='kelme'?await churchUrl():target.key==='ansamblis'?await ensembleUrl():target.file,modelMatrix:target.modelMatrix||target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:true,incrementallyLoadTextures:false,shadows:target===town||paired[target.key]?C.ShadowMode.ENABLED:C.ShadowMode.DISABLED,lightColor:new C.Cartesian3(...(target===town||paired[target.key]?[2.36,2.29,2.21]:[1.7,1.65,1.55]))});
+ const source=await modelSource(target.key,()=>paired[target.key]?pairedUrl(target.key):target.key==='kelme'?churchUrl():target.key==='ansamblis'?ensembleUrl():target.file);
+ if(target.key==='evangeliku')target.separateYard=!!source.gltf;
+ const model=target.model=await C.Model.fromGltfAsync({...source,modelMatrix:target.modelMatrix||target.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:true,incrementallyLoadTextures:true,shadows:target===town||paired[target.key]?C.ShadowMode.ENABLED:C.ShadowMode.DISABLED,lightColor:new C.Cartesian3(...(target===town||paired[target.key]?[2.36,2.29,2.21]:[1.7,1.65,1.55]))});
  model.readyEvent.addEventListener(()=>{target.loading=false;if(target.key==='evangeliku')reformedPeriod(model,historicTownRequested());if(target===site&&!(historicTownRequested()&&target.key!=='evangeliku')&&!['rajonas','reljefas','miestas'].includes(active))showStatus('');sc.requestRender()});
  model.errorEvent.addEventListener(failed);
  sc.primitives.add(model);sc.requestRender();
