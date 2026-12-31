@@ -18,19 +18,19 @@
  (()=>{
   const id=location.hash.slice(1),key=id.replace(/-19(20|38)$/,'');
   const past=id!==key;
-  const name=/^(kelme|kultura|evangeliku|ansamblis)$/.test(key)?key+(past&&key==='kelme'?'1938':''):
+  const building=/^(menu-mokykla|sodra|ligonine)(?:-(?:fasadas|kiemas|planas))?$/.exec(id);
+  const name=building?building[1]:/^(kelme|kultura|evangeliku|ansamblis)$/.test(key)?key+(past&&key==='kelme'?'1938':''):
    past?(/^(rumai|parkas|svirnas|vartai)/.test(key)?'dvaras-1920':/krazante|tiltas|kanalas|patvanka|malunas|uztvanka|dvaro-kelias/.test(key)?'vilbenas-1938':'centras-1938'):null;
-  const files=name?['scena/'+name+'.glb.gz?v=12']:/^ligonine(?:-(?:fasadas|kiemas|planas))?$/.test(id)?['scena/ligonine-0.bin?v=13','scena/ligonine-1.bin?v=13']:[];
-  for(const file of files){
+  if(name){
    const l=document.createElement('link');
-   l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=file;
+   l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='scena/'+name+'.glb.gz?v=12';
    document.head.append(l);
   }
  })();
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/cesium@1.128.0/Build/Cesium/Cesium.js"></script>
-<script defer src="rajonas.js?v=ligonine13"></script>
-<script defer src="zemelapis.js?v=ligonine13b"></script>
+<script defer src="rajonas.js?v=kelme14"></script>
+<script defer src="zemelapis.js?v=kelme14"></script>
 <style>@media(min-width:1091px){#status{top:84px}}#status{pointer-events:none}</style>
 </head>
 <body>
@@ -41,7 +41,7 @@
 <option value="miestas">Kelmės miestas</option><option value="centras-1938">Centras · tarpukaris</option><option value="centras">Centras · dabar</option><option value="reljefas">Kelmės panorama</option>
 <optgroup label="Kelmė tarpukariu"><option value="centras-krazante-1938">Kražantės vingiai</option><option value="centras-raseiniu-tiltas-1938">Tiltas per Kražantę</option><option value="centras-vandens-malunas-1938">Senasis malūnas</option><option value="centras-kanalas-1938">Malūno kanalas</option><option value="centras-patvanka-1938">Malūno užtvanka</option><option value="centras-miesto-planas-1938">Miesto užstatymas</option><option value="centras-dvaro-kelias-1938">Nuo bažnyčios iki dvaro</option><option value="centras-slaitas-1938">Kelias į slėnį</option><option value="centras-uztvanka-1938">Vilbėno užtvanka</option><option value="centras-tiltas-1938">Tiltas į dvarą</option><option value="centras-vartai-1938">Dvaro alėja</option><option value="centras-vakarai-1938">Vakarinės sodybos</option><option value="centras-senkelis-1938">Vytauto gatvės namai</option><option value="centras-pietus-1938">Pietiniai kvartalai</option><option value="centras-rytai-1938">Vytauto gatvė · tarpukaris</option><option value="centras-bokstas-1938">Iš evangelikų bokšto</option><option value="evangeliku-1938">Evangelikų bažnyčia · tarpukaris</option><option value="centras-kraziu-1938">Kražių gatvė · tarpukaris</option><option value="kelme-1938">Katalikų bažnyčia · tarpukaris</option></optgroup>
 <optgroup id="shops" label="Parduotuvės ir gatvės"></optgroup>
-<optgroup label="Miesto pastatai"><option value="kelme">Kelmės bažnyčia</option><option value="savivaldybe">Savivaldybė</option><option value="evangeliku">Evangelikų reformatų bažnyčia</option><option value="kultura">Kultūros centras</option><option value="gimnazija">Gimnazija</option><option value="aukuras">„Aukuro“ mokykla</option><option value="sportas">Sporto centras</option><option value="bokstas">Vandens bokštas</option><option value="profesine">Profesinio rengimo centras</option><option value="malunas">Vandens malūnas</option><option value="ligonine">Ligoninė</option></optgroup>
+<optgroup label="Miesto pastatai"><option value="kelme">Kelmės bažnyčia</option><option value="savivaldybe">Savivaldybė</option><option value="evangeliku">Evangelikų reformatų bažnyčia</option><option value="kultura">Kultūros centras</option><option value="menu-mokykla">Menų mokykla</option><option value="sodra">„Sodra“</option><option value="gimnazija">Gimnazija</option><option value="aukuras">„Aukuro“ mokykla</option><option value="sportas">Sporto centras</option><option value="bokstas">Vandens bokštas</option><option value="profesine">Profesinio rengimo centras</option><option value="malunas">Vandens malūnas</option><option value="ligonine">Ligoninė</option></optgroup>
 <optgroup label="Kelmės krašto muziejus"><option value="parkas">Visas dvaro parkas</option><option value="rumai">Dvaro rūmai</option><option value="vartai">Dvaro vartai</option><option value="svirnas">Dvaro svirnas</option></optgroup>
 <option value="ansamblis">Tytuvėnai</option><option value="rajonas">Visas rajonas</option></select>
 <button id="options" title="Sluoksniai ir istorija" aria-label="Sluoksniai ir istorija"><svg viewBox="0 0 24 24"><path d="M3 7h11m4 0h3M3 17h3m4 0h11"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Laikas ir sluoksniai</span></button>
@@ -128,6 +128,8 @@
 <button data-view="savivaldybe">Kelmės rajono savivaldybė</button>
 <button data-view="evangeliku">Kelmės evangelikų reformatų bažnyčia</button>
 <button data-view="kultura">Kelmės kultūros centras ir Žemaitės viešoji biblioteka</button>
+<button data-view="menu-mokykla">Kelmės Algirdo Lipeikos menų mokykla</button>
+<button data-view="sodra">„Sodros“ Kelmės priimamasis</button>
 <button data-view="gimnazija">Kelmės Jono Graičiūno gimnazija</button>
 <button data-view="aukuras">Kelmės „Aukuro“ pagrindinė mokykla</button>
 <button data-view="sportas">Kelmės sporto centras</button>

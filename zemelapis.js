@@ -11,6 +11,8 @@ const stories={
  bokstas:["","Kooperacijos gatvėje virš aplinkinių stogų iškyla vandens bokštas. Viršutinį rezervuaro kraštą juosia metaliniai turėklai. Virš jų matyti antenos ir Lietuvos vėliava.","Vandens bokštuose rezervuaras iškeliamas aukštai, kad vanduo į tinklą galėtų tekėti veikiamas sunkio jėgos. Kuo didesnis aukščių skirtumas, tuo didesnis slėgis."],
  profesine:["Kelmės profesinio rengimo centras","Kelmėje šis pastatas daugeliui pažįstamas kaip profesinė mokykla. Centre bendrasis ugdymas derinamas su profesiniu mokymu.","Ilgajame keturių aukštų korpuse langai sudaro ištisines juostas. Iš kiemo pusės matyti, kaip jį su žemesniais pastatais jungia trumpesni korpusai."],
  malunas:["Kelmės vandens malūnas","Malūnas prie Kražantės minimas 1890 m. dvaro apraše. Ant mūrinio malūno pamato išlikusi 1892 m. data. Virš trijų aukštų mūro kyla stati dvišlaičio stogo pastogė.","Restauruotame malūne įrengta mažoji hidroelektrinė. Greta užtvankos einantis pėsčiųjų takas veda per tiltelį, nuo kurio atsiveria tvenkinys."],
+ "menu-mokykla":["","Kelmės Algirdo Lipeikos menų mokykloje vaikai ir jaunimas mokosi muzikos, dailės ir šokio. Mokyklos pagrindinis įėjimas atsiveria į Laisvės Gynėjų aikštę.","Priešais mokyklą takai veda į skverą. Tarp medžių ir suolų galima rasti muzikos tematikos skulptūras."],
+ sodra:["","Vytauto Didžiojo gatvėje veikia „Sodros“ Kelmės priimamasis. Čia gyventojai gali kreiptis dėl pensijų, išmokų ir socialinio draudimo.","Nuo gatvės matyti ilgas pastato fasadas ir į priekį išsikišusi jo dalis. Už pastato žemė leidžiasi į kiemą."],
  ligonine:["","Kelmės ligoninė įsikūrusi Nepriklausomybės gatvėje, netoli Kražantės. Iš gatvės pusės takas pro želdinius veda į kiemą tarp dviejų šoninių sparnų.","Kitoje pagrindinio korpuso pusėje yra priėmimo ir skubiosios medicinos pagalbos skyrius. Jo įėjimą lengva atpažinti iš ilgos stoginės virš privažiavimo."],
  "savivaldybe": [
   "Kelmės rajono savivaldybė",
@@ -583,6 +585,8 @@ const cityCameras={
  bokstas:[[0,0,27,42,-8,100],[0,0,26,306.7,15,69],[0,0,46,-36,-21,38],[0,0,35,0,-89.8,67]],
  profesine:[[-4,10,6,-34,-19,113],[0,-6,7,-1,-5,82],[0,18,6,136,-29,113],[-2,18,0,-1,-89.8,123]],
  malunas:[[3,0,5.3,42,-19,48],[3,-5,5.9,17,-6,39],[3,0,5,158,-22,46],[3,-3,0,17,-89.8,54]],
+ "menu-mokykla":[[17,-7,3,48,-31,83],[17.7,-1,4.35,67,-5,24],[18,6,3,222,-24,67],[18,-9,0,68.3,-89.8,130]],
+ sodra:[[22,-6,3,122,-24,87],[10,2,4.65,137,-9,22],[27,-7,4,-35,-27,84],[29,-6,0,-22,-89.8,110]],
  ligonine:[[11,-48,3,85,-38,278],[-1,1,6,134,-12,72],[-6,-28,3.55,56,-16,30],[15,-45,0,-45,-89.8,322]],
  savivaldybe:[[5,-9,4.8,107,-21,69],[6.2,-17.9,5.1,135,-6,42],[2,14,4,284,-25,93],[4,16,0,135,-89.8,99]],
  gimnazija:[[0,1,7,44,-21,85],[0,-6.8,8,72,-6,71],[0,9,7,304,-19,79],[0,4,0,72,-89.8,86]],
@@ -596,6 +600,8 @@ const buildings=[
  ["bokstas","Vandens bokštas","Kelmės vandens bokštas","Kooperacijos g. 1A",22.921284,55.627005,0,100,27,"Pasirinkite „Nuo gatvės“ ir apžiūrėkite, kaip betoninė atrama viršuje išplatėja į kūgį. Bokšto proporcijos įvertintos pagal gatvės panoramas. Matmenys ir antenų išdėstymas apytiksliai.","https://www.kelmesvanduo.lt/"],
  ["profesine","Profesinio rengimo centras","Kelmės profesinio rengimo centras","J. Janonio g. 11",22.92220652,55.62966162,-1,106,6.8,"Palyginkite senesnėse nuotraukose matomus plytų mūro plotus su šviesia modelio apdaila. Įėjimą dabar žymi aukšta žalia iškaba.","https://www.kprc.lt/"],
  ["malunas","Vandens malūnas","Kelmės vandens malūnas","B. Laucevičiaus g. 37A",22.94188857,55.62844115,17,51,5.9,"Nuo tvenkinio geriausiai matyti trys langų eilės ir aukštai virš žemės įrengtos medinės durys. Dešinėje prie mūro glaudžiasi žemesnis priestatas raudonu stogu.","https://www.infokelme.lt/lankytinos-vietos/kelmes-vandens-malunas/"],
+ ["menu-mokykla","Menų mokykla","Kelmės Algirdo Lipeikos menų mokykla","Laisvės Gynėjų a. 1",22.9340967,55.6305615,68.3,80,3,"Iš viršaus matyti, kaip takai jungia mokyklos įėjimą su aikšte. Kitoje pastato pusėje yra kiemas ir automobilių stovėjimo vietos.","https://www.kelmesmenas.lt/struktura-ir-kontaktine-informacija/kontaktai-ir-priimamasis/"],
+ ["sodra","„Sodra“","„Sodros“ Kelmės priimamasis","Vytauto Didžiojo g. 88",22.9367882,55.6314501,-22.1,87,3,"Pasukę vaizdą į kiemo pusę pamatysite už gatvės fasado pasislėpusį korpusą, privažiavimą ir želdinius.","https://sodra.lt/kontaktai/skyriai/panevezio-skyrius/klientu-aptarnavimo-skyriaus-kelmes-priimamasis?kam=gyventojams"],
  ["ligonine","Ligoninė","Kelmės ligoninė","Nepriklausomybės g. 2",22.94685602,55.63095777,-45.4,217,5.9,"Iš viršaus geriausiai matyti visas ligoninės kompleksas. Už pagrindinio U formos pastato išsidėstę žemesni korpusai, kuriuos jungia ilgas koridorius. Tarp jų driekiasi takai ir privažiavimai.","https://www.kelmesligonine.lt/struktura-ir-kontaktai/"],
  [
   "savivaldybe",
@@ -703,7 +709,7 @@ for(const [key,name,full,address,lon,lat,heading,range,z,description,source] of 
  if(cityCameras[key])nav.forEach(([id],i)=>{views[id]=cityCameras[key][i]});
  sites.push({key,name,full,address,lon,lat,heading,description,source,nav,file:key+'.glb'+(key==='bokstas'?'?v=kugis1':['aukuras','sportas','profesine','malunas','ligonine'].includes(key)?'?v=penki1':cityCameras[key]?'?v=miestas3':'')});
 }
-const town={key:'centras',name:'Miesto centras',full:'Kelmės centras tarpukariu',address:'Turgaus aikštė ir aplinkinės gatvės',lon:22.93297,lat:55.63079,heading:-23,file:'centras-dabar.glb?v=gatves7',
+const town={key:'centras',name:'Miesto centras',full:'Kelmės centras tarpukariu',address:'Turgaus aikštė ir aplinkinės gatvės',lon:22.93297,lat:55.63079,heading:-23,file:'centras-dabar.glb?v=kelme14',
  nav:[['centras','Panorama'],['centras-aikste','Aikštė'],['centras-vytauto','Vytauto g.'],['centras-sinagogos','Sinagogos'],['centras-krautuves','Krautuvės'],['centras-spauda','Kioskas'],['centras-planas','Planas'],['centras-bokstas','Iš bokšto'],['centras-sventorius','Šventorius'],['centras-kraziu','Kražių g.'],['centras-kataliku','Katalikų bažnyčia'],['centras-rytai','Vytauto gatvės tęsinys']],
  source:'https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/',
  description:'Gatvių kryptys ir pastatų išvaizda paremtos šaltiniais. Sklypų ribos, sinagogų vieta, spalvos, iškabos, medžiai ir turgaus įranga interpretuoti. Už modelio ribų matomas šiuolaikinis žemėlapis. Dabarties pastatų kontūrai ir gatvių trasos paimti iš „OpenStreetMap“. Fasadai tikslinti pagal gatvių panoramas ir nuotraukas. Nepavaizduotos pusės, pastatų aukščiai, eismo juostos ir želdiniai apytiksliai.'};
@@ -963,27 +969,25 @@ function updatePeriod(){
  if(site===town&&pastRequested&&(approaches.has(active)||['centras-bokstas','centras-rytai','centras-kraziu'].includes(active)))$('place').value=active+'-1938';
  syncViewLink();
  viewer.scene.shadowMap.enabled=historicCentre||site.key==='kultura'||!!paired[site.key]?.offset;
- if(baseTime)viewer.clock.currentTime=pastRequested||historicCentre||site.key==='kultura'||!!paired[site.key]?.offset?Cesium.JulianDate.fromIso8601(site.key==='evangeliku'||pastRequested?'2025-06-18T12:15:00Z':'2025-06-18T08:20:00Z'):Cesium.JulianDate.clone(baseTime);
+ if(baseTime){
+  const light=site.key==='sodra'?'16:10':site.key==='menu-mokykla'?'14:25':site.key==='ligonine'?'15:40':
+   site.key==='evangeliku'||pastRequested?'12:15':'08:20';
+  viewer.clock.currentTime=pastRequested||viewer.scene.shadowMap.enabled
+   ?Cesium.JulianDate.fromIso8601('2025-06-18T'+light+':00Z'):Cesium.JulianDate.clone(baseTime);
+ }
  if(viewer.scene.moon)viewer.scene.moon.show=site!==town;
  if(viewer.scene.skyBox)viewer.scene.skyBox.show=site!==town;
  viewer.scene.backgroundColor=site===town?Cesium.Color.fromCssColorString('#aec6d0'):Cesium.Color.BLACK;
  viewer.scene.requestRender();
 }
 // Self-contained web replicas. Original downloadable models remain available.
-const webCopies=new Set(['ligonine','sventorius','ansamblis','kelme','kelme1938','evangeliku','kultura','dvaras-1920','centras-1938','vilbenas-1938','sodybos-1938']);
+const webCopies=new Set(['menu-mokykla','sodra','ligonine','sventorius','ansamblis','kelme','kelme1938','evangeliku','kultura','dvaras-1920','centras-1938','vilbenas-1938','sodybos-1938']);
 async function modelSource(name,original){
  if(!webCopies.has(name)||!window.DecompressionStream)return {url:await original()};
  try{
-  const read=async file=>{
-   const res=await fetch('scena/'+file);
-   if(!res.ok)throw Error('HTTP '+res.status);
-   return res.arrayBuffer();
-  };
-  // The two parts form a single gzip stream. Its decompressed GLB matches the original.
-  const buffer=name==='ligonine'
-   ?await new Blob(await Promise.all([0,1].map(i=>read('ligonine-'+i+'.bin?v=13')))).arrayBuffer()
-   :await read(name+'.glb.gz?v=12');
-  const bytes=new Uint8Array(buffer);
+  const res=await fetch('scena/'+name+'.glb.gz?v=12');
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const bytes=new Uint8Array(await res.arrayBuffer());
   const gltf=bytes[0]===31?new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):bytes;
   const view=new DataView(gltf.buffer);
   if(view.getUint32(0,true)!==0x46546c67||view.getUint32(8,true)!==gltf.length)throw Error('GLB '+name);
@@ -1119,6 +1123,7 @@ function go(key,instant=false){
  }
  // Keep the camera inside the line of trees opposite the emergency entrance.
  if(key==='ligonine-kiemas')scale=Math.min(scale,1.14);
+ if(key==='menu-mokykla-fasadas'||key==='sodra-fasadas')scale=Math.min(scale,1.08);
  if(townEyes[key]){
   let [a,b,c,u,v,w]=townEyes[key];
   if(approaches.has(key)){
@@ -1213,7 +1218,7 @@ async function start(){
   C.Matrix4.multiplyByMatrix3(site.anchor,C.Matrix3.fromRotationZ(C.Math.toRadians(27)),site.anchor);
  }
  const far=new C.DistanceDisplayCondition(site.full?180:450,site.full?4800:1e7);
- const shift=site.key==='evangeliku'?[83,-44]:site.key==='sportas'?[-55,-30]:site.key==='profesine'?[53,21]:site.key==='ligonine'?[18,-30]:site.key==='vartai'?[-58,-23]:site.key==='rumai'?[52,20]:site.key==='svirnas'?[45,-36]:site.key==='kultura'?[-61,-20]:[0,-27];
+ const shift=site.key==='sodra'?[57,21]:site.key==='menu-mokykla'?[50,24]:site.key==='evangeliku'?[83,-44]:site.key==='sportas'?[-55,-30]:site.key==='profesine'?[53,21]:site.key==='ligonine'?[18,-30]:site.key==='vartai'?[-58,-23]:site.key==='rumai'?[52,20]:site.key==='svirnas'?[45,-36]:site.key==='kultura'?[-61,-20]:[0,-27];
  if(site.key==='parkas'||site===town)continue;
  site.marker=viewer.entities.add({position:origin,point:{pixelSize:15,color:C.Color.fromCssColorString('#ad4326'),outlineColor:C.Color.WHITE,outlineWidth:3,disableDepthTestDistance:Infinity,distanceDisplayCondition:far},label:{text:site.key==='kelme'?'Kelmė':site.name,font:'bold 13px sans-serif',showBackground:true,backgroundColor:C.Color.fromCssColorString('#143b33'),backgroundPadding:new C.Cartesian2(9,6),pixelOffset:new C.Cartesian2(...shift),distanceDisplayCondition:far,disableDepthTestDistance:Infinity}});
  }
@@ -1381,7 +1386,9 @@ async function fitEnsemble(parts){
 }
 // Original downloadable files and fallback when a web replica cannot be fetched.
 const paired={
- ligonine:{size:28581796,file:'kelmes-ligonine.glb',offset:[1.1,6.8,.225]},
+ 'menu-mokykla':{size:34108580,file:'kelmes-menu-mokykla.glb',offset:[.46,0,.98]},
+ sodra:{size:22855956,file:'kelmes-sodra.glb',offset:[0,0,.86]},
+ ligonine:{size:28581796,file:'kelmes-ligonine.glb',offset:[1.1,6.8,.075]},
  kelme1938:{size:34798316,file:'kelmes-baznycia-tarpukaris.glb'},
  evangeliku:{size:31717296,file:'kelmes-evangeliku-baznycia.glb'},
  kultura:{size:16630408,file:'kelmes-kulturos-centras.glb'}

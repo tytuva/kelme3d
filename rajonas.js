@@ -26,7 +26,7 @@ const district=(()=>{
   const u=e*.920505+n*.390731,v=n*.920505-e*.390731;
   if(distance<152)return town.base;
   for(const s of sites){
-   if(s===town||s.key==='evangeliku')continue;
+   if(s===town||s.key==='evangeliku'||s.key==='sodra'||s.key==='menu-mokykla')continue;
    if(Math.abs(x-s.lon)>.008||Math.abs(y-s.lat)>.004)continue;
    const d=Math.hypot((x-s.lon)*63000,(y-s.lat)*111300);
    if(d<s.pad+55){
@@ -41,18 +41,41 @@ const district=(()=>{
   }
   return h;
  }
- // Nepriklausomybės g. 2. Level only the new hospital grounds (local GLB metres).
- let hospital;
+ // Coordinates are in metres in the city-centre frame, also used to build gatves.glb.
+ // Blend the three GLB courtyards into the modern DEM only.
+ function courtyard(u,v,h){
+  let x,y,edge,level,blend;
+  if(u>710&&u<1010&&v> -540&&v< -180){
+   x=.92455*(u-812.57)+.38107*(v+324.63)-1.1;
+   y=.92455*(v+324.63)-.38107*(u-812.57)-6.8;
+   edge=Math.max(-62-x,x-95,-142-y,y-52);
+   level=-9.2;blend=24;
+  }else if(u>199&&u<375&&v> -95&&v<40){
+   x=.99988*(u-250.13)-.01571*(v+26.36);
+   y=.99988*(v+26.36)+.01571*(u-250.13);
+   edge=Math.max(-13-x,x-78,-27-y,y-15.5);
+   const rear=Math.min(1,Math.max(0,(8-y)/23));
+   const drop=.018*Math.max(0,x-14)+.00092*Math.max(0,x-36)**2;
+   level=-.73-drop-rear*(1.22+.012*Math.max(0,x))-.034*Math.max(0,-15-y);
+   level+=Math.min(.33,Math.max(0,(x-41)*.021));
+   blend=30;
+  }else if(u>0&&u<100&&v> -130&&v< -24){
+   x=-.02269*(u-55.4)-.99974*(v+51.15)-.46;
+   y=.99974*(u-55.4)-.02269*(v+51.15);
+   edge=Math.max(-11-x,x-48.6,-44.2-y,y-23.5);
+   level=-Math.max(0,Math.min(1,y*.11))-.00068*Math.max(0,-y-10)**2-Math.min(.85,.082*Math.max(0,x-36));
+   // Extra fall at the southern end of the school square, beside the pavement.
+   level-=Math.min(.35,Math.max(0,(x-34)*.052))*Math.min(1,Math.max(0,(16-y)*.13));
+   blend=8+Math.min(11,Math.max(0,x-39));
+  }else return h;
+  const t=Math.min(1,Math.max(0,(edge-2)/blend));
+  return level+(h-level)*t*t*(3-2*t);
+ }
  function todayHeight(x,y){
   const h=height(x,y);
-  if(!hospital||!dem)return h;
-  const e=(x-hospital.lon)*63000,n=(y-hospital.lat)*111300;
-  if(Math.abs(e)>205||Math.abs(n)>205)return h;
-  const u=.70215*e+.71203*n-1.1,v=.70215*n-.71203*e-6.8;
-  const edge=Math.max(-62-u,u-95,-142-v,v-52);
-  if(edge>=26)return h;
-  const t=Math.max(0,(edge-2)/24);
-  return hospital.base+(h-hospital.base)*t*t*(3-2*t);
+  if(!dem||x<22.932||x>22.951||y<55.628||y>55.633)return h;
+  const e=(x-town.lon)*63000,n=(y-town.lat)*111300;
+  return town.base+courtyard(e*.920505+n*.390731,n*.920505-e*.390731,h-town.base);
  }
  let modernSurface,oldSurface;
  function epoch(old){
@@ -74,7 +97,7 @@ const district=(()=>{
   return h-7.9*Math.max(0,Math.min(1,d/12));
  }
  async function terrain(v,list){
-  viewer=v;sites=list;hospital=list.find(s=>s.key==='ligonine');
+  viewer=v;sites=list;
   try{
    dem=new Int16Array(await data('reljefas'));
    if(dem.length!==2401*1801)throw Error('DEM');
@@ -101,7 +124,7 @@ const district=(()=>{
   }catch(e){dem=null;console.error(e);$('demStatus').textContent='Reljefo įkelti nepavyko. Rodomas lygus paviršius.'}
  }
  // OSM coordinates are stored as millionths of a degree relative to 22°E, 55°N.
- const detailed=new Set([180707793,181298326,181298328,181298331,224942361,224942380,386447028,182533382,182559859,182559940,182560240,182560344,182560389,182560844,182561041,182563411,182563412,182566199,182566201,182566202,183472331,183474540,183474543,183474720,183476830,183476831,183477641,220443856,224498852,224498922,224499042,224842577,224842641,224842677,224842696,224842704,224842720,224842723,224842734,224842740,224842816,224842856,224842918,224842927,224940149,224940237,224985723,224985727,224985735,224985745,224985790,224985804,224985816,224985821,224985830,224985835,224985838,224985841,224985847,224985859,224985862,260286087,260723415,260723416,260723417,418125476,783588618,783588619,1288420395]);
+ const detailed=new Set([180706194,180707793,181298326,181298328,181298331,224942361,224942380,386447028,182533382,182559859,182559940,182560240,182560344,182560389,182560844,182561041,182563411,182563412,182566199,182566201,182566202,183472331,183474540,183474543,183474720,183476830,183476831,183477641,220443856,224498852,224498922,224499042,224842577,224842641,224842677,224842696,224842704,224842720,224842723,224842734,224842740,224842816,224842856,224842918,224842927,224940149,224940237,224985723,224985727,224985735,224985745,224985790,224985804,224985816,224985821,224985830,224985835,224985838,224985841,224985847,224985859,224985862,260286087,260723415,260723416,260723417,418125476,783588618,783588619,1288420395]);
  function group(rows){
   const cells=new Map();
   for(const row of rows){
@@ -109,7 +132,7 @@ const district=(()=>{
    const pts=[];
    for(let i=3;i<row.length;i+=2)pts.push([22+row[i]/1e6,55+row[i+1]/1e6]);
    const x=pts.reduce((a,p)=>a+p[0],0)/pts.length,y=pts.reduce((a,p)=>a+p[1],0)/pts.length;
-   if(sites.some(s=>Math.hypot((x-s.lon)*63000,(y-s.lat)*111300)<({centras:0,evangeliku:25,ansamblis:95,kelme:74,parkas:182,rumai:45,vartai:26,svirnas:31,bokstas:15,malunas:23}[s.key]||45)))continue;
+   if(sites.some(s=>Math.hypot((x-s.lon)*63000,(y-s.lat)*111300)<({centras:0,'menu-mokykla':1,sodra:1,evangeliku:25,ansamblis:95,kelme:74,parkas:182,rumai:45,vartai:26,svirnas:31,bokstas:15,malunas:23}[s.key]||45)))continue;
    const a=Math.floor(x*150),b=Math.floor(y*260),key=a+':'+b;
    if(!cells.has(key))cells.set(key,{center:V.fromDegrees((a+.5)/150,(b+.5)/260,raw(x,y)),rows:[]});
    cells.get(key).rows.push({pts,id:row[0],roof:row[1]/10,guess:row[2],base:todayHeight(x,y)});
@@ -185,7 +208,7 @@ const district=(()=>{
    streetModel=null;streetLoading=false;$('streets').checked=false;
    showStatus('Gatvių įkelti nepavyko. Sluoksnį galite įjungti iš naujo.',4500);
   };
-  C.Model.fromGltfAsync({url:'gatves.glb?v=gatves7',modelMatrix:town.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:false,shadows:C.ShadowMode.RECEIVE_ONLY,lightColor:new V(2.07,2.04,2.01)}).then(m=>{
+  C.Model.fromGltfAsync({url:'gatves.glb?v=kelme14',modelMatrix:town.anchor,forwardAxis:C.Axis.X,upAxis:C.Axis.Y,allowPicking:false,shadows:C.ShadowMode.RECEIVE_ONLY,lightColor:new V(2.07,2.04,2.01)}).then(m=>{
    m.errorEvent.addEventListener(fail);m.show=!historicTownRequested()&&$('streets').checked;streetModel=viewer.scene.primitives.add(m);viewer.scene.requestRender();
   }).catch(fail);
  }
@@ -207,6 +230,7 @@ const district=(()=>{
   // Prioritize the selected object and nearby buildings inside the camera frustum.
   const camera=viewer.camera,frustum=camera.frustum.computeCullingVolume(eye,camera.directionWC,camera.upWC);
   const upcoming=[];
+  const closeUp=site?.origin&&paired[site.key]?.offset&&V.distance(eye,site.origin)<395;
   let pending=sites.filter(s=>s.loading).length;
   for(const s of sites){
    const d=V.distance(eye,s.origin),show=(!(historicTownRequested()||estatePast())||s.key==='evangeliku')&&((pastRequested&&s.key==='evangeliku')||d<(active==='reljefas'?2800:s.key==='ansamblis'?2400:1600));
@@ -219,7 +243,7 @@ const district=(()=>{
     if(show&&!pastRequested&&!s.yard)loadModernYard(s);
     if(s.yard)s.yard.show=show&&!pastRequested;
    }
-   if(s.marker)s.marker.show=site!==town&&active!=='parkas-tvenkiniai'&&!(historicTownRequested()||estatePast())&&active!=='reljefas'&&$('comparison').hidden;
+   if(s.marker)s.marker.show=!closeUp&&site!==town&&active!=='parkas-tvenkiniai'&&!(historicTownRequested()||estatePast())&&active!=='reljefas'&&$('comparison').hidden;
   }
   upcoming.sort((a,b)=>a.d-b.d);
   for(const {s} of upcoming){
