@@ -126,9 +126,9 @@ Miesto ir slėnio vaizdas apie 1938 m. sujungtas su ankstesniu dvaro modeliu api
 
 - [Vietos ir keliai](data/tarpukaris.json) pateikti vietinėje centro koordinačių sistemoje. X ašis nukreipta 23° į šiaurę nuo rytų, Y ašis – 23° į vakarus nuo šiaurės. Kampai matuojami laipsniais nuo X ašies prieš laikrodžio rodyklę. Kelių pavadinimai aprašomieji. Orientuojantis naudotas ir dabartinis © OpenStreetMap žemėlapis.
 - [1944-12-22 skrydis GX-1292-SD](https://tiles.arcgis.com/tiles/JsmgSi5uHprzmR5k/arcgis/rest/services/RasterGX_1292_SD_package/MapServer) padėjo įvertinti stogų ir kiemų vietas (GX, 220). Karo laikų aerofotografija neatspindi viso ankstesnio užstatymo.
-- [Archyviniai planai](https://dingonerandu.blogspot.com/p/kelme-town-layout-1939.html) apima nedatuotą planą su pastatų kontūrais (P, 84) bei 1939 m. sklypų planą. Likusios 67 vietos (S) numanomos pagal sklypus, gatves ir kaimyninį užstatymą. Visų grupių koordinatės apytikslės. Šaltinio kodas žymi vietos parinkimo pagrindą, o ne patvirtintą pastato datą ar paskirtį.
+- [Archyviniai planai](https://dingonerandu.blogspot.com/p/kelme-town-layout-1939.html) apima nedatuotą planą su pastatų kontūrais (P, 84) bei 1939 m. sklypų planą. Likusios 75 vietos (S) numanomos pagal sklypus, gatves ir kaimyninį užstatymą. Visų grupių koordinatės apytikslės. Šaltinio kodas žymi vietos parinkimo pagrindą, o ne patvirtintą pastato datą ar paskirtį.
 - [1939 m. Kražiai–Kelmė](https://elibrary.mab.lt/handle/1/21476) ir [ankstesni žemėlapiai](https://dingonerandu.blogspot.com/p/kelme-maps.html) padėjo nustatyti kelių kryptis. [Žemaitės viešosios bibliotekos fotografijos](https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/) padėjo atkurti užtvanką, krantus, vartų prieigas ir augmeniją. Palyginimo rakursai apytiksliai.
-- sodybos-1938.glb apima 249 gyvenamųjų namų ir 122 ūkinių pastatų interpretacijas. vilbenas-1938.glb apima kelius, slėnio reljefą, vandenį, želdinius ir aplinkos detales. Už modeliuotų plotų ir tarp sklypų lieka dabartinė ortofotografija.
+- sodybos-1938.glb apima 249 gyvenamųjų namų ir 130 ūkinių pastatų interpretacijas. vilbenas-1938.glb apima kelius, slėnio reljefą, vandenį, želdinius ir aplinkos detales. Tarpukario režimu dabartinė ortofotografija paslepiama.
 
 ## Kražantė ir mediniai namai
 
@@ -149,3 +149,13 @@ Miesto ir slėnio vaizdas apie 1938 m. sujungtas su ankstesniu dvaro modeliu api
 - Kataloge **scena** laikomos žemėlapiui paruoštos GLB kopijos. Naršyklė išpakuoja gzip, o CesiumJS dekoduoja Draco geometriją. Medžiai ir žolių kuokštai naudoja EXT_mesh_gpu_instancing. Originalių objektų atsisiuntimo nuorodos išsaugotos.
 - Evangelikų bažnyčios pastatas naudojamas abiem laikotarpiams. Dabartinis šventorius, laikrodis ir lentos įkeliami atskirai tik dabarties režimu. Pirmiausia siunčiamas nuorodoje pasirinktas objektas ir reljefas. Dabarties modelių eilėje pirmenybė teikiama matomiems ir artimiems objektams.
 - Keičiant pagrindinius GLB reikėtų atnaujinti ir atitinkamas kopijas kataloge **scena**. Modelių koordinačių sistemos sutampa su atitinkamų objektų žemėlapio koordinačių sistemomis. Failai su galūne .glb.gz išskleidžiami į standartinius GLB.
+
+## Vytauto gatvė nuo Šaulių namų iki turgaus
+
+[Šaulių namų aplinka](https://tytuva.github.io/kelme3d/?v=kelme16#centras-sauliu-gatve-1938) · [Vytauto gatvė](https://tytuva.github.io/kelme3d/?v=kelme16#centras-senkelis-1938) · [Kiemai](https://tytuva.github.io/kelme3d/?v=kelme16#centras-kiemai-1938) · [Krautuvės](https://tytuva.github.io/kelme3d/?v=kelme16#centras-prie-turgaus-1938) · [Turgaus aikštė](https://tytuva.github.io/kelme3d/?v=kelme16#centras-aikste-1938)
+
+Šioje atkarpoje 19 gatvės ir kiemų namų bei 9 ūkiniai pastatai modeliuoti iš naujo. Iš jų 18 pakeitė ankstesnius pastatus, o 10 papildė kvartalus. Šaulių namų modelis vaizduoja pastatą apie 1935 m. Aplinkinės gatvės interpretacija paremta vėlyvojo tarpukario medžiaga.
+
+- [Žemaitės viešosios bibliotekos fotografijų rinkinys](https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/) padėjo atkurti užstatymo ritmą, stogų formas, pėsčiųjų juostas, laidų stulpus ir medžių apsaugas. [1939 m. gatvės vaizdo palyginimas](https://tytuva.github.io/kelme3d/?v=kelme16#centras-foto-5-1938) rodo apytikslę kryptį. Modelyje parinkta vasara. Eitynių dalyviai ir jų tiksli vieta neatkurti.
+- [Šaulių namų fasadas](https://www.kelmeszemaitesvb.lt/uploads/images/Kelmei%20530%20nuotraukos/025.png) ir [įėjimas](https://www.kelmeszemaitesvb.lt/uploads/images/Kelmei%20530%20nuotraukos/024.png) lyginami [pastato kortelėje](https://tytuva.github.io/kelme3d/?v=kelme16#sauliu-namai). Trečioji fotografija yra ankstesnė, iš LCVA rinkinio A030-P022.
+- 1938 m. braižytas sklypų planas (LCVA F. 1250, ap. 4, b. 9/312.2) ir 1944 m. GX-1292-SD aerofotografija leidžia palyginti gatvių išsišakojimus ir sklypų kryptis. 1944 m. tarpai tarp stogų negali patvirtinti, kad iki karo ten nebuvo namų. Iš 28 modeliuotų pastatų trys išlaiko aerofotografijos orientyrus (GX), kitų 25 vietos numanomos (S). Paspaudus namą matomas vietos šaltinis. Fasadai, tvorų raštai, augalai, dangos, vežimai ir žmonės yra interpretacija.

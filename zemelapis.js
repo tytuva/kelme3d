@@ -5,6 +5,8 @@ function showStatus(text,time=0){
  clearTimeout(timer);$('status').textContent=text;$('status').hidden=!text;
  if(time)timer=setTimeout(()=>showStatus(''),time);
 }
+const hallPhoto='https://www.kelmeszemaitesvb.lt/uploads/images/Kelmei%20530%20nuotraukos/';
+const libraryPhoto=(caption,file)=>[caption,hallPhoto+file,'Kelmės Žemaitės viešoji biblioteka','https://www.kelmeszemaitesvb.lt/kelme-senose-fotografijose/'];
 const hallArchive='https://virtualios-parodos.archyvai.lt/lt/virtualios-parodos-itraukios-istorijos/34/vladui-putvinskiui-putviui-150/exh-353/vladas-putvinskis-lietuvos-sauliu-sajungos-ikurejas/case-1934';
 const stories={
  "sauliu-namai":["","Šaulių namai Kelmėje atidaryti 1932 m. rugsėjo 18 d. Tais pačiais metais pastate įsikūrė ir progimnazija.","Vėliau namai pavadinti Vlado Putvinskio vardu. 1936 m. čia įkurtas jo muziejus. Šiandien pastate dirba Kelmės rajono savivaldybės administracija."],
@@ -58,7 +60,7 @@ const stories={
  ]
 };
 const albums={
- "sauliu-namai":[["Būsimieji Šaulių namai · 1928–1930 m.","https://virtualios-parodos.archyvai.lt/data/public/thumbnails/2023/10/resize_1920x1080_14.-a030-p022.jpg","Lietuvos centrinis valstybės archyvas · A030-P022",hallArchive]],
+ "sauliu-namai":[libraryPhoto('Šaulių namai nuo gatvės','025.png'),libraryPhoto('Prie Šaulių namų įėjimo','024.png'),["Būsimieji Šaulių namai · 1928–1930 m.","https://virtualios-parodos.archyvai.lt/data/public/thumbnails/2023/10/resize_1920x1080_14.-a030-p022.jpg","Lietuvos centrinis valstybės archyvas · A030-P022",hallArchive]],
  sportas:[["Sporto centras ir aikštė","https://www.kelmesc.lt/uploads/_CGSmartImage/1716703099_0_photo_1-d8a60cae6d623e4ae9dd34b6e78e9a74.jpg","Kelmės sporto centras","https://www.kelmesc.lt/"],["Fasado detalė ir įėjimas","https://www.kelmesc.lt/uploads/_CGSmartImage/1716701874_0_photo_1-d85c1415b20684ed407657004609cccd.jpg","Kelmės sporto centras","https://www.kelmesc.lt/"]],
  profesine:[["Mokyklos fasadas prieš apdailos pakeitimą","foto/profesine-1.jpg","Vilensija","https://commons.wikimedia.org/wiki/File:Kelm%C4%97%2C_profesinio_rengimo_centras_1.JPG","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],["Šoninis korpusas ir kiemas","foto/profesine-2.jpg","Vilensija","https://commons.wikimedia.org/wiki/File:Kelm%C4%97%2C_profesinio_rengimo_centras_2.JPG","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"]],
  malunas:[["Malūnas nuo tvenkinio","https://www.infokelme.lt/data/tourism_objects/large/img_1208.jpg","Kelmės turizmo informacijos centras","https://www.infokelme.lt/lankytinos-vietos/kelmes-vandens-malunas/"],["Priestatas ir tiltelis","https://photos.trip.lt/2cd9864e-2aa0-4cc0-b19e-9e79ccc7b1cb/3840x2160?crop=true","Trip.lt","https://trip.lt/place/kelmes-senasis-vandens-malunas"]],
@@ -310,7 +312,7 @@ const townArchive=[
  ['036.png','Turgaus aikštė · XX a. pradžia','aikste',[8,-65,2.15,21,18,2.93,45,818/502]],
  ['023.png','Pagrindinė aikštė · XX a. pirmoji pusė','aikste',[7,4,6.6,7,-75,5.85,58,720/519]],
  ['010.png','Spaudos kioskas · apie 1937 m.','spauda',[55.8,-1.7,1.68,50.2,9.3,2.72,59,646/450]],
- ['009.png','Vytauto gatvė · 1939 m.','vytauto',[-93,-39,8,-20,2,2,55,640/433]],
+ ['009.png','Vytauto gatvė · 1939 m.','vytauto',[-271.57,-115.33,10.05,-214.84,-66.2,6.6,52,1.4780600461893765]],
  ['016.jpg','Krautuvės žydų kvartale','krautuves',[25.92,12,1.7,25.9,32,4.45,34,450/718]],
  ['020.jpg','Turgaus aikštės fragmentas','aikste',[11,-27.5,2.2,32,-48,3.73,58,711/451]],
  ['022.png','Pagrindinė gatvė','vytauto',[-54,-21,2.1,-13,1.9,3.64,53,640/410]],
@@ -337,7 +339,7 @@ const photoViews={
  profesine:[[-44,-29,2,-9,-3,7.3,78,1.5],[63,-26,2,22,10,7,68,1.5]],
  malunas:[[-24,-45,2,3,0,5,45,1.5],[25,-27,2,4,0,6.1,62,1.78]],
  ligonine:[[-36,-50,2,-2,-18,5.3,69,1.56],[-34,-57,1.9,-11,-17,5.6,57,1.66]],
- "sauliu-namai":[[-29,-16.7,2,-10,1.2,4.97,59,1.6]],
+ "sauliu-namai":[[.4,-31,2,0,0,5.25,49,1.59],[.5,-17,1.94,.45,0,4.52,44,1.5],[-29,-16.7,2,-10,1.2,4.97,59,1.6]],
  savivaldybe:[[27.8,-31,2.2,.5,2,5.2,55,1.33],[17.8,-33,2,-6.2,3,4.6,63,1.66]],
  aukuras:[[-101,-5,2,-28,7.8,6.7,61,1.44],[-53,29,2.15,-29,12,5.2,70,2.1]],
  gimnazija:[[-37,-46,2,-8,-5,7.75,61,1.33],[40,-19,1.9,23,-4,8.2,80,1.375],[44,39,2,7,10,7.86,65,1.42]],
@@ -420,7 +422,7 @@ function closeComparison(){
 function openPhotos(){
  if(albumKey!==displayedKey()){albumKey=displayedKey();slide=0}
  if(site===town&&$('comparison').hidden&&lastTownView!==active){
-  slide=Math.max(0,townArchive.findIndex(row=>'centras-'+row[2]===active));
+  slide=onVytautas(active)?4:Math.max(0,townArchive.findIndex(row=>'centras-'+row[2]===active));
   lastTownView=active;
  }
  closeComparison();
@@ -525,6 +527,7 @@ function panel(mode){
   $('buildingName').textContent=hall?'Kelmės Šaulių namai':site.full;
   $('buildingAddress').textContent=site.address;
   const [title,first,second]=stories[displayedKey()];
+  $('vytautasLinks').hidden=!hall&&!(site===town&&pastRequested);
   $('historyOne').textContent=first;
   $('historyTwo').textContent=second;
   $('description').textContent=site.description;
@@ -535,7 +538,7 @@ function panel(mode){
   $('reference').href=site.source;
   $('reference').textContent=site.key==='evangeliku'?'Kelmės turizmo informacijos centras ↗':site.key==='malunas'?'Turizmo informacija ↗':site.key==='bokstas'?'Kelmės vanduo ↗':'Įstaigos informacija ↗';
   if(hall){
-   $('description').textContent='Modelis vaizduoja pastatą apie 1935 m. Archyvo nuotrauka daryta keleriais metais anksčiau, dar prieš atidarant Šaulių namus. Pasirinkę „Dabar“ galite palyginti, kaip pasikeitė stogas, langai ir kiemas.';
+   $('description').textContent='Modelis vaizduoja pastatą apie 1935 m. Trečioje nuotraukoje pastatas matomas dar prieš atidarant Šaulių namus. Pasirinkę „Dabar“ galite palyginti, kaip pasikeitė stogas, langai ir kiemas.';
    $('reference').href=hallArchive;
    $('reference').textContent='Lietuvos valstybės archyvų paroda ↗';
   }
@@ -575,7 +578,7 @@ $('share').onclick=async()=>{
   else{await navigator.clipboard.writeText(url);showStatus('Nuoroda nukopijuota',2400)}
  }catch(e){if(e.name!=='AbortError')prompt('Nukopijuokite nuorodą',url)}
 };
-document.querySelectorAll('#reformedLinks a, #millLinks a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.hash.slice(1))});
+document.querySelectorAll('#vytautasLinks a, #reformedLinks a, #millLinks a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.hash.slice(1))});
 $('estateLinks').querySelectorAll('a[href^="#"]').forEach(link=>link.onclick=e=>{e.preventDefault();go(link.hash.slice(1))});
 const sites=[{name:'Tytuvėnai',lon:23.20048571,lat:55.59688034,key:'ansamblis'},
  {name:'Kelmė',lon:22.9322809,lat:55.63362261,key:'kelme'}];
@@ -827,8 +830,11 @@ const townEyes={
  'centras-krautuves':[25.88,10,2.4,25.9,42,3.5],
  'centras-spauda':[55,-2,2.25,45,11,2.85]};
 const approaches=new Map();
+const vytautas=['centras-sauliu-gatve','centras-senkelis','centras-kiemai','centras-prie-turgaus'];
+const onVytautas=key=>vytautas.includes(key);
 const banks=new Set(["centras-krazante","centras-raseiniu-tiltas","centras-vandens-malunas","centras-kanalas","centras-patvanka"]);
 function approachCaption(key){
+ if(onVytautas(key))return key==='centras-kiemai'?'Paspauskite namą, kad pamatytumėte vietos šaltinį.':'Vytauto gatvė · kelias į turgų';
  if(banks.has(key))return 'Kražantė · pietinis miesto pakraštys';
  if(['centras-vakarai','centras-pietus','centras-senkelis'].includes(key))return 'Paspauskite namą, kad sužinotumėte jo vietos šaltinį.';
  return 'Miesto rekonstrukcija · dvaras apie 1920 m.';
@@ -845,7 +851,10 @@ for(const [suffix,label,pose] of [["miesto-planas","Miesto užstatymas",[165,-17
  ["tiltas","Tiltas į dvarą",[433,580,26,537,644,-3]],
  ["vartai","Dvaro alėja",[574,663,6,604,682,6]],
  ["vakarai","Vakarinės sodybos",[-366,553,-5.7,-348,573,-9.6]],
- ["senkelis","Vytauto gatvės namai",[-253,-96,8.5,-207,-80,7.65]],
+ ["sauliu-gatve","Nuo Šaulių namų",[-335.28,-109.8,40,-262.25,-114.37,4]],
+ ["senkelis","Vytauto gatvė",[-273.14,-111.44,8.35,-215.84,-79.76,7.85]],
+ ["kiemai","Gatvės kiemai",[-224.06,-54.07,30,-178.32,-71.18,4]],
+ ["prie-turgaus","Prie turgaus",[-117.52,-40.15,6.1,-61.63,-23.64,3.8]],
  ["pietus","Pietiniai kvartalai",[488,-429,75,335,-274,-5]]]){
  const id='centras-'+suffix;
  approaches.set(id,label);town.nav.push([id,label]);townEyes[id]=pose;
@@ -901,15 +910,15 @@ function layer(street){
 }
 let pastRequested=false,baseTime;
 const periods={manor:{year:'1920',label:'Apie 1920 m.',url:'dvaras-1920.glb'},town:{year:'1938',label:'Tarpukaris',url:'centras-1938.glb?v=kelme11'}};
-periods.land={url:'vilbenas-1938.glb?v=kelme15'};
-periods.homes={url:'sodybos-1938.glb?v=kelme15'};
+periods.land={url:'vilbenas-1938.glb?v=kelme16'};
+periods.homes={url:'sodybos-1938.glb?v=kelme16'};
 periods.hall={url:'sauliu-namai.glb'};
 let plotData;
 async function describePlot(point){
  if(!point)return;
  const C=Cesium,loc=C.Matrix4.multiplyByPoint(C.Matrix4.inverseTransformation(town.anchor,new C.Matrix4()),point,new C.Cartesian3());
  try{
-  plotData??=fetch('data/tarpukaris.json?v=kelme15').then(r=>r.json());
+  plotData??=fetch('data/tarpukaris.json?v=kelme16').then(r=>r.json());
   const {homes}=await plotData;
   if(!pastRequested)return;
   let best=Infinity,plot;
@@ -918,7 +927,10 @@ async function describePlot(point){
    const dist=Math.hypot(Math.max(0,Math.abs(u*Math.cos(t)+v*Math.sin(t))-w/2),Math.max(0,Math.abs(v*Math.cos(t)-u*Math.sin(t))-d/2));
    if(dist<best){best=dist;plot=row}
   }
-  if(best>3)return;
+  if(best>3){
+   if(onVytautas(active))showStatus('Gatvės plotis, grindinys, tvoros ir želdiniai atkurti apytiksliai pagal planus ir senas nuotraukas.',5200);
+   return;
+  }
   const source={GX:'pagal 1944 m. aerofotografiją',P:'pagal nedatuotą archyvinį planą',S:'spėjama pagal sklypus ir gatves'};
   showStatus((plot[5]?'Ūkinis pastatas':'Gyvenamasis namas')+' · apytikslė vieta '+source[plot[6]]+'. Išvaizda ir paskirtis numanomos.',7000);
  }catch(e){plotData=null;showStatus('Vietos duomenų nepavyko įkelti.',3500)}
@@ -985,10 +997,15 @@ function updatePeriod(){
   $('title').textContent=townTitle(active);
   $('subtitle').textContent=approachCaption(active);
   const south=banks.has(active)||['centras-miesto-planas','centras-pietus'].includes(active);
-  const nav=south?['centras-1938','centras-krazante-1938','centras-raseiniu-tiltas-1938','centras-vandens-malunas-1938']:['centras-1938','centras-miesto-planas-1938','centras-uztvanka-1938','parkas-1920'];
+  const nav=onVytautas(active)?[
+   ['centras-sauliu-gatve-1938','Šaulių namai'],
+   ['centras-senkelis-1938','Gatvė'],
+   ['centras-kiemai-1938','Kiemai'],
+   active==='centras-prie-turgaus'?['centras-aikste-1938','Aikštė →']:['centras-prie-turgaus-1938','Krautuvės']
+  ]:south?['centras-1938','centras-krazante-1938','centras-raseiniu-tiltas-1938','centras-vandens-malunas-1938']:['centras-1938','centras-miesto-planas-1938','centras-uztvanka-1938','parkas-1920'];
   buttons.forEach((b,i)=>{
-   b.dataset.view=nav[i];b.textContent=(south?['Centras','Kražantė','Tiltas','Malūnas']:['Centras','Miestas','Užtvanka','Dvaras'])[i];
-   b.setAttribute('aria-current',String(nav[i]===active+'-1938'));
+   if(onVytautas(active)){[b.dataset.view,b.textContent]=nav[i]}else{b.dataset.view=nav[i];b.textContent=(south?['Centras','Kražantė','Tiltas','Malūnas']:['Centras','Miestas','Užtvanka','Dvaras'])[i]}
+   b.setAttribute('aria-current',String(b.dataset.view===active+'-1938'));
   });
  }
  else if(site===town&&streetViews[active]){ $('era').hidden=true;$('title').textContent=townTitle(active);$('subtitle').textContent=streetViews[active][1];$('place').value=active }
@@ -1012,7 +1029,7 @@ const webCopies=new Set(['savivaldybe','sauliu-namai','menu-mokykla','sodra','li
 async function modelSource(name,original){
  if(!webCopies.has(name)||!window.DecompressionStream)return {url:await original()};
  try{
-  const version=name==='sodybos-1938'||name==='vilbenas-1938'?15:12;
+  const version=name==='sodybos-1938'||name==='vilbenas-1938'?16:12;
   const res=await fetch('scena/'+name+'.glb.gz?v='+version);
   if(!res.ok)throw Error('HTTP '+res.status);
   const bytes=new Uint8Array(await res.arrayBuffer());
@@ -1049,7 +1066,8 @@ async function period(on){
  if((site===town||site.key==='malunas'||site.key==='savivaldybe'||isManor(site))&&!pastRequested&&era)loadSite(site);
  if(pastRequested){if(site.key==='kelme')historicChurch();if(site.key==='kelme'&&!era.church?.ready)showStatus('Įkeliama tarpukario bažnyčia…')}else if(site.key==='kelme'&&era===periods.town)loadSite(site);
  if(pastRequested){
-  const south=site.key==='malunas'||banks.has(active)||/uztvanka|dvaro-kelias/.test(active);
+  const south=site.key==='malunas'||onVytautas(active)||banks.has(active)||/uztvanka|dvaro-kelias/.test(active);
+  if(onVytautas(active)){loadHistorical(periods.homes);loadHistorical(periods.hall)}
   if(site.key==='savivaldybe'){
    if(!periods.hall.model?.ready)showStatus('Įkeliami Šaulių namai…');
    loadHistorical(periods.hall);
@@ -1112,7 +1130,7 @@ async function loadHistorical(era){
    if(hall&&site.key==='savivaldybe'&&pastRequested)showStatus('');
    if(site===town&&pastRequested){
     const primary=banks.has(active)||/uztvanka|dvaro-kelias/.test(active)?periods.land:periods.town;
-    if(primary.model?.ready)showStatus('');
+    if(primary.model?.ready&&(!onVytautas(active)||periods.homes.model?.ready&&periods.hall.model?.ready))showStatus('');
    }
    updatePeriod();
   });
@@ -1188,8 +1206,8 @@ function go(key,instant=false){
   let [a,b,c,u,v,w]=townEyes[key];
   if(approaches.has(key)){
    const aspect=viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight;
-   const f=Math.min(1.75,Math.max(1,.92/aspect,aspect/1.94));
-   if(key==='centras-miesto-planas'||key==='centras-krazante'){
+   const f=Math.min(onVytautas(key)?1.34:1.75,Math.max(1,.92/aspect,aspect/1.94));
+   if(key==='centras-miesto-planas'||key==='centras-krazante'||key==='centras-sauliu-gatve'||key==='centras-kiemai'){
     a=u+(a-u)*f;b=v+(b-v)*f;c=w+(c-w)*f;
    }else if(banks.has(key)&&aspect<1){
     a=u+(a-u)*f;b=v+(b-v)*f;c=w+(c-w)*f;w-=2;
