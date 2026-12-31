@@ -49,9 +49,14 @@ const district=(()=>{
  // Only beneath the historical pond and stream mesh, leave room for the spillway.
  function pastHeight(x,y){
   const h=height(x,y);
-  if(x<22.934||x>22.947||y<55.634||y>55.640)return h;
+  if(x<22.932||x>22.960||y<55.618||y>55.641)return h;
   const e=(x-town.lon)*63000,n=(y-town.lat)*111300;
   const u=e*.920505+n*.390731,v=n*.920505-e*.390731;
+  // Lower only inside the custom floodplain. Keep both DEM providers identical outside it.
+  if(v<0){
+   const edge=Math.min(u-56,1080-u,v+1368,-224-v);
+   return h-16*Math.max(0,Math.min(1,edge/30));
+  }
   const d=Math.min(u-376,714-u,v-366,590-v,Math.max(529-u,579-v),Math.max(578-u,553-v),Math.max(675-u,464-v));
   return h-7.9*Math.max(0,Math.min(1,d/12));
  }

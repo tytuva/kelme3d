@@ -10,7 +10,7 @@ const stories={
  sportas:["Kelmės sporto centras","Sporto centras tęsia Kelmės sporto mokyklos veiklą. Centre treniruojasi imtynininkai, tinklininkai, krepšininkai ir lengvaatlečiai.","Priešais ilgąjį arenos fasadą plyti aikštė. Dešinėje, už vejos ir tako, stovi Kelmės profesinio rengimo centras."],
  bokstas:["","Kooperacijos gatvėje virš aplinkinių stogų iškyla vandens bokštas. Viršutinį rezervuaro kraštą juosia metaliniai turėklai. Virš jų matyti antenos ir Lietuvos vėliava.","Vandens bokštuose rezervuaras iškeliamas aukštai, kad vanduo į tinklą galėtų tekėti veikiamas sunkio jėgos. Kuo didesnis aukščių skirtumas, tuo didesnis slėgis."],
  profesine:["Kelmės profesinio rengimo centras","Kelmėje šis pastatas daugeliui pažįstamas kaip profesinė mokykla. Centre bendrasis ugdymas derinamas su profesiniu mokymu.","Ilgajame keturių aukštų korpuse langai sudaro ištisines juostas. Iš kiemo pusės matyti, kaip jį su žemesniais pastatais jungia trumpesni korpusai."],
- malunas:["Kelmės vandens malūnas","Raudonų plytų vandens malūnas prie Kražantės pastatytas 1892 metais. Virš trijų aukštų mūro kyla stati dvišlaičio stogo pastogė.","Restauruotame malūne įrengta mažoji hidroelektrinė. Greta užtvankos einantis pėsčiųjų takas veda per tiltelį, nuo kurio atsiveria tvenkinys."],
+ malunas:["Kelmės vandens malūnas","Malūnas prie Kražantės minimas 1890 m. dvaro apraše. Ant mūrinio malūno pamato išlikusi 1892 m. data. Virš trijų aukštų mūro kyla stati dvišlaičio stogo pastogė.","Restauruotame malūne įrengta mažoji hidroelektrinė. Greta užtvankos einantis pėsčiųjų takas veda per tiltelį, nuo kurio atsiveria tvenkinys."],
  ligonine:["","Kelmės ligoninė įsikūrusi Nepriklausomybės gatvėje, netoli Kražantės. Iš gatvės pusės takas pro želdinius veda į kiemą tarp dviejų šoninių sparnų.","Kitoje pagrindinio korpuso pusėje yra priėmimo ir skubiosios medicinos pagalbos skyrius. Jo įėjimą lengva atpažinti iš ilgos stoginės virš privažiavimo."],
  "savivaldybe": [
   "Kelmės rajono savivaldybė",
@@ -436,7 +436,7 @@ $('prevPhoto').onclick=()=>displayPhoto(-1);
 $('nextPhoto').onclick=()=>displayPhoto(1);
 $('comparePhoto').onclick=()=>{
  $('info').close();stop();
- if(albumKey==='kelme'&&pastRequested)period(false);
+ if(['kelme','malunas'].includes(albumKey)&&pastRequested)period(false);
  if(albumKey==='centras'){
   if(!pastRequested)period(true);
   document.body.classList.add('townCompare');
@@ -529,7 +529,7 @@ function panel(mode){
   $('townSources').hidden=site!==town;
   if(site===town){
    $('reference').textContent='Kelmė senose fotografijose ↗';
-   $('download').href='centras-1938.glb?v=kelme9';$('download').textContent='Tarpukario GLB';
+   $('download').href='centras-1938.glb?v=kelme11';$('download').textContent='Tarpukario GLB';
   }
  }
  if(detail&&paired[site.key]){
@@ -537,6 +537,11 @@ function panel(mode){
   $('download').download=paired[site.key].file;
   $('download').textContent='Atsisiųsti originalų GLB';
  }else $('download').download='';
+ $('millLinks').hidden=!detail||site.key!=='malunas';
+ if(detail&&site.key==='malunas'){
+  $('download').textContent='Dabartinis malūnas (GLB)';
+  if(pastRequested)$('description').textContent='Tarpukario vaizde matyti rekonstruota patvanka, malūno kanalas ir žemesni mediniai priestatai. Jų išvaizda ir kanalo plotis apytiksliai. Nuotraukose matomas restauruotas pastatas.';
+ }
  $('reformedLinks').hidden=!detail||site.key!=='evangeliku';
  const church=mode==='article'&&site===sites[1];
  $('church').hidden=!church;
@@ -554,7 +559,7 @@ $('share').onclick=async()=>{
   else{await navigator.clipboard.writeText(url);showStatus('Nuoroda nukopijuota',2400)}
  }catch(e){if(e.name!=='AbortError')prompt('Nukopijuokite nuorodą',url)}
 };
-$('reformedLinks').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.hash.slice(1))});
+document.querySelectorAll('#reformedLinks a, #millLinks a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.hash.slice(1))});
 $('estateLinks').querySelectorAll('a[href^="#"]').forEach(link=>link.onclick=e=>{e.preventDefault();go(link.hash.slice(1))});
 const sites=[{name:'Tytuvėnai',lon:23.20048571,lat:55.59688034,key:'ansamblis'},
  {name:'Kelmė',lon:22.9322809,lat:55.63362261,key:'kelme'}];
@@ -801,7 +806,18 @@ const townEyes={
  'centras-krautuves':[25.88,10,2.4,25.9,42,3.5],
  'centras-spauda':[55,-2,2.25,45,11,2.85]};
 const approaches=new Map();
-for(const [suffix,label,pose] of [["miesto-planas","Miesto užstatymas",[0,65,1940,0,66,0]],
+const banks=new Set(["centras-krazante","centras-raseiniu-tiltas","centras-vandens-malunas","centras-kanalas","centras-patvanka"]);
+function approachCaption(key){
+ if(banks.has(key))return 'Kražantė · pietinis miesto pakraštys';
+ if(['centras-vakarai','centras-pietus','centras-senkelis'].includes(key))return 'Paspauskite namą, kad sužinotumėte jo vietos šaltinį.';
+ return 'Miesto rekonstrukcija · dvaras apie 1920 m.';
+}
+for(const [suffix,label,pose] of [["miesto-planas","Miesto užstatymas",[165,-174,2750,165,-173,0]],
+ ["krazante","Kražantės vingiai",[890,-925,478,432,-583,-22]],
+ ["raseiniu-tiltas","Tiltas per Kražantę",[296,-664,-8,237,-628,-21.6]],
+ ["vandens-malunas","Senasis malūnas",[400,-527,-10,418,-464,-19.8]],
+ ["kanalas","Malūno kanalas",[488,-404,-13,421,-461,-19.3]],
+ ["patvanka","Malūno užtvanka",[511,-495,-10,470,-531,-23.7]],
  ["dvaro-kelias","Nuo bažnyčios iki dvaro",[231,-352,760,367,315,-5]],
  ["slaitas","Kelias į slėnį",[290,96,60,269,246,-10]],
  ["uztvanka","Vilbėno užtvanka",[520,545,9,482,589,-4.4]],
@@ -846,15 +862,15 @@ function layer(street){
  viewer.scene.requestRender()
 }
 let pastRequested=false,baseTime;
-const periods={manor:{year:'1920',label:'Apie 1920 m.',url:'dvaras-1920.glb'},town:{year:'1938',label:'Tarpukaris',url:'centras-1938.glb?v=kelme9'}};
-periods.land={url:'vilbenas-1938.glb?v=kelme10'};
-periods.homes={url:'sodybos-1938.glb?v=kelme10'};
+const periods={manor:{year:'1920',label:'Apie 1920 m.',url:'dvaras-1920.glb'},town:{year:'1938',label:'Tarpukaris',url:'centras-1938.glb?v=kelme11'}};
+periods.land={url:'vilbenas-1938.glb?v=kelme11'};
+periods.homes={url:'sodybos-1938.glb?v=kelme11'};
 let plotData;
 async function describePlot(point){
  if(!point)return;
  const C=Cesium,loc=C.Matrix4.multiplyByPoint(C.Matrix4.inverseTransformation(town.anchor,new C.Matrix4()),point,new C.Cartesian3());
  try{
-  plotData??=fetch('data/tarpukaris.json?v=kelme10').then(r=>r.json());
+  plotData??=fetch('data/tarpukaris.json?v=kelme11').then(r=>r.json());
   const {homes}=await plotData;
   if(!pastRequested)return;
   let best=Infinity,plot;
@@ -873,7 +889,7 @@ function townTitle(key){
  if(streetViews[key])return streetViews[key][0];
  return pastRequested?({ 'centras-aikste':'Turgaus aikštė','centras-vytauto':'Vytauto gatvė','centras-krautuves':'Krautuvės','centras-sinagogos':'Sinagogos','centras-spauda':'Spaudos kioskas','centras-planas':'Centro planas','centras-bokstas':'Iš evangelikų bokšto','centras-sventorius':'Šventorius','centras-kraziu':'Kražių gatvė','centras-kataliku':'Katalikų bažnyčia','centras-rytai':'Vytauto gatvė'}[key]||'Miesto centras'):'Miesto centras';
 }
-function timeline(){if(['miestas','rajonas','reljefas'].includes(active))return null;return site===town||['evangeliku','kelme'].includes(site?.key)?periods.town:isManor(site)?periods.manor:null}
+function timeline(){if(['miestas','rajonas','reljefas'].includes(active))return null;return site===town||['evangeliku','kelme','malunas'].includes(site?.key)?periods.town:isManor(site)?periods.manor:null}
 function historicTownRequested(){return !!(pastRequested&&timeline())}
 function estatePast(){return !!(pastRequested&&timeline()?.model?.ready)}
 function syncViewLink(){
@@ -909,15 +925,16 @@ function updatePeriod(){
   $('oldEstate').textContent=era.loading&&pastRequested?'Kraunama…':era.label;
   $('label').textContent=past?(historicCentre?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):'KELMĖ';
   $('archiveView').hidden=false;
-  const hint=historicCentre?'Senosios Kelmės nuotraukos':'Vaizdas nuo tvenkinio';
+  const hint=site.key==='malunas'?'Malūno nuotraukos ir istorija':historicCentre?'Senosios Kelmės nuotraukos':'Vaizdas nuo tvenkinio';
   $('archiveView').title=hint;$('archiveView').setAttribute('aria-label',hint);
  }
  if(site===town&&approaches.has(active)&&pastRequested){
   $('title').textContent=townTitle(active);
-  $('subtitle').textContent='Miesto rekonstrukcija · dvaras apie 1920 m.';
-  const nav=['centras-1938','centras-miesto-planas-1938','centras-uztvanka-1938','parkas-1920'];
+  $('subtitle').textContent=approachCaption(active);
+  const south=banks.has(active)||['centras-miesto-planas','centras-pietus'].includes(active);
+  const nav=south?['centras-1938','centras-krazante-1938','centras-raseiniu-tiltas-1938','centras-vandens-malunas-1938']:['centras-1938','centras-miesto-planas-1938','centras-uztvanka-1938','parkas-1920'];
   buttons.forEach((b,i)=>{
-   b.dataset.view=nav[i];b.textContent=['Centras','Miestas','Užtvanka','Dvaras'][i];
+   b.dataset.view=nav[i];b.textContent=(south?['Centras','Kražantė','Tiltas','Malūnas']:['Centras','Miestas','Užtvanka','Dvaras'])[i];
    b.setAttribute('aria-current',String(nav[i]===active+'-1938'));
   });
  }
@@ -955,7 +972,7 @@ async function historicChurch(){
 async function period(on){
  const era=timeline();
  pastRequested=!!(era&&on);
- if((site===town||isManor(site))&&!pastRequested&&era)loadSite(site);
+ if((site===town||site.key==='malunas'||isManor(site))&&!pastRequested&&era)loadSite(site);
  if(pastRequested){historicChurch();if(site.key==='kelme'&&!era.church?.ready)showStatus('Įkeliama tarpukario bažnyčia…')}else if(site.key==='kelme'&&era===periods.town)loadSite(site);
  if(pastRequested)for(const item of Object.values(periods))loadHistorical(item);
  updatePeriod();
@@ -995,7 +1012,7 @@ async function loadHistorical(era){
 }
 $('oldEstate').onclick=()=>period(true);
 $('newEstate').onclick=()=>period(false);
-$('archiveView').onclick=()=>{if(site===town)panel('article');else if(timeline()===periods.town)go(site.key==='kelme'?'centras-foto-13-1938':'centras-foto-11-1938');else{closeComparison();go('parkas-tvenkiniai')}};
+$('archiveView').onclick=()=>{if(site===town||site.key==='malunas')panel('article');else if(timeline()===periods.town)go(site.key==='kelme'?'centras-foto-13-1938':'centras-foto-11-1938');else{closeComparison();go('parkas-tvenkiniai')}};
 $('timeTravel').onclick=()=>{$('settings').close();go('parkas-tvenkiniai-1920')};
 function go(key,instant=false){
  if(streetViews[key])pastRequested=false;
@@ -1025,13 +1042,13 @@ function go(key,instant=false){
  $('spin').disabled=overview;
  $('poster').hidden=true;showStatus('');
  active=key;stop();cam.cancelFlight();
- if(!overview&&site.key!=='kelme'&&site!==town&&!(isManor(site)&&(timed||pastRequested)))loadSite(site);
+ if(!overview&&site.key!=='kelme'&&site!==town&&!(site.key==='malunas'&&(timed||pastRequested))&&!(isManor(site)&&(timed||pastRequested)))loadSite(site);
 
  period(timed||(previous&&timeline()&&pastRequested&&key!=='centras'));
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(key===b.dataset.view)));
  $('title').textContent=site===town?townTitle(key):panorama?'Kelmės panorama':region?'Kelmės rajonas':city?'Kelmė':site.name;
  $('label').textContent=pastRequested?(timeline()===periods.town?'REKONSTRUKCIJA · 1937–1939 M.':'REKONSTRUKCIJA · APIE 1920 M.'):panorama?'KELMĖS RAJONAS':region?'LIETUVA':site.full?'KELMĖ':'KELMĖS RAJONAS';
- $('subtitle').textContent=approaches.has(key)&&pastRequested?'Miesto rekonstrukcija · dvaras apie 1920 m.':streetViews[key]?streetViews[key][1]:site===town&&!pastRequested?'Gatvės, aikštė ir parduotuvės':panorama?'Vaizdas iš pietų į miesto centrą':region?'Pasirinkite vietovę žemėlapyje.':city?'Pastatai, parduotuvės ir gatvės':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
+ $('subtitle').textContent=approaches.has(key)&&pastRequested?approachCaption(key):streetViews[key]?streetViews[key][1]:site===town&&!pastRequested?'Gatvės, aikštė ir parduotuvės':panorama?'Vaizdas iš pietų į miesto centrą':region?'Pasirinkite vietovę žemėlapyje.':city?'Pastatai, parduotuvės ir gatvės':site.address||(k?'Švč. Mergelės Marijos Ėmimo į dangų bažnyčia':'Bažnyčia ir bernardinų vienuolynas');
  $('story').textContent=streetViews[key]?'Visi objektai ↗':region?'Kelmės miestas →':city?'Visi objektai ↗':site.key==='parkas'?'Apie parką ↗':site===town?'Nuotraukos ir 3D ↗':site.full?'Apie pastatą ↗':k?'Apie bažnyčią ↗':'Apie ansamblį ↗';
  if(overview||atlas)layer(overview&&!panorama);
  const duration=instant||matchMedia('(prefers-reduced-motion: reduce)').matches?0:1.35;
@@ -1054,6 +1071,15 @@ function go(key,instant=false){
  }
  if(townEyes[key]){
   let [a,b,c,u,v,w]=townEyes[key];
+  if(approaches.has(key)){
+   const aspect=viewer.scene.canvas.clientWidth/viewer.scene.canvas.clientHeight;
+   const f=Math.min(1.75,Math.max(1,.92/aspect,aspect/1.94));
+   if(key==='centras-miesto-planas'||key==='centras-krazante'){
+    a=u+(a-u)*f;b=v+(b-v)*f;c=w+(c-w)*f;
+   }else if(banks.has(key)&&aspect<1){
+    a=u+(a-u)*f;b=v+(b-v)*f;c=w+(c-w)*f;w-=2;
+   }
+  }
   if(key==='centras-sinagogos'&&viewer.scene.canvas.clientWidth<700){a=59;b=69;c=41;u=-14;v=79;w=5;}
   const world=(x,y,z)=>C.Matrix4.multiplyByPoint(town.anchor,new C.Cartesian3(x,y,z),new C.Cartesian3());
   focus=world(u,v,w);
@@ -1161,6 +1187,9 @@ async function start(){
   const hit=sc.pick(e.position);
   if(estatePast()&&periods.town.church&&hit?.primitive===periods.town.church){if(site.key==='kelme')panel('article');else go('kelme-1938');return}
   if(pastRequested&&hit?.primitive){
+   if(hit.primitive===periods.land.model&&hit.detail?.node?.name?.startsWith('Dvaro malūnas')){
+    if(site.key==='malunas')panel('article');else go('malunas-1938');return
+   }
    if(hit.primitive===periods.homes.model&&sc.pickPositionSupported){describePlot(sc.pickPosition(e.position));return}
    if(hit.primitive===periods.manor.model&&!isManor(site)){go('parkas-1920');return}
    if(hit.primitive===periods.town.model&&site!==town){go('centras-1938');return}
